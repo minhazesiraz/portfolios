@@ -1,4 +1,4 @@
-import { onlinePlatformsLogin } from "@/app/actions/login-acts";
+import { onlinePlatformsLogin } from "@/app/actions/granting/login-acts";
 
 export default function OnlinePlatforms({ name }) {
    const onSubmit = async (providers) => {

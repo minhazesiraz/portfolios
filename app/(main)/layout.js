@@ -1,7 +1,7 @@
 export default function PrincipalLayout({ children }) {
    return (
       <>
-         <main>{children}</main>
+         <main className="mx-auto max-w-7xl">{children}</main>
       </>
    );
 }

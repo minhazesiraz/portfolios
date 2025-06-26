@@ -11,7 +11,7 @@ export default function LoginComps() {
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
 
-   const isDisabled = password.length < 8 || !email;
+   const isDisabled = !email || password.length < 8;
 
    return (
       <>
@@ -38,12 +38,12 @@ export default function LoginComps() {
                </div>
 
                {/* Login Form */}
-               <form className="w-full max-w-sm bg-white bg-opacity-90 text-black rounded-lg shadow-lg p-6">
+               <form className="w-full max-w-sm bg-white opacity-85 text-black rounded-lg shadow-lg p-6">
                   <h2 className="text-2xl font-semibold mb-4 text-green-800 font-serif">
                      Log in to your account
                   </h2>
 
-                  <OnlinePlatforms name="Log-in" />
+                  <OnlinePlatforms name="Log in" />
 
                   <div className="relative flex items-center my-6">
                      <div className="flex-grow border-t border-gray-300" />
@@ -188,7 +188,7 @@ export default function LoginComps() {
                         className={`w-full py-2 rounded font-semibold transition-all duration-300 ${
                            isDisabled || loading
                               ? "bg-gradient-to-r from-gray-200 to-gray-400 text-gray-500 cursor-not-allowed"
-                              : "text-white bg-gradient-to-r from-green-600 to-green-800 hover:from-green-700 hover:to-green-900"
+                              : "text-white bg-gradient-to-r from-green-600 to-green-800 hover:from-green-700 hover:to-green-900 cursor-pointer"
                         }`}
                      >
                         {loading ? (
