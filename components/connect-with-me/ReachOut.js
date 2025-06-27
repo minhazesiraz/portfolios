@@ -4,93 +4,103 @@ import { useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 
 export default function ReachOut() {
-   const [form, setForm] = useState({
-      name: "",
-      email: "",
-      subject: "",
-      message: ""
-   });
-   const [loading, setLoading] = useState(false);
-   const [success, setSuccess] = useState(false);
+   const [loading, setLoading] = useState();
    const captchaRef = useRef(null);
-
-   const handleChange = (e) => {
-      const { name, value } = e.target;
-      setForm((prev) => ({ ...prev, [name]: value }));
-   };
-
-   const handleSubmit = async (e) => {
-      e.preventDefault();
-      const token = captchaRef.current?.getValue();
-      if (!token) return;
-
-      const formData = new FormData();
-      Object.entries(form).forEach(([key, value]) =>
-         formData.append(key, value)
-      );
-      formData.append("captchaToken", token);
-
-      setLoading(true);
-      const res = await sendMessage(formData);
-      setLoading(false);
-
-      if (res.success) {
-         setSuccess(true);
-         setForm({ name: "", email: "", subject: "", message: "" });
-      } else {
-         alert("Failed to send message.");
-      }
-
-      captchaRef.current.reset();
-   };
+   const [message, setMessage] = useState("");
 
    return (
       <>
-         <form onSubmit={handleSubmit} className="space-y-4">
-            <h2 className="text-2xl font-bold">Send a message</h2>
-
-            <input
-               type="text"
-               name="name"
-               placeholder="Your Name"
-               value={form.name}
-               onChange={handleChange}
-               required
-               className="w-full border rounded px-4 py-2 text-sm"
-            />
-            <input
-               type="email"
-               name="email"
-               placeholder="Your Email"
-               value={form.email}
-               onChange={handleChange}
-               required
-               className="w-full border rounded px-4 py-2 text-sm"
-            />
-            <input
-               type="text"
-               name="subject"
-               placeholder="Subject"
-               value={form.subject}
-               onChange={handleChange}
-               required
-               className="w-full border rounded px-4 py-2 text-sm"
-            />
-            <textarea
-               name="message"
-               placeholder="Write your message..."
-               value={form.message}
-               onChange={handleChange}
-               rows={4}
-               required
-               className="w-full border rounded px-4 py-2 text-sm"
-            />
-
+         <form className="space-y-4">
+            {/* <h2 className="text-2xl font-bold">Send a message</h2> */}
+            {/* Your name */}
+            <div className="relative my-6">
+               <input
+                  id="id-l01"
+                  type="text"
+                  name="id-l01"
+                  placeholder="your name"
+                  // value={state["id-l01"]}
+                  className="peer relative h-12 w-full rounded border border-slate-200 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                  // onChange={handleChange}
+               />
+               <label
+                  htmlFor="id-l01"
+                  className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white dark:before:bg-black before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
+               >
+                  Full name
+               </label>
+            </div>
+            {/* Your email */}
+            <div className="relative my-6">
+               <input
+                  id="id-l09"
+                  type="email"
+                  name="id-l09"
+                  placeholder="Your email"
+                  // value={state["id-l09"]}
+                  className="peer relative h-12 w-full rounded border border-slate-200 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                  // onChange={handleChange}
+               />
+               <label
+                  htmlFor="id-l09"
+                  className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white dark:before:bg-black before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
+               >
+                  Your work email
+               </label>
+            </div>
+            {/* Your subject */}
+            <div className="relative my-6">
+               <input
+                  id="id-s01"
+                  type="text"
+                  name="id-s01"
+                  placeholder="your name"
+                  // value={state["id-l01"]}
+                  className="peer relative h-12 w-full rounded border border-slate-200 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                  // onChange={handleChange}
+               />
+               <label
+                  htmlFor="id-s01"
+                  className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white dark:before:bg-black before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
+               >
+                  Your subject
+               </label>
+            </div>
+            {/* textarea */}
+            <div className="relative my-6">
+               <textarea
+                  id="id-l03"
+                  type="text"
+                  name="id-l03"
+                  rows="3"
+                  placeholder="Write your message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  className="peer relative w-full rounded border border-slate-200 p-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+               ></textarea>
+               <label
+                  for="id-l03"
+                  className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white dark:before:bg-black before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
+               >
+                  Write your message
+               </label>
+               <small className="absolute flex w-full justify-between px-4 py-1 text-xs text-slate-400 transition peer-invalid:text-pink-500">
+                  <span>
+                     Briefly describe your project goals, requirements, and
+                     preferred timeline.{" "}
+                  </span>
+                  <span className="text-slate-500">
+                     {" "}
+                     {message.length}/500 characters{" "}
+                  </span>
+               </small>
+            </div>
+            {/* ReCAPTCHA */}
             <ReCAPTCHA
                sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
                ref={captchaRef}
             />
-
+            {/* Submit */}
             <button
                type="submit"
                disabled={loading}
@@ -98,8 +108,6 @@ export default function ReachOut() {
             >
                {loading ? "Sending..." : "Send Message"}
             </button>
-
-            {success && <p>Message sent successfully!</p>}
          </form>
       </>
    );

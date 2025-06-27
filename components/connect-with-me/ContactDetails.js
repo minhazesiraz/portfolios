@@ -92,7 +92,7 @@ export default function ContactDetails() {
                </div>
             ))} */}
 
-            <h2 className="text-2xl font-bold">Let’s connect</h2>
+            {/* <h2 className="text-2xl font-bold">Let’s connect</h2> */}
             <p>
                Data Analyst | Transforming Data into Actionable Insights | Power
                BI · Excel · Python | Driving Business Growth with Analytics
@@ -122,7 +122,7 @@ export default function ContactDetails() {
                   <span className="font-semibold">
                      <TbLocationFilled />
                   </span>
-                  Bangladesh (Available Worldwide)
+                  Based in Bangladesh · Available Worldwide
                </div>
                <h2 className="mt-6">Connect with Me</h2>
                <div className="flex items-center gap-4 mt-4 text-2xl">
