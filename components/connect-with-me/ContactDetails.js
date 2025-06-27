@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
    FaEnvelope,
@@ -8,8 +9,7 @@ import {
    FaTwitter
 } from "react-icons/fa";
 import { RxLinkedinLogo } from "react-icons/rx";
-import { SiMaildotcom } from "react-icons/si";
-import { TbLocationFilled } from "react-icons/tb";
+import { SiMailboxdotorg } from "react-icons/si";
 import { TfiHeadphoneAlt } from "react-icons/tfi";
 import { TiSocialLinkedinCircular } from "react-icons/ti";
 
@@ -38,79 +38,70 @@ export default function ContactDetails() {
    const viaLinks = [
       {
          logos: <RxLinkedinLogo />,
-         href: "https://www.facebook.com/minhazesiraz",
+         href: "https://www.linkedin.com/in/minhazesiraz/",
          aria_label: "LinkedIn Profile"
       },
       {
          logos: <FaTwitter />,
-         href: "https://www.facebook.com/minhazesiraz",
-         aria_label: "LinkedIn Profile"
+         href: "https://twitter.com/minhazesiraz",
+         aria_label: "Twitter Profile"
       },
       {
          logos: <FaFacebook />,
          href: "https://www.facebook.com/minhazesiraz",
-         aria_label: "LinkedIn Profile"
+         aria_label: "Facebook Profile"
       },
       {
          logos: <FaFacebookMessenger />,
-         href: "https://www.facebook.com/minhazesiraz",
-         aria_label: "LinkedIn Profile"
+         href: "https://m.me/minhazesiraz",
+         aria_label: "Messenger"
       },
       {
          logos: <FaGithub />,
-         href: "https://www.facebook.com/minhazesiraz",
-         aria_label: "LinkedIn Profile"
+         href: "https://github.com/minhazesiraz",
+         aria_label: "GitHub Profile"
       }
    ];
 
    return (
       <>
-         <div className="space-y-4">
-            {/* {contactDetails.map(({ symbol, title, href, helper }, i) => (
-               <div
-                  key={i}
-                  className="flex items-start gap-4 border-b border-slate-700 pb-5 last:border-none"
-               >
-                  <div className="flex items-center justify-center w-10 h-10 rounded-md text-lg">
-                     {symbol}
-                  </div>
-                  <div>
-                     {href ? (
-                        <a
-                           href={href}
-                           className="text-base font-semibold tracking-wide hover:underline"
-                        >
-                           {title}
-                        </a>
-                     ) : (
-                        <p className="text-base font-semibold tracking-wide">
-                           {title}
-                        </p>
-                     )}
-                     <p className="text-sm mt-1">{helper}</p>
-                  </div>
-               </div>
-            ))} */}
+         <div className="space-y-4 text-center lg:text-left items-center lg:items-start flex flex-col">
+            <div className="relative w-full h-52 overflow-hidden rounded">
+               <Image
+                  src="/contactdetails.jpg"
+                  alt="Contact details"
+                  fill
+                  className="object-cover"
+               />
 
-            {/* <h2 className="text-2xl font-bold">Let’s connect</h2> */}
+               {/* Overlay */}
+               <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                  {/* <h2 className="text-white text-xl font-semibold">
+                     Explore More
+                  </h2> */}
+               </div>
+            </div>
+
+            <h2 className="text-2xl font-bold">Minhaz E Siraz</h2>
             <p>
-               Data Analyst | Transforming Data into Actionable Insights | Power
-               BI · Excel · Python | Driving Business Growth with Analytics
+               Lorem ipsum dolor sit amet consectetur adipisicing elit.
+               Voluptatum velit eveniet assumenda error ab saepe porro, aliquid
+               reiciendis iure aut.
             </p>
 
-            <div className="mt-6 space-y-2 text-lg">
-               <div className="flex items-center gap-2">
+            <div className="space-y-2">
+               <div className="flex justify-center lg:justify-start items-center gap-2">
                   <span className="font-semibold">
                      <TfiHeadphoneAlt />
-                  </span>{" "}
+                  </span>
                   <a href="tel:+8801736111145" className="hover:underline">
-                     +8801736111145
+                     +880 1736 111 145
                   </a>
                </div>
-               <div className="flex items-center gap-2">
+               <div className="flex justify-center lg:justify-start items-center gap-2">
                   <span className="font-semibold">
-                     <SiMaildotcom />
-                  </span>{" "}
+                     <SiMailboxdotorg />
+                  </span>
                   <a
                      href="mailto:minhazesiraz@gmail.com"
                      className="hover:underline"
@@ -118,16 +109,23 @@ export default function ContactDetails() {
                      minhazesiraz@gmail.com
                   </a>
                </div>
-               <div className="flex items-center gap-2">
+               {/* <div className="flex justify-center lg:justify-start items-center gap-2">
                   <span className="font-semibold">
-                     <TbLocationFilled />
+                     <FaHome />
                   </span>
                   Based in Bangladesh · Available Worldwide
-               </div>
-               <h2 className="mt-6">Connect with Me</h2>
-               <div className="flex items-center gap-4 mt-4 text-2xl">
+               </div> */}
+            </div>
+            <div>
+               <h2 className="">Lorem, ipsum dolor.</h2>
+               <div className="flex justify-center lg:justify-start items-center gap-4 mb-6">
                   {viaLinks.map(({ logos, href, aria_label }, i) => (
-                     <Link key={i} href={href} aria-label={aria_label}>
+                     <Link
+                        key={i}
+                        href={href}
+                        aria-label={aria_label}
+                        target="_blank"
+                     >
                         {logos}
                      </Link>
                   ))}
