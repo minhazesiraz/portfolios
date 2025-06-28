@@ -1,72 +1,55 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-   FaEnvelope,
-   FaFacebook,
-   FaFacebookMessenger,
-   FaGithub,
-   FaPhoneAlt,
-   FaTwitter
-} from "react-icons/fa";
-import { RxLinkedinLogo } from "react-icons/rx";
+import { FaDev, FaGithub, FaOrcid, FaStackOverflow } from "react-icons/fa";
 import { SiMailboxdotorg } from "react-icons/si";
-import { TfiHeadphoneAlt } from "react-icons/tfi";
-import { TiSocialLinkedinCircular } from "react-icons/ti";
+import { TfiHeadphoneAlt, TfiLinkedin } from "react-icons/tfi";
 
 export default function ContactDetails() {
-   const contactDetails = [
-      {
-         symbol: <TiSocialLinkedinCircular />,
-         title: "Bangladesh",
-         href: null,
-         helper: "Based in Bangladesh — Available Worldwide"
-      },
-      {
-         symbol: <FaPhoneAlt />,
-         title: "+8801736111145",
-         href: "tel:+8801736111145",
-         helper: "Reach me directly or via WhatsApp"
-      },
-      {
-         symbol: <FaEnvelope />,
-         title: "minhazesiraz@gmail.com",
-         href: "mailto:minhazesiraz@gmail.com",
-         helper: "Send inquiries or proposals directly via email"
-      }
-   ];
-
    const viaLinks = [
       {
-         logos: <RxLinkedinLogo />,
+         logos: <TfiLinkedin />,
          href: "https://www.linkedin.com/in/minhazesiraz/",
          aria_label: "LinkedIn Profile"
-      },
-      {
-         logos: <FaTwitter />,
-         href: "https://twitter.com/minhazesiraz",
-         aria_label: "Twitter Profile"
-      },
-      {
-         logos: <FaFacebook />,
-         href: "https://www.facebook.com/minhazesiraz",
-         aria_label: "Facebook Profile"
-      },
-      {
-         logos: <FaFacebookMessenger />,
-         href: "https://m.me/minhazesiraz",
-         aria_label: "Messenger"
       },
       {
          logos: <FaGithub />,
          href: "https://github.com/minhazesiraz",
          aria_label: "GitHub Profile"
+      },
+      {
+         logos: <FaStackOverflow />,
+         href: "https://stackoverflow.com/users/30918821/minhaz-e-siraz",
+         aria_label: "Stack Overflow"
+      },
+      {
+         logos: <FaOrcid />,
+         href: "https://orcid.org/0009-0006-9883-3714",
+         aria_label: "ORCID"
+      },
+      {
+         logos: <FaDev />,
+         href: "https://dev.to/minhazesiraz",
+         aria_label: "Dev.to"
       }
+      // {
+      //    logos: <FaTwitter />,
+      //    href: "https://twitter.com/minhazesiraz",
+      //    aria_label: "Twitter Profile"
+      // },
+      // {
+      //    logos: <FaFacebook />,
+      //    href: "https://www.facebook.com/minhazesiraz",
+      //    aria_label: "Facebook Profile"
+      // }
    ];
 
    return (
       <>
          <div className="space-y-4 text-center lg:text-left items-center lg:items-start flex flex-col">
-            <div className="relative w-full h-52 overflow-hidden rounded">
+            <div
+               // className="relative w-full h-52 overflow-hidden rounded"
+               className="relative w-full h-52 aspect-video overflow-hidden rounded-lg shadow-md"
+            >
                <Image
                   src="/contactdetails.jpg"
                   alt="Contact details"
@@ -117,7 +100,7 @@ export default function ContactDetails() {
                </div> */}
             </div>
             <div>
-               <h2 className="">Lorem, ipsum dolor.</h2>
+               <h2 className="pb-6">Where I Contribute</h2>
                <div className="flex justify-center lg:justify-start items-center gap-4 mb-6">
                   {viaLinks.map(({ logos, href, aria_label }, i) => (
                      <Link
@@ -125,6 +108,7 @@ export default function ContactDetails() {
                         href={href}
                         aria-label={aria_label}
                         target="_blank"
+                        className="hover:text-emerald-500 hover:scale-110 border rounded p-1 lg:p-2"
                      >
                         {logos}
                      </Link>
