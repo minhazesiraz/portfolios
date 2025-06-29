@@ -15,8 +15,11 @@ export default function ConnectWithMePage() {
             // className="min-h-screen flex flex-col justify-center lg:flex-row lg:items-center"
             className="py-12 lg:py-20 flex flex-col justify-center lg:flex-row lg:items-center"
          >
-            <div className="container p-6 m-auto">
-               <h2 className="my-6 text-2xl text-center font-semibold bg-white/5 py-2 rounded">
+            <div
+               // className="container p-6 m-auto"
+               className="p-6 m-auto"
+            >
+               <h2 className="my-6 text-2xl text-center font-semibold bg-slate-100 dark:bg-slate-800 py-2 rounded">
                   Let’s Collaborate
                </h2>
                <div className="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">

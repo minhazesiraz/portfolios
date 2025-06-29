@@ -28,6 +28,32 @@ body {
 } */
 
 body {
-   @apply bg-white text-slate-900 dark:bg-black dark:text-slate-200 font-sans;
+   @apply bg-white text-slate-900 border-slate-200 dark:bg-gray-950 dark:text-white dark:border-slate-700 font-sans;
    font-family: "Inter", sans-serif;
 }
+
+/* Light Mode
+| Element         | Color Class Equivalent | Actual Hex |
+| --------------- | ---------------------- | ---------- |
+| Background      | `bg-white`             | `#ffffff`  |
+| Primary Text    | `text-slate-900`       | `#0f172a`  |
+| Secondary Text  | `text-slate-600`       | `#475569`  |
+| Code Background | `bg-slate-100`         | `#f1f5f9`  |
+| Borders         | `border-slate-200`     | `#e2e8f0`  |
+
+Dark Mode
+| Element         | Color Class Equivalent  | Actual Hex |
+| --------------- | ----------------------- | ---------- |
+| Background      | `bg-[#0f172a]` (custom) | `#0f172a`  |
+| Primary Text    | `text-white`            | `#ffffff`  |
+| Secondary Text  | `text-slate-400`        | `#94a3b8`  |
+| Code Background | `bg-slate-800`          | `#1e293b`  |
+| Borders         | `border-slate-700`      | `#334155`  |
+
+And for components:
+| Component    | Light Mode         | Dark Mode          |
+| ------------ | ------------------ | ------------------ |
+| `card bg`    | `bg-slate-100`     | `bg-slate-800`     |
+| `text-muted` | `text-slate-600`   | `text-slate-400`   |
+| `border`     | `border-slate-200` | `border-slate-700` |
+| `code bg`    | `bg-slate-100`     | `bg-slate-800`     | */

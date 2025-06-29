@@ -1,7 +1,13 @@
+import Footer from "@/components/Footer";
+import HorizontalTraveling from "@/components/HorizontalTraveling";
+
 export default function PrincipalLayout({ children }) {
    return (
       <>
-         <main className="mx-auto max-w-7xl">{children}</main>
+         {/* <HorizontalTraveling /> */}
+         <HorizontalTraveling />
+         <main className="container mx-auto">{children}</main>
+         <Footer />
       </>
    );
 }
