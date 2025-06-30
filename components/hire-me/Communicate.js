@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 
-export default function ReachOut() {
+export default function Communicate() {
    const [loading, setLoading] = useState();
    const captchaRef = useRef(null);
    const [message, setMessage] = useState("");

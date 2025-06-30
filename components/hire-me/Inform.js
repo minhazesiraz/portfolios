@@ -4,7 +4,7 @@ import { FaDev, FaGithub, FaOrcid, FaStackOverflow } from "react-icons/fa";
 import { SiMailboxdotorg } from "react-icons/si";
 import { TfiHeadphoneAlt, TfiLinkedin } from "react-icons/tfi";
 
-export default function ContactDetails() {
+export default function Inform() {
    const viaLinks = [
       {
          logos: <TfiLinkedin />,
