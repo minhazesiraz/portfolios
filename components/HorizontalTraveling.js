@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FaBlog, FaBriefcase, FaTags, FaUser } from "react-icons/fa";
-// import { IoHome } from "react-icons/io5";
 import { MdHandshake, MdMiscellaneousServices } from "react-icons/md";
+import FlyoutMenus from "./FlyoutMenus";
 
 export default function HorizontalTraveling() {
    const [isOpen, setIsOpen] = useState(false);
@@ -15,21 +15,36 @@ export default function HorizontalTraveling() {
    const pathname = usePathname();
 
    const horizontalLinks = [
-      { label: "Intro", href: "/", symbol: <FaUser /> },
-      { label: "About Me", href: "/about-me", symbol: <FaUser /> },
-      { label: "Works", href: "/works", symbol: <FaBriefcase /> },
+      { name: "Intro", href: "/", idol: <FaUser /> },
+      { name: "About Me", href: "/about-me", idol: <FaUser /> },
+      { name: "Works", href: "/works", idol: <FaBriefcase /> },
       {
-         label: "Services",
+         name: "Services",
          href: "/services",
-         symbol: <MdMiscellaneousServices />,
+         idol: <MdMiscellaneousServices />,
          children: [
-            { label: "Web Development", href: "/services/#web-development" },
-            { label: "SEO Optimization", href: "/services/#seo" },
-            { label: "UI/UX Design", href: "/services/#ui-ux" }
+            {
+               name: "Web Development",
+               href: "/services/#web-development",
+               idol: <FaUser />,
+               desc: "Lorem ipsum dolor sit amet."
+            },
+            {
+               name: "SEO Optimization",
+               href: "/services/#seo",
+               idol: <FaUser />,
+               desc: "Lorem ipsum dolor sit amet."
+            },
+            {
+               name: "UI/UX Design",
+               href: "/services/#ui-ux",
+               idol: <FaUser />,
+               desc: "Lorem ipsum dolor sit amet."
+            }
          ]
       },
-      { label: "Pricing", href: "/pricing", symbol: <FaTags /> },
-      { label: "Blog", href: "/blog", symbol: <FaBlog /> }
+      { name: "Pricing", href: "/pricing", idol: <FaTags /> },
+      { name: "Blog", href: "/blog", idol: <FaBlog /> }
    ];
 
    useEffect(() => {
@@ -64,7 +79,7 @@ export default function HorizontalTraveling() {
          <header
             //  className="relative z-50 bg-white shadow dark:bg-gray-900 border-b border-slate-200 dark:border-slate-700"
             // className="fixed top-0 left-0 z-50 w-full bg-white shadow dark:bg-gray-900 border-b border-slate-200 dark:border-slate-700"
-            className={`fixed top-0 left-0 z-50 w-full transition-transform duration-300 ${
+            className={`fixed group top-0 left-0 z-50 w-full transition-transform duration-300 ${
                visible ? "translate-y-0" : "-translate-y-full"
             } bg-white dark:bg-gray-900 shadow`}
          >
@@ -82,25 +97,60 @@ export default function HorizontalTraveling() {
 
                {/* Desktop Menu */}
                <div className="hidden md:flex items-center space-x-6">
-                  {/* {["Home", "Shop", "Contact", "About"].map((link) => (
-                     <Link
-                        key={link}
-                        href={`/${link.toLowerCase()}`}
-                        className="text-gray-700 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400"
-                     >
-                        {link}
-                     </Link>
-                  ))} */}
-                  {horizontalLinks.map(({ label, href }, i) => (
+                  {/* {horizontalLinks.map(({ name, href }, i) => (
                      <Link
                         key={i}
-                        // href={`/${href.toLowerCase()}`}
                         href={href}
                         className="text-gray-700 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400"
                      >
-                        {label}
+                        {name}
                      </Link>
+                  ))} */}
+                  {horizontalLinks.map(({ name, href, children }, i) => (
+                     <div key={i}>
+                        {!children ? (
+                           <Link
+                              href={href}
+                              className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 ${
+                                 pathname === href
+                                    ? "text-blue-500 dark:text-blue-400"
+                                    : "text-gray-700 dark:text-gray-200"
+                              }`}
+                           >
+                              {name}
+                           </Link>
+                        ) : (
+                           // ✅ Wrap both button and FlyoutMenus inside the same hoverable container
+                           <div
+                              // className="relative"
+                              onMouseEnter={() => setServiceOpen(true)}
+                              onMouseLeave={() => setServiceOpen(false)}
+                           >
+                              <button
+                                 className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer ${
+                                    pathname === href
+                                       ? "text-blue-500 dark:text-blue-400"
+                                       : "text-gray-700 dark:text-gray-200"
+                                 }`}
+                              >
+                                 {name}
+                              </button>
+
+                              {serviceOpen && (
+                                 <div className="absolute w-screen left-0 z-50">
+                                    <div className="bg-white dark:bg-gray-900 shadow my-6">
+                                       <FlyoutMenus
+                                          items={children}
+                                          onClick={() => setServiceOpen(false)}
+                                       />
+                                    </div>
+                                 </div>
+                              )}
+                           </div>
+                        )}
+                     </div>
                   ))}
+
                   <Link
                      href="/hire-me"
                      className="flex items-center gap-1.5 rounded-md border border-blue-500 dark:border-blue-400 px-1.5 py-0.5 text-gray-700 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400"
@@ -108,29 +158,6 @@ export default function HorizontalTraveling() {
                      <MdHandshake className="w-4 h-4" />
                      Hire Me!
                   </Link>
-                  {/* <Link
-                     href="/hire-me"
-                     className="flex items-center gap-2 rounded-md border border-blue-500 dark:border-blue-400 px-3 py-1 text-sm font-medium text-blue-600 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-800 transition-colors"
-                  >
-                     <MdHandshake className="w-4 h-4" />
-                     Hire Me!
-                  </Link> */}
-                  {/* <button className="flex items-center px-1.5 py-1.5 font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-lg hover:bg-blue-500 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-80">
-                     <svg
-                        className="w-5 h-5 mx-1"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                     >
-                        <path
-                           fill-rule="evenodd"
-                           d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
-                           clip-rule="evenodd"
-                        />
-                     </svg>
-
-                     <span className="mx-1">Hire Me</span>
-                  </button> */}
                </div>
 
                {/* Mobile menu button */}
