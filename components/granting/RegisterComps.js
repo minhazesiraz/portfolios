@@ -1,5 +1,6 @@
 "use client";
 
+import { register } from "@/app/actions/granting/register-acts";
 import OnlinePlatforms from "@/components/granting/OnlinePlatforms";
 import Spinners from "@/components/Spinners";
 import AccountCreated from "@/modals/AccountCreated";
@@ -18,10 +19,45 @@ export default function RegisterComps() {
    const upperCase = /[A-Z]/.test(password);
    const number = /[0-9]/.test(password);
 
-   //  const isDisable =
-   // isLength && lowerCase && upperCase && number && name && email;
-
    const isDisabled = email && isLength && lowerCase && upperCase && number;
+
+   const onSubmit = async (e) => {
+      e.preventDefault();
+      setLoading(true);
+
+      const formData = new FormData(e.target);
+      const userData = Object.fromEntries(formData.entries());
+
+      console.log(userData);
+
+      if (
+         !userData.first_name ||
+         !userData.last_name ||
+         !userData.email ||
+         !userData.password
+      ) {
+         setLoading(false);
+         return;
+      }
+
+      try {
+         const response = await register(formData);
+
+         if (response?.error) {
+            throw new Error(response.error);
+         }
+
+         setShowSuccess(true);
+         setTimeout(() => {
+            router.push("/accounts/awaiting-confirmation");
+         }, 5000);
+      } catch (err) {
+         console.error(err);
+         setErrorMessage(err.message || "Something went wrong.");
+      } finally {
+         setLoading(false);
+      }
+   };
 
    return (
       <>
@@ -48,7 +84,10 @@ export default function RegisterComps() {
                </div>
 
                {/* Login Form */}
-               <form className="w-full max-w-sm bg-white opacity-85 text-black rounded-lg shadow-lg p-6">
+               <form
+                  onSubmit={onSubmit}
+                  className="w-full max-w-sm bg-white opacity-85 text-black rounded-lg shadow-lg p-6"
+               >
                   <h2 className="text-2xl font-semibold text-green-800 font-serif">
                      Create your account
                   </h2>
@@ -70,16 +109,16 @@ export default function RegisterComps() {
                      {/* First name */}
                      <div className="relative">
                         <input
-                           id="id-f10"
+                           id="first-name-desktop"
                            type="text"
-                           name="first-name"
+                           name="first_name"
                            placeholder="First name"
                            // value={state["id-l01"]}
                            className="peer relative h-12 w-full rounded border border-gray-300 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                            // onChange={handleChange}
                         />
                         <label
-                           htmlFor="id-f10"
+                           htmlFor="first-name-desktop"
                            className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
                         >
                            First name
@@ -88,16 +127,16 @@ export default function RegisterComps() {
                      {/* Last name */}
                      <div className="relative">
                         <input
-                           id="id-l10"
+                           id="last-name-desktop"
                            type="text"
-                           name="last-name"
+                           name="last_name"
                            placeholder="Last name"
                            // value={state["id-l01"]}
                            className="peer relative h-12 w-full rounded border border-gray-300 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                            // onChange={handleChange}
                         />
                         <label
-                           htmlFor="id-l10"
+                           htmlFor="last-name-desktop"
                            className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
                         >
                            Last name
@@ -108,46 +147,24 @@ export default function RegisterComps() {
                   {/* Email */}
                   <div className="relative my-6">
                      <input
-                        id="desktop-email"
+                        id="email-desktop"
                         type="email"
+                        name="email"
                         placeholder="Your email"
                         className="peer h-12 w-full rounded border border-gray-300 px-4 text-slate-500 placeholder-transparent outline-none focus:border-emerald-500"
                         onChange={(e) => setEmail(e.target.value)}
                      />
                      <label
-                        htmlFor="desktop-email"
+                        htmlFor="email-desktop"
                         className="absolute left-2 -top-2 z-[1] px-2 text-xs text-slate-400 bg-white peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2 peer-focus:text-xs peer-focus:text-emerald-500"
                      >
                         Work email address
                      </label>
                   </div>
 
-                  {/* Password */}
-                  {/* <div className="relative my-6">
-                     <input
-                        id="desktop-password"
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Your password"
-                        className="peer h-12 w-full rounded border border-gray-300 px-4 pr-12 text-slate-500 placeholder-transparent outline-none focus:border-emerald-500"
-                        onChange={(e) => setPassword(e.target.value)}
-                     />
-                     <label
-                        htmlFor="desktop-password"
-                        className="absolute left-2 -top-2 z-[1] px-2 text-xs text-slate-400 bg-white peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2 peer-focus:text-xs peer-focus:text-emerald-500"
-                     >
-                        Password
-                     </label>
-                     <span
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute top-3 right-4 cursor-pointer text-gray-400"
-                     >
-                        {showPassword ? "Hide" : "Show"}
-                     </span>
-                  </div> */}
-
                   <div className="relative mt-6 mb-2">
                      <input
-                        id="id-p10"
+                        id="password-desktop"
                         type={showPassword ? "text" : "password"}
                         name="password"
                         placeholder="your password"
@@ -155,7 +172,7 @@ export default function RegisterComps() {
                         onChange={(e) => setPassword(e.target.value)}
                      />
                      <label
-                        htmlFor="id-p10"
+                        htmlFor="password-desktop"
                         className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
                      >
                         Create a password
@@ -254,30 +271,6 @@ export default function RegisterComps() {
                      .
                   </div>
 
-                  {/* <div className="flex justify-end text-blue-600 mb-4">
-                     <Link href="/accounts/forgot-password">
-                        Forgot Password?
-                     </Link>
-                  </div> */}
-
-                  {/* <button
-                     type="submit"
-                     disabled={isDisabled || loading}
-                     className={`w-full py-2 rounded font-semibold transition-all duration-300 ${
-                        isDisabled || loading
-                           ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-                           : "bg-green-700 text-white hover:bg-green-800"
-                     }`}
-                  >
-                     {loading ? (
-                        <span className="flex items-center justify-center gap-2">
-                           Logging in <Spinners />
-                        </span>
-                     ) : (
-                        "Log in"
-                     )}
-                  </button> */}
-
                   {/* Submit */}
                   <div className="mt-6">
                      <button
@@ -315,7 +308,7 @@ export default function RegisterComps() {
          {/* 📱 Mobile Layout (below md) */}
          <div className="md:hidden flex items-center justify-center h-screen w-full bg-white text-black p-2">
             <div className="w-full max-w-md p-2 flex flex-col items-center justify-around h-screen">
-               <form className="w-full max-w-sm">
+               <form onSubmit={onSubmit} className="w-full max-w-sm">
                   <h2 className="text-2xl font-semibold text-green-800 font-serif">
                      Create your account
                   </h2>
@@ -333,41 +326,21 @@ export default function RegisterComps() {
                      <div className="flex-grow border-t border-gray-300" />
                   </div>
 
-                  {/* <input
-                  type="email"
-                  placeholder="Your email"
-                  className="w-full mb-4 px-4 py-2 border border-gray-300 rounded outline-none"
-                  onChange={(e) => setEmail(e.target.value)}
-               />
-               <div className="relative mb-4">
-                  <input
-                     type={showPassword ? "text" : "password"}
-                     placeholder="Your password"
-                     className="w-full px-4 py-2 border border-gray-300 rounded pr-12 outline-none"
-                     onChange={(e) => setPassword(e.target.value)}
-                  />
-                  <span
-                     onClick={() => setShowPassword(!showPassword)}
-                     className="absolute top-2 right-4 text-sm text-gray-500 cursor-pointer"
-                  >
-                     {showPassword ? "Hide" : "Show"}
-                  </span>
-               </div> */}
                   {/* First name and Last name */}
                   <div className="flex space-x-4">
                      {/* First name */}
                      <div className="relative">
                         <input
-                           id="id-f10"
+                           id="first-name-mobile"
                            type="text"
-                           name="first-name"
+                           name="first_name"
                            placeholder="First name"
                            // value={state["id-l01"]}
                            className="peer relative h-12 w-full rounded border border-gray-300 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                            // onChange={handleChange}
                         />
                         <label
-                           htmlFor="id-f10"
+                           htmlFor="first-name-mobile"
                            className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
                         >
                            First name
@@ -376,16 +349,16 @@ export default function RegisterComps() {
                      {/* Last name */}
                      <div className="relative">
                         <input
-                           id="id-l10"
+                           id="last-name-mobile"
                            type="text"
-                           name="last-name"
+                           name="last_name"
                            placeholder="Last name"
                            // value={state["id-l01"]}
                            className="peer relative h-12 w-full rounded border border-gray-300 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                            // onChange={handleChange}
                         />
                         <label
-                           htmlFor="id-l10"
+                           htmlFor="last-name-mobile"
                            className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
                         >
                            Last name
@@ -395,7 +368,7 @@ export default function RegisterComps() {
                   {/* Email address */}
                   <div className="relative my-6">
                      <input
-                        id="id-e10"
+                        id="email-mobile"
                         type="email"
                         name="email"
                         placeholder="Your email"
@@ -403,7 +376,7 @@ export default function RegisterComps() {
                         onChange={(e) => setEmail(e.target.value)}
                      />
                      <label
-                        htmlFor="id-e10"
+                        htmlFor="email-mobile"
                         className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
                      >
                         Email address
@@ -416,7 +389,7 @@ export default function RegisterComps() {
                   {/* Password */}
                   <div className="relative mb-4 mt-8">
                      <input
-                        id="id-p10"
+                        id="password-mobile"
                         type={showPassword ? "text" : "password"}
                         name="password"
                         placeholder="your password"
@@ -424,7 +397,7 @@ export default function RegisterComps() {
                         onChange={(e) => setPassword(e.target.value)}
                      />
                      <label
-                        htmlFor="id-p10"
+                        htmlFor="password-mobile"
                         className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
                      >
                         Create a password

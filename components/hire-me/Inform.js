@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaDev, FaGithub, FaOrcid, FaStackOverflow } from "react-icons/fa";
+import { FaTelegramPlane, FaTwitter } from "react-icons/fa";
+import { FaDiscord, FaSnapchat } from "react-icons/fa6";
+import { FiGithub } from "react-icons/fi";
 import { SiMailboxdotorg } from "react-icons/si";
-import { TfiHeadphoneAlt, TfiLinkedin } from "react-icons/tfi";
+import { TfiFacebook, TfiHeadphoneAlt, TfiLinkedin } from "react-icons/tfi";
 
 export default function Inform() {
    const viaLinks = [
@@ -12,25 +14,45 @@ export default function Inform() {
          aria_label: "LinkedIn Profile"
       },
       {
-         logos: <FaGithub />,
-         href: "https://github.com/minhazesiraz",
-         aria_label: "GitHub Profile"
+         logos: <TfiFacebook />,
+         href: "https://www.linkedin.com/in/minhazesiraz/",
+         aria_label: "LinkedIn Profile"
       },
       {
-         logos: <FaStackOverflow />,
+         logos: <FaTwitter />,
+         href: "https://www.linkedin.com/in/minhazesiraz/",
+         aria_label: "LinkedIn Profile"
+      },
+      {
+         logos: <FaTelegramPlane />,
+         href: "https://www.linkedin.com/in/minhazesiraz/",
+         aria_label: "LinkedIn Profile"
+      },
+      {
+         logos: <FaDiscord />,
+         href: "https://www.linkedin.com/in/minhazesiraz/",
+         aria_label: "LinkedIn Profile"
+      },
+      {
+         logos: <FaSnapchat />,
          href: "https://stackoverflow.com/users/30918821/minhaz-e-siraz",
          aria_label: "Stack Overflow"
       },
       {
-         logos: <FaOrcid />,
-         href: "https://orcid.org/0009-0006-9883-3714",
-         aria_label: "ORCID"
-      },
-      {
-         logos: <FaDev />,
-         href: "https://dev.to/minhazesiraz",
-         aria_label: "Dev.to"
+         logos: <FiGithub />,
+         href: "https://github.com/minhazesiraz",
+         aria_label: "GitHub Profile"
       }
+      // {
+      //    logos: <FaOrcid />,
+      //    href: "https://orcid.org/0009-0006-9883-3714",
+      //    aria_label: "ORCID"
+      // },
+      // {
+      //    logos: <FaDev />,
+      //    href: "https://dev.to/minhazesiraz",
+      //    aria_label: "Dev.to"
+      // }
       // {
       //    logos: <FaTwitter />,
       //    href: "https://twitter.com/minhazesiraz",
@@ -66,7 +88,7 @@ export default function Inform() {
             </div>
 
             <h2 className="text-2xl font-bold">Minhaz E Siraz</h2>
-            <p>
+            <p className="text-gray-500 dark:text-gray-400">
                Lorem ipsum dolor sit amet consectetur adipisicing elit.
                Voluptatum velit eveniet assumenda error ab saepe porro, aliquid
                reiciendis iure aut.
@@ -100,7 +122,7 @@ export default function Inform() {
                </div> */}
             </div>
             <div>
-               <h2 className="pb-6">Where I Contribute</h2>
+               <h2 className="pb-3">Connect With Me</h2>
                <div className="flex justify-center lg:justify-start items-center gap-4 mb-6">
                   {viaLinks.map(({ logos, href, aria_label }, i) => (
                      <Link
@@ -108,7 +130,7 @@ export default function Inform() {
                         href={href}
                         aria-label={aria_label}
                         target="_blank"
-                        className="hover:text-emerald-500 hover:scale-110 border rounded p-1 lg:p-2"
+                        className="text-white bg-gray-800 hover:scale-125 duration-150 rounded p-1 lg:p-2"
                      >
                         {logos}
                      </Link>

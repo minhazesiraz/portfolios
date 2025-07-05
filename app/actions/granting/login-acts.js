@@ -1,8 +1,8 @@
 "use server";
 
-// import { signIn } from "@/auth";
+import { signIn } from "@/auth";
 
-export const credentialsLogon = async (formData) => {
+export const credentialsLogin = async (formData) => {
    try {
       const response = await signIn("credentials", {
          email: formData.get("email"),

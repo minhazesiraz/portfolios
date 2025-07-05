@@ -2,23 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 // src="/analytics.jpg"
 // width={384}
 // height={384}
 
 export default function FlyoutMenus({ items, onClick }) {
-   const router = useRouter();
+   //  const router = useRouter();
 
    return (
-      <div className="container mx-auto grid grid-cols-1 gap-8 mt-8 lg:grid-cols-3">
+      <div
+         className="container mx-auto grid grid-cols-1 gap-8 mt-4 lg:grid-cols-3 px-6"
+         //  className="grid grid-cols-1 gap-8 mt-4 lg:grid-cols-3 px-6"
+      >
          {items.map(({ name, href, idol, desc }, i) => (
-            <div key={i} className="m-6">
+            <div key={i} className="my-6">
                <Link
                   href={href}
                   onClick={onClick}
-                  className="flex flex-col bg-white dark:bg-slate-800 sm:flex-row rounded-lg overflow-hidden cursor-pointer"
+                  className="flex flex-col bg-slate-100 dark:bg-slate-800 sm:flex-row rounded-lg overflow-hidden cursor-pointer"
                >
                   {/*  <!-- Image --> */}
                   <figure className="flex-1">
@@ -57,7 +59,7 @@ export default function FlyoutMenus({ items, onClick }) {
                            </p> */}
                         </div>
                      </header>
-                     <p>
+                     <p className="text-gray-500 dark:text-gray-400">
                         Lorem ipsum dolor sit amet consectetur adipisicing elit.
                         A quo sapiente et aperiam, animi illo.
                      </p>
