@@ -2,12 +2,7 @@ import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
    {
-      first_name: {
-         type: String,
-         required: true,
-         trim: true
-      },
-      last_name: {
+      name: {
          type: String,
          required: true,
          trim: true
@@ -27,10 +22,10 @@ const userSchema = new mongoose.Schema(
       },
       role: {
          type: String,
-         enum: ["admin", "moderator", "client"],
-         default: "client"
+         enum: ["admin", "editor"],
+         default: "editor"
       },
-      avatar: {
+      picture: {
          type: String,
          default: "https://i.pravatar.cc/40?img=7"
       },

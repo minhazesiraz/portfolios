@@ -4,6 +4,7 @@ import { credentialsLogin } from "@/app/actions/granting/login-acts";
 import OnlinePlatforms from "@/components/granting/OnlinePlatforms";
 import Spinners from "@/components/Spinners";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function LoginComps() {
@@ -11,6 +12,7 @@ export default function LoginComps() {
    const [loading, setLoading] = useState(false);
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
+   const router = useRouter();
 
    const isDisabled = !email || password.length < 8;
 
@@ -29,8 +31,8 @@ export default function LoginComps() {
             // You can also show an error toast or alert here
          }
 
-         const email = session?.user?.email;
-         const isProve = session?.user?.isProve;
+         //  const email = session?.user?.email;
+         //  const isProve = session?.user?.isProve;
 
          //  if (email && isProve !== true) {
          //     await signOut({

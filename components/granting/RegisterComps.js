@@ -5,6 +5,7 @@ import OnlinePlatforms from "@/components/granting/OnlinePlatforms";
 import Spinners from "@/components/Spinners";
 import AccountCreated from "@/modals/AccountCreated";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function RegisterComps() {
@@ -13,6 +14,7 @@ export default function RegisterComps() {
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
    const [showSuccess, setShowSuccess] = useState(false);
+   const router = useRouter();
 
    const isLength = password.length >= 8;
    const lowerCase = /[a-z]/.test(password);

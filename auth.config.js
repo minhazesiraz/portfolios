@@ -11,9 +11,9 @@ export const auth_config = {
             token.id = user.id;
             token.role = user.role;
             token.email = user.email;
-            token.first_name = user.first_name;
+            token.name = user.name;
             token.isVerified = user.isVerified;
-            token.avatar = user.avatar;
+            token.picture = user.picture;
          }
 
          return token;
@@ -23,9 +23,9 @@ export const auth_config = {
          session.user.id = token.id;
          session.user.role = token.role;
          session.user.email = token.email;
-         session.user.first_name = token.first_name;
+         session.user.name = token.name;
          session.user.isVerified = token.isVerified;
-         session.user.avatar = token.avatar;
+         session.user.picture = token.picture;
 
          console.log(`returning session: ${JSON.stringify(session)}`);
 

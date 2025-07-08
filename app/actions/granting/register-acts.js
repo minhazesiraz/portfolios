@@ -2,7 +2,7 @@
 
 import dbConnect from "@/config/db";
 import User from "@/models/User";
-import { sendVerificationEmail } from "@/utils/email/awaiting-confirmation-email";
+import { sendVerificationEmail } from "@/utils/awaiting-confirmation-mail";
 import {
    createVerificationCode,
    createVerificationToken,
@@ -20,6 +20,8 @@ export async function register(formData) {
    if (!first_name || !last_name || !email || !password) {
       return { error: "All fields are required." };
    }
+
+   const name = first_name + " " + last_name;
 
    await dbConnect();
 
@@ -40,8 +42,7 @@ export async function register(formData) {
 
    // Create user object
    const newUser = new User({
-      first_name,
-      last_name,
+      name,
       email,
       password: hashedPassword,
       isVerified: false,

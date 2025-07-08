@@ -49,7 +49,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
                console.log("Checking user in the database...");
                const user = await User.findOne({ email: credentials.email })
-                  .select("+password first_name email role isVerified avatar")
+                  .select("+password name email role isVerified picture")
                   .lean();
 
                if (!user) {
@@ -76,10 +76,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
                return {
                   id: user._id.toString(),
-                  first_name: user.first_name,
+                  name: user.name,
                   email: user.email,
                   isVerified: user.isVerified,
-                  avatar: user.avatar,
+                  picture: user.picture,
                   role: user.role
                };
             } catch (error) {
@@ -100,8 +100,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             token.role = user.role;
             token.email = user.email;
             token.name = user.name;
-            token.isProve = user.isProve;
-            token.avatar = user.avatar;
+            token.isVerified = user.isVerified;
+            token.picture = user.picture;
 
             console.log("updated token in auth.js:", token);
          }
@@ -114,8 +114,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
          session.user.role = token.role;
          session.user.email = token.email;
          session.user.name = token.name;
-         session.user.isProve = token.isProve;
-         session.user.avatar = token.avatar;
+         session.user.isVerified = token.isVerified;
+         session.user.picture = token.picture;
 
          console.log(`returning session: ${JSON.stringify(session)}`);
 
