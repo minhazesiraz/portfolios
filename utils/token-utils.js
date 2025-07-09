@@ -31,19 +31,33 @@ export function createVerificationCode() {
  * - `hashedToken`: stored in DB as `resetToken`
  * - `resetTokenExpires`: expiration Date
  */
-export function createResetToken() {
-   const resetToken = crypto.randomBytes(32).toString("hex");
-   const hashedToken = crypto
-      .createHash("sha256")
-      .update(resetToken)
-      .digest("hex");
+// export function createResetToken() {
+//    const resetToken = crypto.randomBytes(32).toString("hex");
+//    const hashedToken = crypto
+//       .createHash("sha256")
+//       .update(resetToken)
+//       .digest("hex");
 
-   const resetTokenExpires = new Date(Date.now() + 15 * 60 * 1000); // 15 mins
+//    const resetTokenExpires = new Date(Date.now() + 15 * 60 * 1000); // 15 mins
+
+//    return {
+//       resetToken,
+//       hashedToken,
+//       resetTokenExpires
+//    };
+// }
+
+// forgot-password-acts.js
+export function createResetToken() {
+   const token = crypto.randomBytes(3).toString("hex").toUpperCase(); // 6-char OTP
+   const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+
+   const expires = new Date(Date.now() + 15 * 60 * 1000); // 15 mins
 
    return {
-      resetToken,
+      token,
       hashedToken,
-      resetTokenExpires
+      expires
    };
 }
 

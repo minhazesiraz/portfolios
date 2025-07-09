@@ -51,12 +51,29 @@ export default auth((req) => {
       (street) => pathname.startsWith(street)
    );
 
-   if (user && isVerified !== true) {
+   //  if (!user) {
+   //     return NextResponse.redirect(new URL(`/login`, nextUrl));
+   //  }
+
+   //  if (user && isVerified !== true && isPublicPage) {
+   //     return NextResponse.redirect(
+   //        new URL(`/accounts/awaiting-confirmation?email=${user.email}`, nextUrl)
+   //     );
+   //  }
+
+   // ✅ Redirect unverified users from protected pages (not public or confirmation page)
+   if (
+      user &&
+      isVerified !== true &&
+      !isPublicPage &&
+      !isAwaitingConfirmationPage
+   ) {
       return NextResponse.redirect(
          new URL(`/accounts/awaiting-confirmation?email=${user.email}`, nextUrl)
       );
    }
 
+   // ✅ Prevent verified users from accessing the confirmation page
    if (user && isVerified === true && isAwaitingConfirmationPage) {
       return NextResponse.redirect(new URL("/", nextUrl));
    }
@@ -65,7 +82,7 @@ export default auth((req) => {
       return null;
    }
 
-   if (!user && (isAdminPage || isEditorPage)) {
+   if (!user && (isAdminPage || isEditorPage || isAwaitingConfirmationPage)) {
       return NextResponse.redirect(new URL("/login", nextUrl));
    }
 

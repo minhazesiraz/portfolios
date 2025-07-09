@@ -1,10 +1,12 @@
 export const PUBLIC_ROUTES = [
+   "/",
    "/blog/[slug]",
    //  "/plans",
    //  "/teams",
    "/register",
-   "/accounts/awaiting-confirmation",
+   //  "/accounts/awaiting-confirmation",
    "/login",
+   "/hire-me",
    "/accounts/forgot-password",
    "/accounts/reset-password",
    "/api/auth/providers",
