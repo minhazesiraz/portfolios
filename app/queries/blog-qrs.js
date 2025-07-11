@@ -21,7 +21,12 @@ export async function getBlogs({ page = 1, limit = 3, search = "" }) {
    const skip = (page - 1) * limit;
 
    const [blogs, total] = await Promise.all([
-      Blog.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      Blog.find(query)
+         .sort({ createdAt: -1 })
+         .skip(skip)
+         .limit(limit)
+         .populate("author", "name email picture")
+         .lean(),
       Blog.countDocuments(query)
    ]);
 

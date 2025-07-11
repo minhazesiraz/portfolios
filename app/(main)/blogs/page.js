@@ -14,9 +14,10 @@ export default async function BlogsPage({ searchParams }) {
    const search = searchParams?.search || "";
 
    const { blogs, total } = await getBlogs({ page, limit, search });
+   console.log(blogs);
 
    return (
-      <div className="space-y-6 py-12 lg:py-20">
+      <div className="space-y-6 py-12 lg:py-20 px-6">
          <SearchComps search={search} />
          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {blogs.map((blog) => (
