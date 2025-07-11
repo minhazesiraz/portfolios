@@ -1,11 +1,11 @@
-import { requestOTP } from "@/app/actions/accounts/forgot-password-acts";
+import { transmitOTP } from "@/app/actions/accounts/forgot-password-acts";
 import { redirect } from "next/navigation";
 
 export default function ForgotPasswordComps() {
    const handleSubmit = async (formData) => {
       "use server";
 
-      const response = await requestOTP(formData);
+      const response = await transmitOTP(formData);
 
       if (response?.success) {
          redirect(`/accounts/OTP?email=${response.email}`);

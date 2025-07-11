@@ -1,8 +1,8 @@
 "use client";
 
 import {
-   confirmedOTP,
-   resendOTP
+   acceptOTP,
+   transmitOTP
 } from "@/app/actions/accounts/forgot-password-acts";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
@@ -40,7 +40,7 @@ export default function OTPComps() {
       if (newCode.every((char) => char !== "")) {
          const fullCode = newCode.join("");
          startTransition(async () => {
-            const res = await confirmedOTP(email, fullCode);
+            const res = await acceptOTP(email, fullCode);
             setMessage(res.message || res.error);
             if (res?.success) {
                router.push(`/accounts/change-or-reset-password?email=${email}`);
@@ -51,7 +51,7 @@ export default function OTPComps() {
 
    const handleResend = async () => {
       setResendLoading(true);
-      const res = await resendOTP(email);
+      const res = await transmitOTP(email);
       if (res?.success) {
          setMessage("A new code was sent to your email.");
          setCode(["", "", "", "", "", ""]);

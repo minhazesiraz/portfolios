@@ -49,7 +49,7 @@ export default function HorizontalTraveling({ logout }) {
          ]
       },
       { name: "PRICING", href: "/pricing", idol: <FaBangladeshiTakaSign /> },
-      { name: "BLOG", href: "/blog", idol: <SiLivejournal /> }
+      { name: "BLOGS", href: "/blogs", idol: <SiLivejournal /> }
    ];
 
    useEffect(() => {

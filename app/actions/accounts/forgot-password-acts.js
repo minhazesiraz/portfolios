@@ -7,32 +7,63 @@ import { createResetToken } from "@/utils/token-utils";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
-export async function requestOTP(formData) {
+// export async function requestOTP(formData) {
+//    await dbConnect();
+
+//    const email = formData.get("email");
+
+//    const user = await User.findOne({ email });
+//    if (!user) {
+//       return { error: "No account found with that email." };
+//    }
+
+//    // const token = crypto.randomBytes(3).toString("hex").toUpperCase(); // 6-char OTP
+//    // const expiry = Date.now() + 1000 * 60 * 10; // 10 mins
+
+//    const { token, hashedToken, expires } = createResetToken();
+
+//    user.resetToken = hashedToken;
+//    user.resetTokenExpires = expires;
+//    await user.save();
+
+//    await dispatchOTP(email, token);
+
+//    //  return { success: true, message: "Reset code sent to your email." };
+//    return { success: true, email };
+// }
+
+export async function transmitOTP(inputs) {
    await dbConnect();
 
-   const email = formData.get("email");
+   // Determine if inputs is FormData or email string
+   let email;
+   if (inputs instanceof FormData) {
+      email = inputs.get("email");
+   } else if (typeof inputs === "string") {
+      email = inputs;
+   } else {
+      return { error: "Invalid inputs provided" };
+   }
 
+   // Find user
    const user = await User.findOne({ email });
    if (!user) {
       return { error: "No account found with that email." };
    }
 
-   // const token = crypto.randomBytes(3).toString("hex").toUpperCase(); // 6-char OTP
-   // const expiry = Date.now() + 1000 * 60 * 10; // 10 mins
-
+   // Generate and save token
    const { token, hashedToken, expires } = createResetToken();
-
    user.resetToken = hashedToken;
    user.resetTokenExpires = expires;
    await user.save();
 
+   // Send OTP
    await dispatchOTP(email, token);
 
-   //  return { success: true, message: "Reset code sent to your email." };
    return { success: true, email };
 }
 
-export async function confirmedOTP(email, token) {
+export async function acceptOTP(email, token) {
    await dbConnect();
 
    //  const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
@@ -81,27 +112,27 @@ export async function updatePassword(email, newPassword) {
    return { success: true, message: "Password updated successfully" };
 }
 
-export async function resendOTP(email) {
-   await dbConnect();
+// export async function resendOTP(email) {
+//    await dbConnect();
 
-   //  const email = formData.get("email");
+//    //  const email = formData.get("email");
 
-   const user = await User.findOne({ email });
-   if (!user) {
-      return { error: "No account found with that email." };
-   }
+//    const user = await User.findOne({ email });
+//    if (!user) {
+//       return { error: "No account found with that email." };
+//    }
 
-   // const token = crypto.randomBytes(3).toString("hex").toUpperCase(); // 6-char OTP
-   // const expiry = Date.now() + 1000 * 60 * 10; // 10 mins
+//    // const token = crypto.randomBytes(3).toString("hex").toUpperCase(); // 6-char OTP
+//    // const expiry = Date.now() + 1000 * 60 * 10; // 10 mins
 
-   const { token, hashedToken, expires } = createResetToken();
+//    const { token, hashedToken, expires } = createResetToken();
 
-   user.resetToken = hashedToken;
-   user.resetTokenExpires = expires;
-   await user.save();
+//    user.resetToken = hashedToken;
+//    user.resetTokenExpires = expires;
+//    await user.save();
 
-   await dispatchOTP(email, token);
+//    await dispatchOTP(email, token);
 
-   //  return { success: true, message: "Reset code sent to your email." };
-   return { success: true };
-}
+//    //  return { success: true, message: "Reset code sent to your email." };
+//    return { success: true };
+// }
