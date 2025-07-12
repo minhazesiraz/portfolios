@@ -1,8 +1,9 @@
 "use client";
 
+// import SearchComps from "@/components/blogs/search-comps";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FaUser } from "react-icons/fa";
 import { FaBangladeshiTakaSign } from "react-icons/fa6";
@@ -18,6 +19,12 @@ export default function HorizontalTraveling({ logout }) {
    const lastScrollY = useRef(0);
    const pathname = usePathname();
    const { data: session, status } = useSession();
+   const searchParams = useSearchParams();
+
+   // Determine if it's the blogs page
+   const isBlogsPage = pathname === "/blogs";
+   // Get the 'search' query parameter for the SearchComps defaultValue
+   const currentSearchQuery = searchParams.get("search") || "";
 
    const horizontalLinks = [
       { name: "INTRO", href: "/", idol: <SiAutocannon /> },
@@ -151,12 +158,22 @@ export default function HorizontalTraveling({ logout }) {
 
                   {/* <span className="w-px h-6 bg-white"></span> */}
 
+                  {/* Conditional Search Box for Desktop */}
+                  {/* {isBlogsPage && (
+                     <div
+                     // className="w-full max-w-xs ml-4"
+                     >
+                        {" "}
+                        <SearchComps search={currentSearchQuery} />
+                     </div>
+                  )} */}
+
                   <Link
                      href="/hire-me"
                      className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 border px-2.5 py-0.5 rounded cursor-pointer ${
                         pathname === "/hire-me"
-                           ? "text-blue-500 dark:text-blue-400"
-                           : "text-gray-700 dark:text-gray-200"
+                           ? "text-blue-500 dark:text-blue-400 border-gray-200"
+                           : "text-gray-700 dark:text-gray-200 dark:border-gray-600"
                      }`}
                   >
                      <span className="">HIRE ME</span>

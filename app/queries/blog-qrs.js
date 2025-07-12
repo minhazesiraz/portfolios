@@ -4,7 +4,7 @@
 import dbConnect from "@/config/db";
 import Blog from "@/models/Blog";
 
-export async function getBlogs({ page = 1, limit = 3, search = "" }) {
+export async function getBlogs({ page = 1, limit = 6, search = "" }) {
    await dbConnect();
 
    const query = {};

@@ -1,5 +1,5 @@
 import { getBlogBySlug, getRelevantBlogsByTags } from "@/app/queries/blog-qrs";
-import Link from "next/link";
+import CardOfSlugComps from "@/components/blogs/card-of-slug-comps";
 import { notFound } from "next/navigation";
 
 // export async function generateMetadata({ params }) {
@@ -61,7 +61,7 @@ import { notFound } from "next/navigation";
 }
 
 export default async function DetailsPage({ params }) {
-   const { slug } = params;
+   const { slug } = await params;
 
    const blog = await getBlogBySlug(slug);
 
@@ -74,38 +74,41 @@ export default async function DetailsPage({ params }) {
    });
 
    return (
-      <div className="max-w-3xl mx-auto px-4 py-12 lg:py-20 space-y-10">
-         {/* Main Blog Content */}
-         <div>
-            <h1 className="text-3xl font-bold mb-4">{blog.title}</h1>
-            <p className="text-gray-500 text-sm mb-2">
-               Published on: {new Date(blog.createdAt).toLocaleDateString()}
-            </p>
+      // <div className="max-w-3xl mx-auto px-4 py-12 lg:py-20 space-y-10">
+      //    {/* Main Blog Content */}
+      //    <div>
+      //       <h1 className="text-3xl font-bold mb-4">{blog.title}</h1>
+      //       <p className="text-gray-500 text-sm mb-2">
+      //          Published on: {new Date(blog.createdAt).toLocaleDateString()}
+      //       </p>
 
-            <div
-               className="prose max-w-none"
-               //  dangerouslySetInnerHTML={{ __html: blog.content }}
-            />
-         </div>
+      //       <div
+      //          className="prose max-w-none"
+      //          //  dangerouslySetInnerHTML={{ __html: blog.content }}
+      //       />
+      //    </div>
 
-         {/* Related Blogs */}
-         {relatedBlogs.length > 0 && (
-            <div className="border-t pt-8">
-               <h2 className="text-xl font-semibold mb-4">Related Blogs</h2>
-               <ul className="space-y-4">
-                  {relatedBlogs.map((rel) => (
-                     <li key={rel._id}>
-                        <Link
-                           href={`/blogs/${rel.slug}`}
-                           className="text-blue-600 hover:underline"
-                        >
-                           {rel.titles}
-                        </Link>
-                     </li>
-                  ))}
-               </ul>
-            </div>
-         )}
-      </div>
+      //    {/* Related Blogs */}
+      //    {relatedBlogs.length > 0 && (
+      //       <div className="border-t pt-8">
+      //          <h2 className="text-xl font-semibold mb-4">Related Blogs</h2>
+      //          <ul className="space-y-4">
+      //             {relatedBlogs.map((rel) => (
+      //                <li key={rel._id}>
+      //                   <Link
+      //                      href={`/blogs/${rel.slug}`}
+      //                      className="text-blue-600 hover:underline"
+      //                   >
+      //                      {rel.titles}
+      //                   </Link>
+      //                </li>
+      //             ))}
+      //          </ul>
+      //       </div>
+      //    )}
+      // </div>
+      <>
+         <CardOfSlugComps blog={blog} relevant_blogs={relatedBlogs} />
+      </>
    );
 }

@@ -72,7 +72,7 @@ export default function CardOfBlogs({ blog }) {
                   {blog.descriptions.slice(0, 125)}
                </p>
                <Link
-                  href={blog.slug}
+                  href={`blogs/${blog.slug}`}
                   className="inline-block mt-4 text-blue-500 underline hover:text-blue-400"
                >
                   Read more
