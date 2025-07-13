@@ -1,5 +1,50 @@
+import { getBlogBySlug } from "@/app/queries/blog-qrs";
+import ShareComps from "@/components/blogs/share-comps";
 import Image from "next/image";
 import Link from "next/link";
+
+export async function generateMetadata({ params }) {
+   const { slug } = await params;
+
+   const blog = await getBlogBySlug(slug);
+
+   if (!blog) {
+      return {
+         titles: "Blog not found",
+         descriptions: "This blog does not exist or is no longer published."
+      };
+   }
+
+   const titles = blog.titles;
+   const descriptions = blog.descriptions.slice(0, 150);
+   const images = blog.thumbnail || "https://picsum.photos/id/1081/800/600";
+   const url = `${process.env.NEXT_PUBLIC_URL}/blogs/${slug}`;
+
+   return {
+      title: titles,
+      description: descriptions,
+      openGraph: {
+         title: titles,
+         description: descriptions,
+         type: "article",
+         url,
+         images: [
+            {
+               url: images,
+               width: 1200,
+               height: 630,
+               alt: titles
+            }
+         ]
+      },
+      twitter: {
+         card: "summary_large_image",
+         title: titles,
+         description: descriptions,
+         images: [images]
+      }
+   };
+}
 
 const CardOfSlugComps = ({ blog, relevant_blogs }) => {
    return (
@@ -7,13 +52,33 @@ const CardOfSlugComps = ({ blog, relevant_blogs }) => {
          <div className="container px-6 py-12 lg:py-20 mx-auto">
             <div className="lg:flex lg:-mx-6">
                <div className="lg:w-3/4 lg:px-6">
-                  <Image
-                     className="object-cover object-center w-full h-80 xl:h-[28rem] rounded-xl"
-                     src="https://images.unsplash.com/photo-1624996379697-f01d168b1a52?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
-                     alt="Laptop with UI design"
-                     width={1470}
-                     height={448} // Approximately 28rem in pixels (1rem = 16px, 28*16 = 448)
-                  />
+                  {/* Share */}
+                  {/* <div className="relative">
+                     <Image
+                        className="object-cover object-center w-full h-80 xl:h-[28rem] rounded-xl"
+                        src="https://images.unsplash.com/photo-1624996379697-f01d168b1a52?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+                        alt="Laptop with UI design"
+                        width={1470}
+                        height={448} // Approximately 28rem in pixels (1rem = 16px, 28*16 = 448)
+                     />
+                     <div className="absolute left-0 bottom-0">
+                        <ShareComps />
+                     </div>
+                  </div> */}
+                  <div className="relative">
+                     <Image
+                        className="object-cover object-center w-full h-80 xl:h-[28rem] rounded-xl"
+                        src="https://images.unsplash.com/photo-1624996379697-f01d168b1a52?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+                        alt="Laptop with UI design"
+                        width={1470}
+                        height={448} // Approximately 28rem in pixels (1rem = 16px, 28*16 = 448)
+                     />
+
+                     {/* ShareComps inside image container, bottom-left corner */}
+                     <div className="absolute bottom-4 left-4 z-10">
+                        <ShareComps blog={blog} />
+                     </div>
+                  </div>
 
                   <div>
                      {/* <p className="mt-6 text-sm text-blue-500 uppercase">
