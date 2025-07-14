@@ -1,3 +1,4 @@
+// import AvatarComps from "@/app/components/AvatarComps";
 import VerticalTravelingComps from "@/app/components/dashboard/VerticalTraveling";
 import LogoutComps from "@/app/components/LogoutComps";
 

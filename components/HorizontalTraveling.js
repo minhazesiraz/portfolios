@@ -12,7 +12,7 @@ import { LuHandshake } from "react-icons/lu";
 import { SiAutocannon, SiLivejournal, SiWorkplace } from "react-icons/si";
 import FlyoutMenus from "./FlyoutMenus";
 
-export default function HorizontalTraveling({ logout }) {
+export default function HorizontalTraveling({ avatar, logout }) {
    const [isOpen, setIsOpen] = useState(false);
    const [visible, setVisible] = useState(true);
    const [serviceOpen, setServiceOpen] = useState(false);
@@ -179,6 +179,9 @@ export default function HorizontalTraveling({ logout }) {
                      <span className="">HIRE ME</span>
                      {/* </div> */}
                   </Link>
+                  {/* <AvatarComps /> */}
+                  {avatar}
+                  {/* {logout} */}
                </div>
 
                {/* Mobile menu button */}
@@ -283,6 +286,7 @@ export default function HorizontalTraveling({ logout }) {
                      </Link>
                   )} */}
                   {logout}
+                  {/* {avatar} */}
                </div>
             </div>
          </aside>

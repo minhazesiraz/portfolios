@@ -1,8 +1,9 @@
 // app/components/AvatarSection.tsx
+import { handleLogout } from "@/app/actions/granting/logout-acts";
 import { auth } from "@/auth";
 import Link from "next/link";
 import { BiLogInCircle } from "react-icons/bi";
-import { handleLogout } from "../actions/granting/logout-acts";
+// import { handleLogout } from "../actions/granting/logout-acts";
 
 export default async function LogoutComps() {
    // const session = await getServerSession(authOptions);

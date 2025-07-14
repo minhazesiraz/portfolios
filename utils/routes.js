@@ -45,3 +45,35 @@ export const AWAITING_CONFIRMATION_ROUTES = [
    //  "/register",
    //  "/login"
 ];
+
+// // app/utils/routes.js
+
+// export const PUBLIC_ROUTES = [
+//    "/",
+//    "/blog", // Base path for dynamic blog posts
+//    "/register",
+//    "/login",
+//    "/hire-me",
+//    "/accounts/forgot-password",
+//    "/accounts/reset-password"
+//    // NextAuth.js API routes are handled explicitly in middleware.js
+//    // No need to list them here as public routes for path matching.
+// ];
+
+// export const ADMIN_ROUTES = [
+//    "/dashboard",
+//    "/dashboard/settings",
+//    "/dashboard/users" // Base path for dynamic user pages
+// ];
+
+// export const EDITOR_ROUTES = ["/dashboard", "/dashboard/posts"];
+
+// // Awaiting confirmation routes are for users who need to verify their email.
+// export const AWAITING_CONFIRMATION_ROUTES = ["/accounts/awaiting-confirmation"];
+
+// // VERIFIED_ROUTES was removed as its logic is now implicitly handled
+// // by the general flow: if a user is not verified and tries to access
+// // a non-public, non-awaiting-confirmation page, they are redirected.
+// // If you have specific pages that *only* verified users can see,
+// // and these are not covered by admin/editor roles, you could add them here
+// // and add a specific check in the middleware.
