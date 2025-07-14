@@ -21,10 +21,10 @@ export const PUBLIC_ROUTES = [
 ];
 export const ADMIN_ROUTES = [
    "/dashboard",
-   "/dashboard/admin/settings",
-   "/dashboard/admin/users"
+   "/dashboard/settings",
+   "/dashboard/users"
 ];
-export const EDITOR_ROUTES = ["/dashboard", "/dashboard/editor/posts"];
+export const EDITOR_ROUTES = ["/dashboard", "/dashboard/posts"];
 // export const CLIENT_ROUTES = [];
 export const VERIFIED_ROUTES = [
    //  "/accounts/awaiting-confirmation",

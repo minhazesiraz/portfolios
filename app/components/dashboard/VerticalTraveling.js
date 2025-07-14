@@ -17,18 +17,23 @@ const VerticalTravelingComps = async ({ logout }) => {
 
    const dashboardLinks = [
       {
+         name: "DASHBOARD",
+         href: "/dashboard",
+         idol: <SiAutocannon />
+      },
+      {
          name: "USERS",
-         href: "/dashboard/admin/users",
+         href: "/dashboard/users",
          idol: <SiAutocannon />,
          isAdmin: true
       },
       {
          name: "SETTINGS",
-         href: "/dashboard/admin/settings",
+         href: "/dashboard/settings",
          idol: <SiWorkplace />,
          isAdmin: true
       },
-      { name: "POSTS", href: "/dashboard/editor/posts", idol: <FaUser /> }
+      { name: "POSTS", href: "/dashboard/posts", idol: <FaUser /> }
    ];
 
    const verticalLinks = [
@@ -65,7 +70,7 @@ const VerticalTravelingComps = async ({ logout }) => {
    ];
 
    return (
-      <aside className="flex flex-col w-64 h-screen px-4 py-8 overflow-y-auto bg-white border-r rtl:border-r-0 rtl:border-l dark:bg-gray-900 dark:border-gray-700">
+      <aside className="fixed flex flex-col w-64 h-screen px-4 py-8 overflow-y-auto bg-white border-r rtl:border-r-0 rtl:border-l dark:bg-gray-900 dark:border-gray-700">
          <a href="#" className="mx-auto">
             <Image
                className="w-auto h-6 sm:h-7"

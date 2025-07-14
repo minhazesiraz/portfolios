@@ -3,6 +3,7 @@ import { getUsers } from "@/app/queries/user-qrs";
 import { formattedDateWithRelativeTime } from "@/utils/formatted-date-with-relative-time";
 import Image from "next/image";
 import Link from "next/link";
+import { FiEdit } from "react-icons/fi";
 
 const UsersComps = async () => {
    const { users, total } = await getUsers();
@@ -162,21 +163,21 @@ const UsersComps = async () => {
                                  scope="col"
                                  className="px-4 py-3.5 text-sm font-normal text-left rtl:text-right text-gray-500 dark:text-gray-400"
                               >
-                                 Access level
+                                 Privileges
                               </th>
 
                               <th
                                  scope="col"
                                  className="px-4 py-3.5 text-sm font-normal text-left rtl:text-right text-gray-500 dark:text-gray-400"
                               >
-                                 Identifier
+                                 Avatar
                               </th>
 
                               <th
                                  scope="col"
                                  className="px-4 py-3.5 text-sm font-normal text-left rtl:text-right text-gray-500 dark:text-gray-400"
                               >
-                                 Created At
+                                 Created On
                               </th>
 
                               <th scope="col" className="relative py-3.5 px-4">
@@ -215,15 +216,18 @@ const UsersComps = async () => {
                                        </td>
                                        <td className="px-12 py-4 text-sm font-medium whitespace-nowrap">
                                           <div
-                                             className={`inline px-3 py-1 text-sm font-normal rounded-full gap-x-2 ${
+                                             className={`inline px-1.5 py-1 text-sm font-normal gap-x-2 ${
                                                 isVerified
                                                    ? "text-emerald-500 bg-emerald-100/60"
                                                    : "text-red-500 bg-red-100/60"
-                                             } dark:bg-gray-800`}
+                                             } dark:bg-gray-800 outline-2 outline-offset-2 outline-solid`}
+                                             style={{
+                                                borderRadius: "25px 8px 8px 8px"
+                                             }}
                                           >
                                              {isVerified
-                                                ? "Active"
-                                                : "Inactive"}
+                                                ? "✓ VERIFIED"
+                                                : "✗ UNVERIFIED"}
                                           </div>
                                        </td>
                                        <td className="px-4 py-4 text-sm whitespace-nowrap">
@@ -267,26 +271,17 @@ const UsersComps = async () => {
                                           {formattedDate}
                                           <br />
                                           <span className="text-xs text-gray-500 dark:text-gray-400">
-                                             ({relativeTime})
+                                             {relativeTime}
                                           </span>
                                        </td>
                                        <td className="px-4 py-4 text-sm whitespace-nowrap">
-                                          <button className="px-1 py-1 text-gray-500 transition-colors duration-200 rounded-lg dark:text-gray-300 hover:bg-gray-100">
-                                             <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                fill="none"
-                                                viewBox="0 0 24 24"
-                                                strokeWidth="1.5"
-                                                stroke="currentColor"
-                                                className="w-6 h-6"
-                                             >
-                                                <path
-                                                   strokeLinecap="round"
-                                                   strokeLinejoin="round"
-                                                   d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"
-                                                />
-                                             </svg>
-                                          </button>
+                                          <Link
+                                             href={`/dashboard/users/${_id}`}
+                                          >
+                                             <button className="px-1 py-1 text-gray-500 transition-colors duration-200 rounded-lg dark:text-gray-300 hover:text-blue-500 text-2xl cursor-pointer">
+                                                <FiEdit />
+                                             </button>
+                                          </Link>
                                        </td>
                                     </tr>
                                  );

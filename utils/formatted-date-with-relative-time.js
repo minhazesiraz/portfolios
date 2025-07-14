@@ -4,11 +4,14 @@ export function formattedDateWithRelativeTime(dateString) {
    const now = new Date();
 
    const formattedDate = date.toLocaleDateString("en-US", {
-      year: "numeric",
+      weekday: "long",
+      year: "2-digit",
       month: "long",
       day: "numeric",
       hour: "numeric",
-      minute: "numeric"
+      minute: "numeric",
+      second: "numeric",
+      hour12: false
    });
 
    const differenceTime = Math.abs(now.getTime() - date.getTime());
@@ -16,11 +19,11 @@ export function formattedDateWithRelativeTime(dateString) {
 
    let relativeTime = "";
    if (differenceDays === 0) {
-      relativeTime = "today";
+      relativeTime = "Earlier today";
    } else if (differenceDays === 1) {
-      relativeTime = "1 day ago";
+      relativeTime = "Yesterday";
    } else {
-      relativeTime = `${differenceDays} days ago`;
+      relativeTime = `${differenceDays} days earlier`;
    }
 
    return { formattedDate, relativeTime };
