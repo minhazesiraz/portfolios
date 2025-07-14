@@ -22,7 +22,8 @@ export const PUBLIC_ROUTES = [
 export const ADMIN_ROUTES = [
    "/dashboard",
    "/dashboard/settings",
-   "/dashboard/users"
+   "/dashboard/users",
+   "/dashboard/users/[_id]"
 ];
 export const EDITOR_ROUTES = ["/dashboard", "/dashboard/posts"];
 // export const CLIENT_ROUTES = [];

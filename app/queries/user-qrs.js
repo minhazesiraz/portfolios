@@ -11,3 +11,14 @@ export async function getUsers() {
 
    return { users, total }; // Returns an object containing the array of users and the total count
 }
+
+export async function getSpecificUser(uid) {
+   await dbConnect();
+   try {
+      const user = await User.findById(uid).lean();
+      return user;
+   } catch (error) {
+      console.error("Error fetching specific user:", error);
+      return null;
+   }
+}
