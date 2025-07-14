@@ -279,3 +279,53 @@ export default function HorizontalTraveling({ logout }) {
       </>
    );
 }
+
+// import React from 'react';
+
+// function formatDateAndRelativeTime(createdAt) {
+//   const date = new Date(createdAt); // Ensure createdAt is a valid date string or Date object
+//   const now = new Date(); // Get the current date and time
+
+//   // Format the date for display (e.g., "July 14, 2025")
+//   const formattedDate = date.toLocaleDateString("en-US", {
+//     year: "numeric",
+//     month: "long",
+//     day: "numeric"
+//   });
+
+//   // Calculate the difference in milliseconds
+//   const diffTime = Math.abs(now.getTime() - date.getTime());
+
+//   // Calculate the difference in days
+//   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); // Convert ms to days
+
+//   let relativeTime = "";
+//   if (diffDays === 0) {
+//     relativeTime = "today";
+//   } else if (diffDays === 1) {
+//     relativeTime = "1 day ago";
+//   } else {
+//     relativeTime = `${diffDays} days ago`;
+//   }
+
+//   // Combine them for display, or return separately as needed
+//   return { formattedDate, relativeTime, fullDisplay: `${formattedDate} (${relativeTime})` };
+// }
+
+// // Example usage in a React component:
+// export default function BlogPost({ createdAt }) {
+//   const { formattedDate, relativeTime } = formatDateAndRelativeTime(createdAt);
+
+//   return (
+//     <div>
+//       <p>Published on: {formattedDate}</p>
+//       <p>({relativeTime})</p>
+//       {/* Or combine them directly */}
+//       <p>Published: {formattedDate} ({relativeTime})</p>
+//     </div>
+//   );
+// }
+
+// To test with a value
+// <BlogPost createdAt="2025-07-10T12:00:00Z" /> // Example: 4 days ago from July 14, 2025
+// <BlogPost createdAt="2025-07-14T03:00:00Z" /> // Example: Today

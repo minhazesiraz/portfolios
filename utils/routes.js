@@ -19,8 +19,12 @@ export const PUBLIC_ROUTES = [
    "/api/auth/signout",
    "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap"
 ];
-export const ADMIN_ROUTES = ["/dashboard/admin"];
-export const EDITOR_ROUTES = ["/dashboard/editor"];
+export const ADMIN_ROUTES = [
+   "/dashboard",
+   "/dashboard/admin/settings",
+   "/dashboard/admin/users"
+];
+export const EDITOR_ROUTES = ["/dashboard", "/dashboard/editor/posts"];
 // export const CLIENT_ROUTES = [];
 export const VERIFIED_ROUTES = [
    //  "/accounts/awaiting-confirmation",

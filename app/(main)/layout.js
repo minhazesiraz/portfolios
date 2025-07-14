@@ -1,4 +1,3 @@
-// "use client";
 import Footer from "@/components/Footer";
 import HorizontalTraveling from "@/components/HorizontalTraveling";
 import LogoutComps from "../components/LogoutComps";
