@@ -12,13 +12,31 @@ export async function getUsers() {
    return { users, total }; // Returns an object containing the array of users and the total count
 }
 
-export async function getSpecificUser(uid) {
+export async function getSpecificUser(_id) {
    await dbConnect();
    try {
-      const user = await User.findById(uid).lean();
+      const user = await User.findById(_id).lean();
       return user;
    } catch (error) {
       console.error("Error fetching specific user:", error);
       return null;
    }
 }
+
+// import mongoose from "mongoose";
+
+// export async function getSpecificUser(id) {
+//    await dbConnect();
+
+//    if (!mongoose.Types.ObjectId.isValid(id)) return null;
+
+//    try {
+//       const user = await User.findById(id).lean();
+//       if (!user) return null;
+
+//       return convertsAMongoDoc(user); // Converts _id and dates to strings
+//    } catch (error) {
+//       console.error("Error fetching user:", error);
+//       return null;
+//    }
+// }

@@ -10,6 +10,12 @@ const nextConfig = {
          },
          {
             protocol: "https",
+            hostname: "drive.google.com",
+            port: "",
+            pathname: "/**"
+         },
+         {
+            protocol: "https",
             hostname: "i.pravatar.cc",
             port: "",
             pathname: "/**"

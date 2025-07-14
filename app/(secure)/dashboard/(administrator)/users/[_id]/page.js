@@ -1,23 +1,19 @@
-// app/dashboard/admin/users/[id]/page.jsx
-// This is a Server Component by default in Next.js App Router
-
-import { updateUserRole } from "@/app/actions/administrator/user-acts"; // Import your Server Action
-// import { getSpecificUser } from "@/app/queries/user-qrs"; // Your query to fetch a user
+import { updateUserRole } from "@/app/actions/administrator/user-acts";
 import { getSpecificUser } from "@/app/queries/user-qrs";
-import Image from "next/image"; // If you want to display user image
-import { notFound } from "next/navigation"; // For handling user not found
+import { convertsAMongoDoc } from "@/utils/converts-a-mongodb-doc";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+
+const allowedRoles = ["admin", "editor"];
 
 export default async function UserDetailPage({ params }) {
-   const { uid } = params;
+   const { _id } = await params;
+   const userData = await getSpecificUser(_id);
+   //  console.log("detail page:", user);
 
-   const user = await getSpecificUser(uid);
+   if (!userData) notFound();
 
-   if (!user) {
-      notFound(); // Redirects to Next.js 404 page
-   }
-
-   // Define allowed roles (ensure this matches the server action)
-   const allowedRoles = ["admin", "editor"];
+   const user = convertsAMongoDoc(userData); // Convert _id, date fields etc.
 
    return (
       <section className="container px-4 py-8 mx-auto">
@@ -53,10 +49,14 @@ export default async function UserDetailPage({ params }) {
                </div>
             </div>
 
-            {/* The native HTML form that directly calls the Server Action */}
+            {/* FORM to update user role */}
             <form action={updateUserRole} className="space-y-4">
-               {/* Hidden input to pass the user ID */}
-               <input type="hidden" name="uid" value={user._id} />
+               <input
+                  type="hidden"
+                  name="_id"
+                  value={user._id}
+                  //  value={user._id.toString()}
+               />
 
                <div>
                   <label
@@ -67,8 +67,8 @@ export default async function UserDetailPage({ params }) {
                   </label>
                   <select
                      id="role"
-                     name="role" // IMPORTANT: This `name` attribute maps to `formData.get('role')`
-                     defaultValue={user.role} // Set the current role as default
+                     name="role"
+                     defaultValue={user.role}
                      className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
                   >
                      {allowedRoles.map((roleOption) => (
@@ -80,7 +80,6 @@ export default async function UserDetailPage({ params }) {
                   </select>
                </div>
 
-               {/* Submit button - no need for useFormStatus in this component directly */}
                <button
                   type="submit"
                   className="px-6 py-2 leading-5 text-white transition-colors duration-200 transform bg-blue-500 rounded-md hover:bg-blue-600 focus:outline-none focus:bg-blue-600"
@@ -93,12 +92,9 @@ export default async function UserDetailPage({ params }) {
    );
 }
 
-// Metadata for SEO (no changes)
 export async function generateMetadata({ params }) {
-   const { uid } = params;
-   const user = await getSpecificUser(uid);
-   if (!user) {
-      return { title: "User Not Found" };
-   }
-   return { title: `Manage ${user.name}` };
+   const { _id } = await params;
+   const user = await getSpecificUser(_id);
+   if (!user) return { title: "User Not Found" };
+   return { title: `${user.name} | Minhaz E Siraz` };
 }

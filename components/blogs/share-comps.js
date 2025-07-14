@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { GrShareOption } from "react-icons/gr";
-import { MdWhatsapp } from "react-icons/md";
-import { PiTelegramLogoThin } from "react-icons/pi";
 import {
    SlSocialFacebook,
    SlSocialLinkedin,
@@ -14,12 +12,12 @@ export default function ShareComps({ blog }) {
    const baseUrl = process.env.NEXT_PUBLIC_URL || "https://minhazesiraz.com";
 
    const shares = [
-      {
-         logos: <MdWhatsapp />,
-         href: `https://api.whatsapp.com/send?text=${encodeURIComponent(
-            `${titles} ${baseUrl}/blogs/${slug}`
-         )}`
-      },
+      // {
+      //    logos: <MdWhatsapp />,
+      //    href: `https://api.whatsapp.com/send?text=${encodeURIComponent(
+      //       `${titles} ${baseUrl}/blogs/${slug}`
+      //    )}`
+      // },
       {
          logos: <SlSocialFacebook />,
          href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
@@ -37,13 +35,13 @@ export default function ShareComps({ blog }) {
          href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(
             `${baseUrl}/blogs/${slug}`
          )}&text=${encodeURIComponent(titles)}`
-      },
-      {
-         logos: <PiTelegramLogoThin />,
-         href: `https://t.me/share/url?url=${encodeURIComponent(
-            `${baseUrl}/blogs/${slug}`
-         )}&text=${encodeURIComponent(titles)}`
       }
+      // {
+      //    logos: <PiTelegramLogoThin />,
+      //    href: `https://t.me/share/url?url=${encodeURIComponent(
+      //       `${baseUrl}/blogs/${slug}`
+      //    )}&text=${encodeURIComponent(titles)}`
+      // }
    ];
 
    return (

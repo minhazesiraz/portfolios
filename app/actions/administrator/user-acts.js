@@ -1,32 +1,39 @@
-// app/actions/user-actions.js
 "use server";
 
-import { auth } from "@/auth"; // Assuming you have auth configured
+import { auth } from "@/auth";
 import dbConnect from "@/config/db";
 import User from "@/models/User";
 import { revalidatePath } from "next/cache";
 
-/**
- * Updates a user's role in the database.
- * @param {FormData} formData - The form data containing userId and newRole.
- */
 export async function updateUserRole(formData) {
-   // Authorization check (crucial for admin actions)
    const session = await auth();
+
    if (!session || session.user.role !== "admin") {
-      return { success: false, message: "Unauthorized access." };
+      return {
+         success: false,
+         message: "Unauthorized access.",
+         user: null
+      };
    }
 
-   const userId = formData.get("userId");
+   const userId = formData.get("_id");
    const newRole = formData.get("role");
 
    if (!userId || !newRole) {
-      return { success: false, message: "User ID and Role are required." };
+      return {
+         success: false,
+         message: "User ID and Role are required.",
+         user: null
+      };
    }
 
-   const allowedRoles = ["admin", "editor", "user"];
+   const allowedRoles = ["admin", "editor"];
    if (!allowedRoles.includes(newRole)) {
-      return { success: false, message: "Invalid role provided." };
+      return {
+         success: false,
+         message: "Invalid role provided.",
+         user: null
+      };
    }
 
    try {
@@ -36,30 +43,33 @@ export async function updateUserRole(formData) {
          userId,
          { role: newRole },
          { new: true, runValidators: true }
-      );
+      ).lean();
 
       if (!updatedUser) {
-         return { success: false, message: "User not found." };
+         return {
+            success: false,
+            message: "User not found.",
+            user: null
+         };
       }
 
-      revalidatePath("/dashboard/admin/users");
-      revalidatePath(`/dashboard/admin/users/${userId}`); // Revalidate the specific user detail page
-      // revalidatePath is important for the UI to reflect changes
+      revalidatePath("/dashboard/users");
+      revalidatePath(`/dashboard/users/${userId}`);
 
       return {
          success: true,
-         message: `User ${updatedUser.name}'s role updated to ${updatedUser.role}.`
+         message: `User ${updatedUser.name}'s role updated to ${updatedUser.role}.`,
+         user: {
+            ...updatedUser,
+            _id: updatedUser._id.toString()
+         }
       };
    } catch (error) {
       console.error("Error updating user role:", error);
-      if (error.name === "ValidationError") {
-         return {
-            success: false,
-            message: `Validation Error: ${error.message}`
-         };
-      }
-      return { success: false, message: "Failed to update user role." };
+      return {
+         success: false,
+         message: "Failed to update user role.",
+         user: null
+      };
    }
 }
-
-// ... (keep your existing deleteUser and toggleUserBlockStatus actions if any)
