@@ -51,15 +51,15 @@ export default function AvatarDropdown({ user, logoutForm }) {
                </div>
 
                <Link
-                  href="/profile"
+                  href="/CMS"
                   className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
                   onClick={() => setIsOpen(false)}
                >
-                  Profile
+                  CMS DASH
                </Link>
 
                <Link
-                  href="/settings"
+                  href="/CMS/settings"
                   className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
                   onClick={() => setIsOpen(false)}
                >

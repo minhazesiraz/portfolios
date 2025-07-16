@@ -1,0 +1,211 @@
+"use client";
+
+import { updatePosts } from "@/app/actions/editor/posts-acts";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+
+const initialState = {
+   success: false,
+   message: "",
+   errors: {},
+   slug: ""
+};
+
+export default function EditBlogForm({ blogPost }) {
+   const router = useRouter();
+   const [state, setState] = useState(initialState);
+   const [isPending, startTransition] = useTransition();
+
+   if (!blogPost || !blogPost._id) {
+      return (
+         <div className="min-h-screen flex items-center justify-center">
+            <p className="text-red-500">
+               Error: Blog post data is missing or invalid.
+            </p>
+         </div>
+      );
+   }
+
+   async function handleSubmit(formData) {
+      const res = await updatePosts(blogPost._id, initialState, formData);
+      console.log("Redirecting to slug:", res.slug);
+
+      startTransition(() => {
+         setState(res);
+
+         // Redirect if successful
+         if (res.success && res.slug) {
+            router.push(`/blogs/${res.slug}`);
+         }
+      });
+   }
+
+   return (
+      <div className="min-h-screen bg-gray-100 dark:bg-gray-900 flex items-center justify-center p-4 sm:p-6 lg:p-8 font-inter">
+         <div className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 sm:p-8">
+            <h2 className="text-3xl font-bold text-gray-800 dark:text-white text-center mb-8">
+               Edit Blog Post
+            </h2>
+
+            <form action={handleSubmit} className="space-y-6">
+               <input
+                  type="hidden"
+                  name="currentThumbnailUrl"
+                  value={blogPost.thumbnail || ""}
+               />
+
+               {/* Title Input */}
+               <div>
+                  <label
+                     htmlFor="titles"
+                     className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
+                  >
+                     Title <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                     type="text"
+                     id="titles"
+                     name="titles"
+                     required
+                     minLength={5}
+                     maxLength={120}
+                     defaultValue={blogPost.titles}
+                     placeholder="Your blog post title (5-120 characters)"
+                     className="block w-full px-4 py-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
+                  />
+                  {state?.errors?.titles && (
+                     <p className="mt-1 text-sm text-red-500">
+                        {state.errors.titles}
+                     </p>
+                  )}
+               </div>
+
+               {/* Description */}
+               <div>
+                  <label
+                     htmlFor="descriptions"
+                     className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
+                  >
+                     Description <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                     id="descriptions"
+                     name="descriptions"
+                     required
+                     minLength={100}
+                     rows={8}
+                     defaultValue={blogPost.descriptions}
+                     placeholder="Write your blog post content here (at least 100 characters)"
+                     className="block w-full px-4 py-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
+                  ></textarea>
+                  {state?.errors?.descriptions && (
+                     <p className="mt-1 text-sm text-red-500">
+                        {state.errors.descriptions}
+                     </p>
+                  )}
+               </div>
+
+               {/* Tags */}
+               <div>
+                  <label
+                     htmlFor="tags"
+                     className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
+                  >
+                     Tags (comma-separated)
+                  </label>
+                  <input
+                     type="text"
+                     id="tags"
+                     name="tags"
+                     defaultValue={blogPost.tags?.join(", ") || ""}
+                     placeholder="e.g., technology, programming"
+                     className="block w-full px-4 py-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
+                  />
+               </div>
+
+               {/* Thumbnail */}
+               <div>
+                  <label
+                     htmlFor="thumbnail"
+                     className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
+                  >
+                     Thumbnail Image
+                  </label>
+                  {blogPost.thumbnail && (
+                     <div className="mb-2">
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
+                           Current Thumbnail:
+                        </p>
+                        <Image
+                           src={blogPost.thumbnail}
+                           width={128}
+                           height={128}
+                           alt="Current Thumbnail"
+                           className="w-32 h-auto rounded-md object-cover"
+                        />
+                     </div>
+                  )}
+                  <input
+                     type="file"
+                     id="thumbnail"
+                     name="thumbnail"
+                     accept="image/*"
+                     className="block w-full px-4 py-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
+                  />
+                  {state?.errors?.thumbnail && (
+                     <p className="mt-1 text-sm text-red-500">
+                        {state.errors.thumbnail}
+                     </p>
+                  )}
+               </div>
+
+               {/* Published */}
+               <div className="flex items-center">
+                  <input
+                     type="checkbox"
+                     id="published"
+                     name="published"
+                     defaultChecked={blogPost.published}
+                     //  defaultChecked={Boolean(blogPost.published)}
+                     className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                  />
+                  <label
+                     htmlFor="published"
+                     className="ml-2 text-sm font-medium text-gray-700 dark:text-gray-200"
+                  >
+                     Publish immediately
+                  </label>
+               </div>
+
+               {/* Submit Button */}
+               <button
+                  type="submit"
+                  disabled={isPending}
+                  className="w-full px-6 py-3 mt-4 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-md hover:bg-blue-500 focus:outline-none focus:ring focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed"
+               >
+                  {isPending ? "Updating..." : "Update Post"}
+               </button>
+
+               {/* Server Messages */}
+               {state?.message && (
+                  <p
+                     className={`mt-4 text-center text-sm font-medium ${
+                        state.success
+                           ? "text-green-600 dark:text-green-400"
+                           : "text-red-600 dark:text-red-400"
+                     }`}
+                  >
+                     {state.message}
+                  </p>
+               )}
+               {state?.errors?.slug && (
+                  <p className="mt-1 text-sm text-red-500 text-center">
+                     {state.errors.slug}
+                  </p>
+               )}
+            </form>
+         </div>
+      </div>
+   );
+}

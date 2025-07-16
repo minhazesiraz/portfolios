@@ -6,8 +6,8 @@ import {
    SlSocialTwitter
 } from "react-icons/sl";
 
-export default function ShareComps({ blog }) {
-   const { slug, titles } = blog;
+export default function ShareComps({ posts }) {
+   const { slug, titles } = posts;
 
    const baseUrl = process.env.NEXT_PUBLIC_URL || "https://minhazesiraz.com";
 

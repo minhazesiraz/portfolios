@@ -75,7 +75,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                console.log("Login successful!", user._id.toString());
 
                return {
-                  id: user._id.toString(),
+                  uid: user._id.toString(), // Changed
                   name: user.name,
                   email: user.email,
                   isVerified: user.isVerified,
@@ -96,7 +96,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
    callbacks: {
       async jwt({ token, user, account }) {
          if (user) {
-            token.id = user.id;
+            token.sub = user.uid; // Changed
+            token.uid = user.uid; // Changed
             token.role = user.role;
             token.email = user.email;
             token.name = user.name;
@@ -110,7 +111,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
 
       async session({ session, token }) {
-         session.user.id = token.id;
+         session.user.uid = token.uid; // Changed
          session.user.role = token.role;
          session.user.email = token.email;
          session.user.name = token.name;

@@ -17,23 +17,23 @@ const VerticalTravelingComps = async ({ logout }) => {
 
    const dashboardLinks = [
       {
-         name: "DASHBOARD",
-         href: "/dashboard",
+         name: "CMS DASH",
+         href: "/CMS",
          idol: <SiAutocannon />
       },
       {
          name: "USERS",
-         href: "/dashboard/users",
+         href: "/CMS/users",
          idol: <SiAutocannon />,
          isAdmin: true
       },
       {
          name: "SETTINGS",
-         href: "/dashboard/settings",
+         href: "/CMS/settings",
          idol: <SiWorkplace />,
          isAdmin: true
       },
-      { name: "POSTS", href: "/dashboard/posts", idol: <FaUser /> }
+      { name: "POSTS", href: "/CMS/posts", idol: <FaUser /> }
    ];
 
    const verticalLinks = [

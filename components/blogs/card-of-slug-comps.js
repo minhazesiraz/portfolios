@@ -1,4 +1,4 @@
-import { getBlogBySlug } from "@/app/queries/blog-qrs";
+import { getPostsBySlug } from "@/app/queries/blogs-qrs";
 import ShareComps from "@/components/blogs/share-comps";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,18 +6,18 @@ import Link from "next/link";
 export async function generateMetadata({ params }) {
    const { slug } = await params;
 
-   const blog = await getBlogBySlug(slug);
+   const posts = await getPostsBySlug(slug);
 
-   if (!blog) {
+   if (!posts) {
       return {
          titles: "Blog not found",
          descriptions: "This blog does not exist or is no longer published."
       };
    }
 
-   const titles = blog.titles;
-   const descriptions = blog.descriptions.slice(0, 150);
-   const images = blog.thumbnail || "https://picsum.photos/id/1081/800/600";
+   const titles = posts.titles;
+   const descriptions = posts.descriptions.slice(0, 150);
+   const images = posts.thumbnail || "https://picsum.photos/id/1081/800/600";
    const url = `${process.env.NEXT_PUBLIC_URL}/blogs/${slug}`;
 
    return {
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }) {
    };
 }
 
-const CardOfSlugComps = ({ blog, relevant_blogs }) => {
+const CardOfSlugComps = ({ posts, relevant_blogs }) => {
    return (
       <section>
          <div className="container px-6 py-12 lg:py-20 mx-auto">
@@ -76,7 +76,7 @@ const CardOfSlugComps = ({ blog, relevant_blogs }) => {
 
                      {/* ShareComps inside image container, bottom-left corner */}
                      <div className="absolute bottom-4 left-4 z-10">
-                        <ShareComps blog={blog} />
+                        <ShareComps posts={posts} />
                      </div>
                   </div>
 
@@ -87,10 +87,10 @@ const CardOfSlugComps = ({ blog, relevant_blogs }) => {
 
                      <h1 className="max-w-lg mt-4 text-2xl font-semibold leading-tight text-gray-800 dark:text-white">
                         {/* What do you want to know about UI */}
-                        {blog.titles}
+                        {posts.titles}
                      </h1>
 
-                     <p className="mt-6">{blog.descriptions}</p>
+                     <p className="mt-6">{posts.descriptions}</p>
 
                      <div className="flex items-center mt-6">
                         <Image
@@ -104,7 +104,7 @@ const CardOfSlugComps = ({ blog, relevant_blogs }) => {
                         <div className="mx-4">
                            <h1 className="text-sm text-gray-700 dark:text-gray-200">
                               {/* Amelia. Anderson */}
-                              {blog.author.name}
+                              {posts.author.name}
                            </h1>
                            <p className="text-sm text-gray-500 dark:text-gray-400">
                               Lead Developer
@@ -115,17 +115,17 @@ const CardOfSlugComps = ({ blog, relevant_blogs }) => {
                </div>
 
                <div className="mt-8 lg:w-1/4 lg:mt-0 lg:px-6">
-                  {relevant_blogs.map((blog, i) => (
+                  {relevant_blogs.map((posts, i) => (
                      <div key={i} className="mb-6">
                         <h3 className="text-blue-500 capitalize">
-                           {blog.titles}
+                           {posts.titles}
                         </h3>
 
                         <Link
-                           href={`blogs/${blog.slug}`}
+                           href={`blogs/${posts.slug}`}
                            className="block mt-2 font-medium text-gray-700 hover:underline hover:text-gray-500 dark:text-gray-400"
                         >
-                           {blog.descriptions.slice(0, 50)}...
+                           {posts.descriptions.slice(0, 50)}...
                         </Link>
 
                         {/* ✅ hr will not render after last item */}

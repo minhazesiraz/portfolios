@@ -1,5 +1,5 @@
 // import AvatarComps from "@/app/components/AvatarComps";
-import VerticalTravelingComps from "@/app/components/dashboard/VerticalTraveling";
+import VerticalTravelingComps from "@/app/components/CMS/VerticalTraveling";
 import LogoutComps from "@/app/components/LogoutComps";
 
 export default async function PrincipalLayout({ children }) {

@@ -61,7 +61,7 @@ export async function verifyEmailByCode(email, verificationCode) {
    user.verificationTokenExpires = undefined;
    await user.save();
 
-   revalidatePath("/accounts/logon");
+   revalidatePath("/login");
    return { success: true, message: "Email verified successfully!" };
 }
 

@@ -8,7 +8,8 @@ export const auth_config = {
    callbacks: {
       async jwt({ token, user, trigger, session, account, profile }) {
          if (user) {
-            token.id = user.id;
+            token.sub = user.uid;
+            token.uid = user.uid; // Changed
             token.role = user.role;
             token.email = user.email;
             token.name = user.name;
@@ -20,7 +21,7 @@ export const auth_config = {
       },
 
       async session({ session, token, user, trigger, newSession }) {
-         session.user.id = token.id;
+         session.user.uid = token.uid; // Changed
          session.user.role = token.role;
          session.user.email = token.email;
          session.user.name = token.name;

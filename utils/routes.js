@@ -20,12 +20,12 @@ export const PUBLIC_ROUTES = [
    "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap"
 ];
 export const ADMIN_ROUTES = [
-   "/dashboard",
-   "/dashboard/settings",
-   "/dashboard/users",
-   "/dashboard/users/[_id]"
+   "/cms",
+   "/cms/settings",
+   "/cms/users",
+   "/cms/users/[_id]"
 ];
-export const EDITOR_ROUTES = ["/dashboard", "/dashboard/posts"];
+export const EDITOR_ROUTES = ["/cms", "/cms/posts", "/cms/posts/[slug]"];
 // export const CLIENT_ROUTES = [];
 export const VERIFIED_ROUTES = [
    //  "/accounts/awaiting-confirmation",

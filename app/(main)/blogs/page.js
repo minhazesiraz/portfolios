@@ -1,4 +1,4 @@
-import { getBlogs } from "@/app/queries/blog-qrs";
+import { getBlogs } from "@/app/queries/blogs-qrs";
 import CardOfBlogs from "@/components/blogs/card-of-blogs-comps";
 import PagingComps from "@/components/blogs/paging-comps";
 import SearchComps from "@/components/blogs/search-comps";
