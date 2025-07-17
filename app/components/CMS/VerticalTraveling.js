@@ -33,6 +33,7 @@ const VerticalTravelingComps = async ({ logout }) => {
          idol: <SiWorkplace />,
          isAdmin: true
       },
+      { name: "BLOGS", href: "/CMS/blogs", idol: <FaUser /> },
       { name: "POSTS", href: "/CMS/posts", idol: <FaUser /> }
    ];
 

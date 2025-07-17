@@ -4,7 +4,7 @@
 import dbConnect from "@/config/db";
 import Blog from "@/models/Blog";
 
-// export async function getBlogs({ page = 1, limit = 6, search = "" }) {
+// export async function getCMSBlogs({ page = 1, limit = 6, search = "" }) {
 //    await dbConnect();
 
 //    const query = {};
@@ -13,8 +13,8 @@ import Blog from "@/models/Blog";
 //       const regex = new RegExp(search.trim(), "i");
 //       query.$or = [
 //          { titles: { $regex: regex } },
-//          { descriptions: { $regex: regex } }
-//          //  { content: { $regex: regex } }
+//          { descriptions: { $regex: regex } },
+//          { published: { $regex: regex } } // true or false value
 //       ];
 //    }
 
@@ -31,6 +31,106 @@ import Blog from "@/models/Blog";
 //    ]);
 
 //    return { blogs, total };
+// }
+
+export async function getCMSBlogs({
+   page = 1,
+   limit = 10,
+   search = "",
+   status = "all"
+}) {
+   await dbConnect();
+
+   const filter = {};
+
+   // Filter by published status
+   if (status === "published") {
+      filter.published = true;
+   } else if (status === "draft") {
+      filter.published = false;
+   }
+
+   // Search by blog title (case-insensitive)
+   //  if (search) {
+   //     filter.titles = { $regex: search, $options: "i" };
+   //  }
+
+   if (search.trim()) {
+      const regex = new RegExp(search.trim(), "i");
+      filter.$or = [
+         { titles: { $regex: regex } },
+         { descriptions: { $regex: regex } }
+         //  { published: { $regex: regex } } // true or false value
+      ];
+   }
+
+   const skip = (Number(page) - 1) * Number(limit);
+
+   const [blogs, total] = await Promise.all([
+      Blog.find(filter)
+         .sort({ createdAt: -1 }) // Newest first
+         .skip(skip)
+         .limit(Number(limit))
+         .populate("author", "name email picture") // Add any other fields needed
+         .lean(),
+      Blog.countDocuments(filter)
+   ]);
+
+   return {
+      blogs,
+      total,
+      page: Number(page),
+      pages: Math.ceil(total / limit)
+   };
+}
+
+// export async function getCMSBlogs({
+//    page = 1,
+//    limit = 10,
+//    search = "",
+//    status = "all"
+// }) {
+//    await dbConnect();
+
+//    const filter = {};
+
+//    // Apply status filter
+//    if (status === "published") {
+//       filter.published = true;
+//    } else if (status === "draft") {
+//       filter.published = false;
+//    }
+
+//    //  const query = {};
+
+//    // Filter by status if provided
+//    //  if (status) {
+//    //     query.status = status; // example: 'published', 'draft'
+//    //  }
+
+//    // Search by title
+//    if (search) {
+//       filter.titles = { $regex: search, $options: "i" }; // case-insensitive
+//    }
+
+//    const skip = (page - 1) * limit;
+
+//    const [blogs, total] = await Promise.all([
+//       Blog.find(filter)
+//          .sort({ createdAt: -1 }) // newest first
+//          .skip(skip)
+//          .limit(limit)
+//          .populate("author", "name email picture")
+//          .lean(),
+//       Blog.countDocuments(filter)
+//    ]);
+
+//    return {
+//       blogs,
+//       total,
+//       page: Number(page),
+//       pages: Math.ceil(total / limit)
+//    };
 // }
 
 export async function getBlogs({
@@ -75,7 +175,8 @@ export async function getBlogs({
 export async function getPostsBySlug(slug) {
    await dbConnect();
 
-   const posts = await Blog.findOne({ slug, published: true })
+   //  { slug, published: true }
+   const posts = await Blog.findOne({ slug })
       .populate("author", "name email picture")
       .lean();
 
