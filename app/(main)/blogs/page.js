@@ -21,8 +21,10 @@ export default async function BlogsPage({ searchParams }) {
    //  console.log("BlogsPage: calculatedTotalPages =", calculatedTotalPages);
 
    return (
-      <div className="space-y-6 py-12 px-6">
-         <SearchComps search={search} />
+      <div className="space-y-6 py-16 lg:py-20 px-6">
+         <span className="md:hidden">
+            <SearchComps search={search} />
+         </span>
          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {blogs.map((blog) => (
                <CardOfBlogs key={blog._id} blog={blog} />

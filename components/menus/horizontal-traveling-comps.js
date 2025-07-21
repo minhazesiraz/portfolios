@@ -6,11 +6,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { CgProfile } from "react-icons/cg";
 import { FaUser } from "react-icons/fa";
-import { FaBangladeshiTakaSign } from "react-icons/fa6";
+import {
+   FaBangladeshiTakaSign,
+   FaClockRotateLeft,
+   FaRegChartBar
+} from "react-icons/fa6";
 import { GrServicePlay } from "react-icons/gr";
-import { LuHandshake } from "react-icons/lu";
-import { SiAutocannon, SiLivejournal, SiWorkplace } from "react-icons/si";
+import { ImParagraphCenter } from "react-icons/im";
+import { IoSettingsOutline } from "react-icons/io5";
+import { MdAccountTree } from "react-icons/md";
+import { RiQuillPenAiFill } from "react-icons/ri";
+import { SiAutocannon, SiManageiq, SiWorkplace } from "react-icons/si";
+import SearchComps from "../blogs/search-comps";
 
 export default function HorizontalTravelingComps({ avatar, logout, session }) {
    const [isOpen, setIsOpen] = useState(false);
@@ -31,51 +40,51 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
    const dashboardLinks = [
       // GENERAL (non-admin)
       {
-         name: "Profile",
+         name: "Details",
          href: "/CMS/profile",
-         idol: <SiAutocannon />,
+         idol: <CgProfile />,
          roles: ["admin", "editor"]
       },
       {
          name: "Manage Articles",
          href: "/CMS/blogs",
-         idol: <FaUser />,
+         idol: <SiManageiq />,
          roles: ["admin", "editor"]
       },
       {
          name: "Create Article",
          href: "/CMS/posts",
-         idol: <FaUser />,
+         idol: <RiQuillPenAiFill />,
          roles: ["admin", "editor"]
       },
       // ANALYTICS (non-admin)
       {
          name: "Charts",
          href: "/CMS/charts",
-         idol: <SiAutocannon />,
+         idol: <FaRegChartBar />,
          roles: ["admin", "editor"]
       },
       // ADMIN (only for admin users)
       {
          name: "Manage Accounts",
          href: "/CMS/users",
-         idol: <SiAutocannon />,
+         idol: <MdAccountTree />,
          roles: ["admin"]
       },
       {
          name: "Settings",
          href: "/CMS/settings",
-         idol: <SiWorkplace />,
+         idol: <IoSettingsOutline />,
          roles: ["admin"]
       }
    ];
 
    const horizontalLinks = [
-      { name: "intro", href: "/", idol: <SiAutocannon /> },
-      { name: "about me", href: "/about-me", idol: <FaUser /> },
-      { name: "works", href: "/works", idol: <SiWorkplace /> },
+      { name: "Intro", href: "/", idol: <SiAutocannon /> },
+      { name: "Who I Am", href: "/about-me", idol: <FaUser /> },
+      { name: "Works", href: "/works", idol: <SiWorkplace /> },
       {
-         name: "services",
+         name: "Services",
          href: "/services",
          idol: <GrServicePlay />,
          children: [
@@ -99,9 +108,13 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
             }
          ]
       },
-      { name: "pricing", href: "/pricing", idol: <FaBangladeshiTakaSign /> },
-      { name: "blogs", href: "/blogs", idol: <SiLivejournal /> },
-      { name: "hire me", href: "/hire-me", idol: <LuHandshake /> }
+      { name: "Pricing", href: "/pricing", idol: <FaBangladeshiTakaSign /> },
+      { name: "Blogs", href: "/blogs", idol: <ImParagraphCenter /> },
+      {
+         name: "Schedule a Meeting",
+         href: "/hire-me",
+         idol: <FaClockRotateLeft />
+      }
    ];
 
    useEffect(() => {
@@ -162,7 +175,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                         {!children ? (
                            <Link
                               href={href}
-                              className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 uppercase ${
+                              className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 ${
                                  pathname === href
                                     ? "text-blue-500 dark:text-blue-400"
                                     : "text-gray-700 dark:text-gray-200"
@@ -177,7 +190,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                               onMouseLeave={() => setServiceOpen(false)}
                            >
                               <button
-                                 className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer uppercase ${
+                                 className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer ${
                                     pathname === href
                                        ? "text-blue-500 dark:text-blue-400"
                                        : "text-gray-700 dark:text-gray-200"
@@ -202,16 +215,17 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                   ))}
 
                   {/* <span className="w-px h-6 bg-white"></span> */}
+                  <span className="h-[1.75rem] w-px bg-blue-500 dark:bg-blue-400"></span>
 
                   {/* Conditional Search Box for Desktop */}
-                  {/* {isBlogsPage && (
+                  {isBlogsPage && (
                      <div
                      // className="w-full max-w-xs ml-4"
                      >
                         {" "}
                         <SearchComps search={currentSearchQuery} />
                      </div>
-                  )} */}
+                  )}
 
                   {/* <Link
                      href="/hire-me"
@@ -273,46 +287,49 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                <nav className="-mx-3 space-y-3 flex-1 overflow-y-auto px-1">
                   <div className="space-y-3">
                      {session && (
-                        <div className="flex items-center gap-3 my-3">
-                           <Image
-                              src={
-                                 session.user.picture
-                                    ? session.user.picture
-                                    : `https://placehold.co/40x40/cccccc/ffffff?text=${
-                                         session.user.name
-                                            ?.charAt(0)
-                                            .toUpperCase() || "U"
-                                      }`
-                              }
-                              alt="Avatar"
-                              width={32}
-                              height={32}
-                              className="rounded-full ring-2 ring-offset-2 ring-blue-300 dark:ring-blue-600 object-cover"
-                           />
-                           <div>
-                              <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
-                                 {session.user.name}
-                              </p>
-                              <p className="text-xs text-gray-600 dark:text-gray-400">
-                                 {session.user.email}
-                              </p>
+                        <>
+                           <div className="flex items-center gap-4 my-1.5 mx-3">
+                              <Image
+                                 src={
+                                    session.user.picture
+                                       ? session.user.picture
+                                       : `https://placehold.co/40x40/cccccc/ffffff?text=${
+                                            session.user.name
+                                               ?.charAt(0)
+                                               .toUpperCase() || "U"
+                                         }`
+                                 }
+                                 alt="Avatar"
+                                 width={40}
+                                 height={40}
+                                 className="rounded-full ring-2 ring-offset-2 ring-blue-300 dark:ring-blue-600 object-cover"
+                              />
+                              <div>
+                                 <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">
+                                    {session.user.name}
+                                 </p>
+                                 <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
+                                    {session.user.email}
+                                 </p>
+                              </div>
                            </div>
-                        </div>
+                           <hr className="border-gray-200 dark:border-gray-600 mx-1.5" />
+                        </>
                      )}
                      {horizontalLinks.map(({ name, href, idol }, i) => (
                         <Link
                            key={i}
                            href={href}
                            onClick={() => setIsOpen(false)}
-                           className={`flex items-center px-3 transition-colors duration-300 transform rounded-lg hover:text-blue-500 dark:hover:text-blue-400 hover:font-semibold ${
+                           className={`flex items-center px-3 transition-colors duration-300 transform rounded-lg hover:text-blue-500 dark:hover:text-blue-400 ${
                               pathname === href
-                                 ? "text-blue-500 dark:text-blue-400 font-semibold"
+                                 ? "text-blue-500 dark:text-blue-400"
                                  : "text-gray-600 dark:text-gray-200"
                            }`}
                         >
                            <span className="w-5 h-5">{idol}</span>
 
-                           <span className="mx-2 capitalize">{name}</span>
+                           <span className="mx-2">{name}</span>
                         </Link>
                      ))}
                      {/* <hr className="border-gray-200 dark:border-gray-600" /> */}
@@ -333,7 +350,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                         ))} */}
                      {session && (
                         <>
-                           <hr className="border-gray-200 dark:border-gray-600" />
+                           <hr className="border-gray-200 dark:border-gray-600 mx-1.5" />
                            {dashboardLinks
                               .filter(({ roles }) =>
                                  roles.includes(session.user.role)
@@ -343,10 +360,10 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                                     key={i}
                                     href={href}
                                     onClick={() => setIsOpen(false)}
-                                    className={`flex items-center px-3 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700 ${
+                                    className={`flex items-center px-3 transition-colors duration-300 transform rounded-lg hover:text-blue-500 dark:hover:text-blue-400 ${
                                        pathname === href
-                                          ? "bg-gray-100 dark:bg-gray-800"
-                                          : ""
+                                          ? "text-blue-500 dark:text-blue-400"
+                                          : "text-gray-600 dark:text-gray-200"
                                     }`}
                                  >
                                     <span className="w-5 h-5">{idol}</span>
@@ -382,15 +399,14 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                {/* <hr className="border-gray-200 dark:border-gray-600" /> */}
                {session ? (
                   <>
-                     <div className="px-2 py-3 border-t border-gray-200 dark:border-gray-700">
-                        {logout}
-                     </div>
+                     <hr className="border-gray-200 dark:border-gray-600" />
+                     {logout}
                   </>
                ) : (
                   <>
                      {/* <div>{logout}</div> */}
                      <div>
-                        <div className="p-3 bg-gray-100 rounded-lg dark:bg-gray-800 w-full max-w-md">
+                        <div className="p-2.5 bg-gray-100 rounded dark:bg-gray-800 w-full max-w-md">
                            <h2 className="text-sm font-medium text-gray-800 dark:text-white">
                               New feature available!
                            </h2>
@@ -400,17 +416,17 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                               elit. Natus harum officia eligendi velit.
                            </p>
 
-                           <div className="mt-2 rounded-lg overflow-hidden">
+                           <div className="mt-2 rounded overflow-hidden">
                               <Image
                                  src="https://images.unsplash.com/photo-1658953229664-e8d5ebd039ba?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1374&h=1374&q=80"
                                  alt="Feature"
                                  width={400} // adjust as needed
                                  height={128} // roughly h-32
-                                 className="object-cover rounded-lg w-full h-auto"
+                                 className="object-cover rounded w-full h-auto"
                               />
                            </div>
                         </div>
-                        <div className="">{logout}</div>
+                        <div className="py-1.5">{logout}</div>
                      </div>
                   </>
                )}

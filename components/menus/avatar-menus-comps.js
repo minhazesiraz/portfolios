@@ -15,27 +15,27 @@ export default function AvatarMenusComps({ user, logout }) {
    const dashboardLinks = [
       // GENERAL (non-admin)
       {
-         name: "PROFILE",
+         name: "Details",
          href: "/CMS/profile",
          idol: <SiAutocannon />
       },
-      { name: "MANAGE ARTICLES", href: "/CMS/blogs", idol: <FaUser /> },
-      { name: "CREATE ARTICLE", href: "/CMS/posts", idol: <FaUser /> },
+      { name: "Manage Articles", href: "/CMS/blogs", idol: <FaUser /> },
+      { name: "Create Article", href: "/CMS/posts", idol: <FaUser /> },
       // ANALYTICS (non-admin)
       {
-         name: "CHARTS",
+         name: "Charts",
          href: "/CMS/charts",
          idol: <SiAutocannon />
       },
       // ADMIN (only for admin users)
       {
-         name: "MANAGE ACCOUNTS",
+         name: "Manage Accounts",
          href: "/CMS/users",
          idol: <SiAutocannon />,
          isAdmin: true
       },
       {
-         name: "SETTINGS",
+         name: "Settings",
          href: "/CMS/settings",
          idol: <SiWorkplace />,
          isAdmin: true
@@ -70,15 +70,15 @@ export default function AvatarMenusComps({ user, logout }) {
                   }`
                }
                alt="Avatar"
-               width={24}
-               height={24}
-               className="rounded-full ring-2 ring-offset-2 ring-blue-300 dark:ring-blue-600 object-cover"
+               width={28}
+               height={28}
+               className="rounded-full ring-2 ring-blue-300 dark:ring-blue-600 object-cover"
             />
          </button>
 
          {/* Dropdown Menu */}
          {isOpen && (
-            <div className="absolute right-0 z-50 w-52 mt-4 bg-white dark:bg-gray-800 shadow rounded py-1">
+            <div className="absolute right-0 z-50 w-52 mt-4 bg-white dark:bg-gray-800 shadow rounded-xs py-1">
                <div className="px-4 py-2 text-gray-700 dark:text-gray-300">
                   <p className="font-semibold truncate">{user.name}</p>
                   <p className="text-xs truncate">{user.email}</p>
@@ -90,7 +90,7 @@ export default function AvatarMenusComps({ user, logout }) {
                      <Link
                         key={i}
                         href={href}
-                        className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        className="block px-4 py-1.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
                         onClick={() => setIsOpen(false)}
                      >
                         {name}
@@ -113,7 +113,8 @@ export default function AvatarMenusComps({ user, logout }) {
                   SETTINGS
                </Link> */}
 
-               <div className="border-t border-gray-200 dark:border-gray-700 my-1" />
+               {/* <div className="border-t border-gray-200 dark:border-gray-700 py-0.5" /> */}
+               <hr className="border-gray-200 dark:border-gray-700 my-1" />
 
                {logout}
             </div>

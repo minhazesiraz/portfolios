@@ -60,7 +60,7 @@ export default async function AvatarComps() {
                <span
                //  className="mx-2 text-sm font-medium"
                >
-                  LOGIN
+                  Login
                </span>
             </Link>
          </>
@@ -79,17 +79,17 @@ export default async function AvatarComps() {
       <form action={handleLogout}>
          <button
             type="submit"
-            className="flex items-center w-full px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+            className="flex items-center w-full px-4 py-1.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
          >
-            <BiLogInCircle className="mr-2 text-lg" />
-            LOGOUT
+            <BiLogInCircle className="mr-2" />
+            Logout
          </button>
       </form>
    );
 
    return (
       <>
-         <span className="h-6 w-0.5 bg-slate-200 dark:bg-slate-700"></span>
+         {/* <span className="h-6 w-0.5 bg-slate-200 dark:bg-slate-700"></span> */}
          <AvatarMenusComps user={user} logout={logout} />
       </>
    );

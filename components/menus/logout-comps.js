@@ -13,7 +13,7 @@ export default async function LogoutComps() {
       return (
          <Link
             href="/login"
-            className="flex items-center px-2 py-2 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700"
+            className="flex items-center px-2 py-2 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 dark:hover:text-blue-400 hover:text-blue-500"
          >
             <BiLogInCircle className="w-5 h-5" />
             <span className="mx-2 text-sm font-medium">Login</span>
@@ -25,10 +25,10 @@ export default async function LogoutComps() {
       <form action={handleLogout}>
          <button
             type="submit"
-            className="flex w-full items-center px-2 py-2 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700"
+            className="flex w-full items-center px-1 py-2 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700"
          >
             <BiLogInCircle className="w-5 h-5" />
-            <span className="mx-2 text-sm font-medium">Logout</span>
+            <span className="mx-3 text-sm font-medium">Logout</span>
          </button>
       </form>
    );
