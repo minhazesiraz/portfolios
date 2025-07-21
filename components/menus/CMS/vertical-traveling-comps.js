@@ -17,7 +17,7 @@ const VerticalTravelingComps = async ({ logout }) => {
 
    const dashboardLinks = [
       {
-         name: "CMS DASH",
+         name: "PROFILE",
          href: "/CMS",
          idol: <SiAutocannon />
       },

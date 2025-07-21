@@ -1,7 +1,8 @@
 "use client";
 
 // import SearchComps from "@/components/blogs/search-comps";
-import { useSession } from "next-auth/react";
+import FlyoutMenus from "@/components/menus/flyout-menus-comps";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -10,15 +11,14 @@ import { FaBangladeshiTakaSign } from "react-icons/fa6";
 import { GrServicePlay } from "react-icons/gr";
 import { LuHandshake } from "react-icons/lu";
 import { SiAutocannon, SiLivejournal, SiWorkplace } from "react-icons/si";
-import FlyoutMenus from "./FlyoutMenus";
 
-export default function HorizontalTraveling({ avatar, logout }) {
+export default function HorizontalTravelingComps({ avatar, logout, session }) {
    const [isOpen, setIsOpen] = useState(false);
    const [visible, setVisible] = useState(true);
    const [serviceOpen, setServiceOpen] = useState(false);
    const lastScrollY = useRef(0);
    const pathname = usePathname();
-   const { data: session, status } = useSession();
+   //  const { data: session, status } = useSession();
    const searchParams = useSearchParams();
 
    // Determine if it's the blogs page
@@ -26,12 +26,56 @@ export default function HorizontalTraveling({ avatar, logout }) {
    // Get the 'search' query parameter for the SearchComps defaultValue
    const currentSearchQuery = searchParams.get("search") || "";
 
-   const horizontalLinks = [
-      { name: "INTRO", href: "/", idol: <SiAutocannon /> },
-      { name: "ABOUT ME", href: "/about-me", idol: <FaUser /> },
-      { name: "WORKS", href: "/works", idol: <SiWorkplace /> },
+   const isAdminUser = session?.user?.role === "admin" || null;
+
+   const dashboardLinks = [
+      // GENERAL (non-admin)
       {
-         name: "SERVICES",
+         name: "Profile",
+         href: "/CMS/profile",
+         idol: <SiAutocannon />,
+         roles: ["admin", "editor"]
+      },
+      {
+         name: "Manage Articles",
+         href: "/CMS/blogs",
+         idol: <FaUser />,
+         roles: ["admin", "editor"]
+      },
+      {
+         name: "Create Article",
+         href: "/CMS/posts",
+         idol: <FaUser />,
+         roles: ["admin", "editor"]
+      },
+      // ANALYTICS (non-admin)
+      {
+         name: "Charts",
+         href: "/CMS/charts",
+         idol: <SiAutocannon />,
+         roles: ["admin", "editor"]
+      },
+      // ADMIN (only for admin users)
+      {
+         name: "Manage Accounts",
+         href: "/CMS/users",
+         idol: <SiAutocannon />,
+         roles: ["admin"]
+      },
+      {
+         name: "Settings",
+         href: "/CMS/settings",
+         idol: <SiWorkplace />,
+         roles: ["admin"]
+      }
+   ];
+
+   const horizontalLinks = [
+      { name: "intro", href: "/", idol: <SiAutocannon /> },
+      { name: "about me", href: "/about-me", idol: <FaUser /> },
+      { name: "works", href: "/works", idol: <SiWorkplace /> },
+      {
+         name: "services",
          href: "/services",
          idol: <GrServicePlay />,
          children: [
@@ -55,8 +99,9 @@ export default function HorizontalTraveling({ avatar, logout }) {
             }
          ]
       },
-      { name: "PRICING", href: "/pricing", idol: <FaBangladeshiTakaSign /> },
-      { name: "BLOGS", href: "/blogs", idol: <SiLivejournal /> }
+      { name: "pricing", href: "/pricing", idol: <FaBangladeshiTakaSign /> },
+      { name: "blogs", href: "/blogs", idol: <SiLivejournal /> },
+      { name: "hire me", href: "/hire-me", idol: <LuHandshake /> }
    ];
 
    useEffect(() => {
@@ -86,13 +131,13 @@ export default function HorizontalTraveling({ avatar, logout }) {
       return () => window.removeEventListener("scroll", handleScroll);
    }, []);
 
-   if (status === "loading") {
-      return (
-         <div className="min-h-screen flex items-center justify-center">
-            <p className="text-gray-500">Loading...</p>
-         </div>
-      );
-   }
+   //  if (status === "loading") {
+   //     return (
+   //        <div className="min-h-screen flex items-center justify-center">
+   //           <p className="text-gray-500">Loading...</p>
+   //        </div>
+   //     );
+   //  }
 
    return (
       <>
@@ -117,7 +162,7 @@ export default function HorizontalTraveling({ avatar, logout }) {
                         {!children ? (
                            <Link
                               href={href}
-                              className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 ${
+                              className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 uppercase ${
                                  pathname === href
                                     ? "text-blue-500 dark:text-blue-400"
                                     : "text-gray-700 dark:text-gray-200"
@@ -132,7 +177,7 @@ export default function HorizontalTraveling({ avatar, logout }) {
                               onMouseLeave={() => setServiceOpen(false)}
                            >
                               <button
-                                 className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer ${
+                                 className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer uppercase ${
                                     pathname === href
                                        ? "text-blue-500 dark:text-blue-400"
                                        : "text-gray-700 dark:text-gray-200"
@@ -168,7 +213,7 @@ export default function HorizontalTraveling({ avatar, logout }) {
                      </div>
                   )} */}
 
-                  <Link
+                  {/* <Link
                      href="/hire-me"
                      className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 border px-2.5 py-0.5 rounded cursor-pointer ${
                         pathname === "/hire-me"
@@ -176,9 +221,9 @@ export default function HorizontalTraveling({ avatar, logout }) {
                            : "text-gray-700 dark:text-gray-200 dark:border-gray-600"
                      }`}
                   >
-                     <span className="">HIRE ME</span>
-                     {/* </div> */}
-                  </Link>
+                     <span className="">HIRE ME</span> */}
+                  {/* </div> */}
+                  {/* </Link> */}
                   {/* <AvatarComps /> */}
                   {avatar}
                   {/* {logout} */}
@@ -224,30 +269,98 @@ export default function HorizontalTraveling({ avatar, logout }) {
                isOpen ? "translate-x-0" : "-translate-x-full"
             }`}
          >
-            <div className="flex flex-col justify-between flex-1">
-               <nav className="-mx-3 space-y-3">
+            <div className="flex flex-col h-full">
+               <nav className="-mx-3 space-y-3 flex-1 overflow-y-auto px-1">
                   <div className="space-y-3">
+                     {session && (
+                        <div className="flex items-center gap-3 my-3">
+                           <Image
+                              src={
+                                 session.user.picture
+                                    ? session.user.picture
+                                    : `https://placehold.co/40x40/cccccc/ffffff?text=${
+                                         session.user.name
+                                            ?.charAt(0)
+                                            .toUpperCase() || "U"
+                                      }`
+                              }
+                              alt="Avatar"
+                              width={32}
+                              height={32}
+                              className="rounded-full ring-2 ring-offset-2 ring-blue-300 dark:ring-blue-600 object-cover"
+                           />
+                           <div>
+                              <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                                 {session.user.name}
+                              </p>
+                              <p className="text-xs text-gray-600 dark:text-gray-400">
+                                 {session.user.email}
+                              </p>
+                           </div>
+                        </div>
+                     )}
                      {horizontalLinks.map(({ name, href, idol }, i) => (
                         <Link
                            key={i}
                            href={href}
                            onClick={() => setIsOpen(false)}
-                           className={`flex items-center px-3 py-2 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700 ${
+                           className={`flex items-center px-3 transition-colors duration-300 transform rounded-lg hover:text-blue-500 dark:hover:text-blue-400 hover:font-semibold ${
                               pathname === href
-                                 ? "bg-gray-100 dark:bg-gray-800"
-                                 : ""
+                                 ? "text-blue-500 dark:text-blue-400 font-semibold"
+                                 : "text-gray-600 dark:text-gray-200"
                            }`}
                         >
                            <span className="w-5 h-5">{idol}</span>
 
-                           <span className="mx-2 text-sm font-medium">
-                              {name}
-                           </span>
+                           <span className="mx-2 capitalize">{name}</span>
                         </Link>
                      ))}
+                     {/* <hr className="border-gray-200 dark:border-gray-600" /> */}
+
+                     {/* {dashboardLinks
+                        .filter(({ roles }) =>
+                           roles.includes(session?.user.role)
+                        ) // only show if user's role matches
+                        .map(({ href, idol, name }, i) => (
+                           <Link
+                              key={i}
+                              href={href}
+                              onClick={() => setIsOpen(false)}
+                              className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                           >
+                              {name}
+                           </Link>
+                        ))} */}
+                     {session && (
+                        <>
+                           <hr className="border-gray-200 dark:border-gray-600" />
+                           {dashboardLinks
+                              .filter(({ roles }) =>
+                                 roles.includes(session.user.role)
+                              ) // only show if user's role matches
+                              .map(({ href, idol, name }, i) => (
+                                 <Link
+                                    key={i}
+                                    href={href}
+                                    onClick={() => setIsOpen(false)}
+                                    className={`flex items-center px-3 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700 ${
+                                       pathname === href
+                                          ? "bg-gray-100 dark:bg-gray-800"
+                                          : ""
+                                    }`}
+                                 >
+                                    <span className="w-5 h-5">{idol}</span>
+
+                                    <span className="mx-2 font-medium capitalize">
+                                       {name}
+                                    </span>
+                                 </Link>
+                              ))}
+                        </>
+                     )}
                   </div>
                   {/* <hr className="border-gray-200 dark:border-gray-600" /> */}
-                  <div className="space-y-3 ">
+                  {/* <div className="space-y-3 ">
                      <Link
                         href="/hire-me"
                         className={`flex items-center px-3 py-2 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700 ${
@@ -262,13 +375,48 @@ export default function HorizontalTraveling({ avatar, logout }) {
                            HIRE ME
                         </span>
                      </Link>
-                  </div>
+                  </div> */}
 
-                  <div className="space-y-3"></div>
+                  {/* <div className="space-y-3"></div> */}
                </nav>
+               {/* <hr className="border-gray-200 dark:border-gray-600" /> */}
+               {session ? (
+                  <>
+                     <div className="px-2 py-3 border-t border-gray-200 dark:border-gray-700">
+                        {logout}
+                     </div>
+                  </>
+               ) : (
+                  <>
+                     {/* <div>{logout}</div> */}
+                     <div>
+                        <div className="p-3 bg-gray-100 rounded-lg dark:bg-gray-800 w-full max-w-md">
+                           <h2 className="text-sm font-medium text-gray-800 dark:text-white">
+                              New feature available!
+                           </h2>
 
-               <div className="absolute left-0 bottom-2 w-full px-2">
-                  {/* {session ? (
+                           <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                              Lorem ipsum dolor sit amet consectetur adipisicing
+                              elit. Natus harum officia eligendi velit.
+                           </p>
+
+                           <div className="mt-2 rounded-lg overflow-hidden">
+                              <Image
+                                 src="https://images.unsplash.com/photo-1658953229664-e8d5ebd039ba?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1374&h=1374&q=80"
+                                 alt="Feature"
+                                 width={400} // adjust as needed
+                                 height={128} // roughly h-32
+                                 className="object-cover rounded-lg w-full h-auto"
+                              />
+                           </div>
+                        </div>
+                        <div className="">{logout}</div>
+                     </div>
+                  </>
+               )}
+
+               {/* <div className="absolute left-0 bottom-2 w-full px-2">
+                  {session ? (
                      <button
                         onClick={() => signOut({ redirectTo: "/login" })}
                         className="flex w-full items-center px-3 py-2 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700"
@@ -284,10 +432,9 @@ export default function HorizontalTraveling({ avatar, logout }) {
                         <BiLogInCircle className="w-5 h-5" />
                         <span className="mx-2 text-sm font-medium">LOGIN</span>
                      </Link>
-                  )} */}
+                  )}
                   {logout}
-                  {/* {avatar} */}
-               </div>
+               </div> */}
             </div>
          </aside>
          {/* Backdrop */}

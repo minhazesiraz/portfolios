@@ -1,6 +1,6 @@
 // import AvatarComps from "@/app/components/AvatarComps";
-import VerticalTravelingComps from "@/app/components/CMS/VerticalTraveling";
-import LogoutComps from "@/app/components/LogoutComps";
+import VerticalTravelingComps from "@/components/menus/CMS/vertical-traveling-comps";
+import LogoutComps from "@/components/menus/logout-comps";
 
 export default async function PrincipalLayout({ children }) {
    const logout = await LogoutComps();
