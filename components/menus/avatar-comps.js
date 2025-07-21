@@ -49,7 +49,7 @@ export default async function AvatarComps() {
    if (!session?.user) {
       return (
          <>
-            <span className="h-6 w-0.5 bg-slate-200 dark:bg-slate-700"></span>
+            {/* <span className="h-6 w-0.5 bg-slate-200 dark:bg-slate-700"></span> */}
             <Link
                href="/login"
                className="transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 flex items-center gap-2"
