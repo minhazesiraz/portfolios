@@ -1,7 +1,7 @@
 import { getBlogs } from "@/app/queries/blogs-qrs";
 import CardOfBlogs from "@/components/blogs/card-of-blogs-comps";
 import PagingComps from "@/components/blogs/paging-comps";
-import SearchComps from "@/components/blogs/search-comps";
+// import SearchComps from "@/components/blogs/search-comps";
 
 export default async function BlogsPage({ searchParams }) {
    const { page = "1", limit = "6", search = "" } = await searchParams; // searchParams is already an object, no need for await
@@ -22,9 +22,7 @@ export default async function BlogsPage({ searchParams }) {
 
    return (
       <div className="space-y-6 py-16 lg:py-20 px-6">
-         <span className="md:hidden">
-            <SearchComps search={search} />
-         </span>
+         {/* <SearchComps search={search} /> */}
          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {blogs.map((blog) => (
                <CardOfBlogs key={blog._id} blog={blog} />

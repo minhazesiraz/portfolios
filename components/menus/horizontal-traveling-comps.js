@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { AiOutlineTeam } from "react-icons/ai";
 import { CgProfile } from "react-icons/cg";
 import { FaUser } from "react-icons/fa";
 import {
@@ -29,6 +30,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
    const pathname = usePathname();
    //  const { data: session, status } = useSession();
    const searchParams = useSearchParams();
+   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
    // Determine if it's the blogs page
    const isBlogsPage = pathname === "/blogs";
@@ -40,7 +42,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
    const dashboardLinks = [
       // GENERAL (non-admin)
       {
-         name: "Details",
+         name: "Profile",
          href: "/CMS/profile",
          idol: <CgProfile />,
          roles: ["admin", "editor"]
@@ -109,6 +111,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          ]
       },
       { name: "Pricing", href: "/pricing", idol: <FaBangladeshiTakaSign /> },
+      { name: "Teams", href: "/teams", idol: <AiOutlineTeam /> },
       { name: "Blogs", href: "/blogs", idol: <ImParagraphCenter /> },
       {
          name: "Schedule a Meeting",
@@ -215,7 +218,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                   ))}
 
                   {/* <span className="w-px h-6 bg-white"></span> */}
-                  <span className="h-[1.75rem] w-px bg-blue-500 dark:bg-blue-400"></span>
+                  <span className="h-[1.75rem] w-px bg-gray-400 dark:bg-gray-700"></span>
 
                   {/* Conditional Search Box for Desktop */}
                   {isBlogsPage && (
@@ -244,10 +247,52 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                </div>
 
                {/* Mobile menu button */}
-               <div className="md:hidden">
+               <div className="md:hidden flex items-center gap-3">
+                  {/* Search Icon */}
+                  {isBlogsPage && (
+                     <button
+                        // onClick={() => setIsSearchOpen(!isSearchOpen)}
+                        onClick={() => setIsSearchOpen(true)}
+                        aria-label="Toggle search"
+                        className={`p-1.5 rounded-full text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300 ${
+                           isSearchOpen || isOpen ? "hidden duration-300" : ""
+                        }`}
+                     >
+                        <svg
+                           xmlns="http://www.w3.org/2000/svg"
+                           className="w-5 h-5"
+                           fill="none"
+                           viewBox="0 0 24 24"
+                           stroke="currentColor"
+                        >
+                           <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 3.5a7.5 7.5 0 0013.15 13.15z"
+                           />
+                        </svg>
+                     </button>
+                  )}
+
+                  {/* Mobile menu button */}
+                  {/* <button
+                     onClick={() => setIsOpen(!isOpen)}
+                     aria-expanded={isOpen}
+                     aria-label="Toggle navigation"
+                     className="relative z-40 w-8"
+                  >
+                     hamburger menu lines (same as before)
+                     ...
+                  </button> */}
                   <button
                      // ref={toggleButtonRef}
-                     onClick={() => setIsOpen(!isOpen)}
+                     //  onClick={() => setIsOpen(!isOpen)}
+                     //  onClick={() => setIsSearchOpen(false)}
+                     onClick={() => {
+                        setIsOpen(!isOpen); // Toggles the main mobile menu
+                        setIsSearchOpen(false); // Closes the search bar
+                     }}
                      aria-expanded={isOpen}
                      aria-label="Toggle navigation"
                      className="relative z-40 order-10 block w-8 self-center md:hidden"
@@ -273,7 +318,47 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                      </div>
                   </button>
                </div>
+
+               {/* <div className="md:hidden">
+                  <button
+                     // ref={toggleButtonRef}
+                     //  onClick={() => setIsOpen(!isOpen)}
+                     //  onClick={() => setIsSearchOpen(false)}
+                     onClick={() => {
+                        setIsOpen(!isOpen); // Toggles the main mobile menu
+                        setIsSearchOpen(false); // Closes the search bar
+                     }}
+                     aria-expanded={isOpen}
+                     aria-label="Toggle navigation"
+                     className="relative z-40 order-10 block w-8 self-center md:hidden"
+                  >
+                     <div className="absolute left-1/2 top-1/2 w-6 -translate-x-1/2 -translate-y-1/2 transform">
+                        <span
+                           className={`absolute block h-0.5 w-full transform rounded-full bg-slate-900 transition duration-300 ${
+                              isOpen
+                                 ? "rotate-45 translate-y-0"
+                                 : "-translate-y-2"
+                           } dark:bg-slate-200`}
+                        ></span>
+                        <span
+                           className={`absolute block h-0.5 w-full transform rounded-full bg-slate-900 transition duration-300 ${
+                              isOpen ? "-rotate-45" : "translate-y-0"
+                           } dark:bg-slate-200`}
+                        ></span>
+                        <span
+                           className={`absolute block h-0.5 w-1/2 origin-top-left transform rounded-full bg-slate-900 transition-all duration-300 ${
+                              isOpen ? "w-0 opacity-0" : "translate-y-2"
+                           } dark:bg-slate-200`}
+                        ></span>
+                     </div>
+                  </button>
+               </div> */}
             </nav>
+            {isBlogsPage && isSearchOpen && (
+               <div className="fixed w-screen md:hidden px-6 py-2 bg-white dark:bg-gray-900 shadow">
+                  <SearchComps search={currentSearchQuery} />
+               </div>
+            )}
          </header>
 
          {/* Mobile Menu */}
@@ -288,7 +373,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                   <div className="space-y-3">
                      {session && (
                         <>
-                           <div className="flex items-center gap-4 my-1.5 mx-3">
+                           <div className="flex items-center gap-4 my-3 mx-3">
                               <Image
                                  src={
                                     session.user.picture
@@ -350,7 +435,10 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                         ))} */}
                      {session && (
                         <>
-                           <hr className="border-gray-200 dark:border-gray-600 mx-1.5" />
+                           <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider">
+                              CMS Tools
+                           </h3>
+                           {/* <hr className="border-gray-200 dark:border-gray-600 mx-1.5" /> */}
                            {dashboardLinks
                               .filter(({ roles }) =>
                                  roles.includes(session.user.role)
@@ -400,6 +488,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                {session ? (
                   <>
                      <hr className="border-gray-200 dark:border-gray-600" />
+
                      {logout}
                   </>
                ) : (
@@ -408,25 +497,25 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                      <div>
                         <div className="p-2.5 bg-gray-100 rounded dark:bg-gray-800 w-full max-w-md">
                            <h2 className="text-sm font-medium text-gray-800 dark:text-white">
-                              New feature available!
+                              Brains at Work!
                            </h2>
 
                            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                              Lorem ipsum dolor sit amet consectetur adipisicing
-                              elit. Natus harum officia eligendi velit.
+                              We&apos;re cooking up something special — check
+                              back later.
                            </p>
 
                            <div className="mt-2 rounded overflow-hidden">
                               <Image
                                  src="https://images.unsplash.com/photo-1658953229664-e8d5ebd039ba?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1374&h=1374&q=80"
                                  alt="Feature"
-                                 width={400} // adjust as needed
+                                 width={128} // adjust as needed
                                  height={128} // roughly h-32
                                  className="object-cover rounded w-full h-auto"
                               />
                            </div>
                         </div>
-                        <div className="py-1.5">{logout}</div>
+                        <div className="my-3">{logout}</div>
                      </div>
                   </>
                )}

@@ -60,7 +60,7 @@ export default async function AvatarComps() {
                <span
                //  className="mx-2 text-sm font-medium"
                >
-                  Login
+                  Sign in
                </span>
             </Link>
          </>
@@ -82,7 +82,7 @@ export default async function AvatarComps() {
             className="flex items-center w-full px-4 py-1.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
          >
             <BiLogInCircle className="mr-2" />
-            Logout
+            Sign Out
          </button>
       </form>
    );
