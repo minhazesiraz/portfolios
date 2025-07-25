@@ -1,6 +1,6 @@
 "use client";
 
-// import SearchComps from "@/components/blogs/search-comps";
+import SearchComps from "@/components/blogs/search-comps";
 import FlyoutMenus from "@/components/menus/flyout-menus-comps";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,7 +20,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { MdAccountTree } from "react-icons/md";
 import { RiQuillPenAiFill } from "react-icons/ri";
 import { SiAutocannon, SiManageiq, SiWorkplace } from "react-icons/si";
-import SearchComps from "../blogs/search-comps";
+// import SearchComps from "../blogs/search-comps";
 
 export default function HorizontalTravelingComps({ avatar, logout, session }) {
    const [isOpen, setIsOpen] = useState(false);

@@ -3,8 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FaUser } from "react-icons/fa";
-import { SiAutocannon, SiWorkplace } from "react-icons/si";
+import { CgProfile } from "react-icons/cg";
+import { FaRegChartBar } from "react-icons/fa6";
+import { IoSettingsOutline } from "react-icons/io5";
+import { MdAccountTree } from "react-icons/md";
+import { RiQuillPenAiFill } from "react-icons/ri";
+import { SiManageiq } from "react-icons/si";
 
 export default function AvatarMenusComps({ user, logout }) {
    const [isOpen, setIsOpen] = useState(false);
@@ -13,36 +17,50 @@ export default function AvatarMenusComps({ user, logout }) {
    const isAdminUser = user.role === "admin";
 
    const dashboardLinks = [
-      // GENERAL (non-admin)
       {
-         name: "Details",
+         name: "Profile",
          href: "/CMS/profile",
-         idol: <SiAutocannon />
+         idol: <CgProfile />,
+         desc: "Quick overview of all basic metrics and settings",
+         roles: ["admin", "editor"]
       },
-      { name: "Manage Articles", href: "/CMS/blogs", idol: <FaUser /> },
-      { name: "Create Article", href: "/CMS/posts", idol: <FaUser /> },
-      // ANALYTICS (non-admin)
+      {
+         name: "Manage Articles",
+         href: "/CMS/blogs",
+         idol: <SiManageiq />,
+         desc: "Manage your articles and blogs",
+         roles: ["admin", "editor"]
+      },
+      {
+         name: "Create Article",
+         href: "/CMS/posts",
+         idol: <RiQuillPenAiFill />,
+         desc: "Create new articles and blogs",
+         roles: ["admin", "editor"]
+      },
       {
          name: "Charts",
          href: "/CMS/charts",
-         idol: <SiAutocannon />
+         idol: <FaRegChartBar />,
+         desc: "Detailed analytic data reviews management",
+         roles: ["admin", "editor"]
       },
-      // ADMIN (only for admin users)
       {
          name: "Manage Accounts",
          href: "/CMS/users",
-         idol: <SiAutocannon />,
-         isAdmin: true
+         idol: <MdAccountTree />,
+         desc: "Manage user accounts and permissions",
+         roles: ["admin"]
       },
       {
          name: "Settings",
          href: "/CMS/settings",
-         idol: <SiWorkplace />,
-         isAdmin: true
+         idol: <IoSettingsOutline />,
+         desc: "Configure your account settings",
+         roles: ["admin"]
       }
    ];
 
-   // Close dropdown on outside click
    useEffect(() => {
       function handleClickOutside(e) {
          if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -57,7 +75,6 @@ export default function AvatarMenusComps({ user, logout }) {
 
    return (
       <div className="relative" ref={dropdownRef}>
-         {/* Clickable Avatar Button */}
          <button
             onClick={() => setIsOpen(!isOpen)}
             className="focus:outline-none flex items-center cursor-pointer"
@@ -76,45 +93,36 @@ export default function AvatarMenusComps({ user, logout }) {
             />
          </button>
 
-         {/* Dropdown Menu */}
          {isOpen && (
-            <div className="absolute right-0 z-50 w-52 mt-4 bg-white dark:bg-gray-800 shadow rounded-xs py-1">
+            <div className="absolute right-0 z-50 w-64 mt-[0.875rem] bg-white dark:bg-gray-800 shadow rounded-xs py-2">
                <div className="px-4 py-2 text-gray-700 dark:text-gray-300">
                   <p className="font-semibold truncate">{user.name}</p>
                   <p className="text-xs truncate">{user.email}</p>
                </div>
 
-               {dashboardLinks
-                  .filter(({ isAdmin }) => !isAdmin || isAdminUser) // Only show if not admin-specific OR if user is admin
-                  .map(({ href, idol, name }, i) => (
-                     <Link
-                        key={i}
-                        href={href}
-                        className="block px-4 py-1.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-                        onClick={() => setIsOpen(false)}
-                     >
-                        {name}
-                     </Link>
-                  ))}
+               <ul className="py-1">
+                  {dashboardLinks
+                     .filter(({ roles }) => roles.includes(user.role))
+                     .map(({ href, idol, name, desc }, i) => (
+                        <li key={i}>
+                           <Link
+                              href={href}
+                              onClick={() => setIsOpen(false)}
+                              className="flex items-start gap-2 px-4 py-2 text-sm text-slate-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                           >
+                              <span className="mt-1">{idol}</span>
+                              <span className="flex flex-col">
+                                 <span className="font-medium">{name}</span>
+                                 <span className="text-xs opacity-70">
+                                    {desc}
+                                 </span>
+                              </span>
+                           </Link>
+                        </li>
+                     ))}
+               </ul>
 
-               {/* <Link
-                  href="/CMS"
-                  className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-                  onClick={() => setIsOpen(false)}
-               >
-                  PROFILE
-               </Link>
-
-               <Link
-                  href="/CMS/settings"
-                  className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-                  onClick={() => setIsOpen(false)}
-               >
-                  SETTINGS
-               </Link> */}
-
-               {/* <div className="border-t border-gray-200 dark:border-gray-700 py-0.5" /> */}
-               <hr className="border-gray-200 dark:border-gray-700 my-1" />
+               <hr className="border-gray-200 dark:border-gray-700 mb-2 mt-1" />
 
                {logout}
             </div>

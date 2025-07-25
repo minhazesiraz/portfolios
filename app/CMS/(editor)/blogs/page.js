@@ -4,7 +4,6 @@
 import Link from "next/link"; // For navigation to edit page and pagination
 // Assuming this path is correct and it exports `formattedDateWithRelativeTime`
 import { getCMSBlogs } from "@/app/queries/blogs-qrs"; // Changed import to getCMSBlogs (assuming blogs-qrs is now blog-queries)
-import { formattedDateWithRelativeTime } from "@/utils/formatted-date-with-relative-time";
 import Image from "next/image";
 // Removed: import Image from "next/image"; // Replaced with standard <img> tag
 
@@ -206,245 +205,189 @@ const BlogManagementTable = async ({ searchParams }) => {
             </div>
          </div>
 
-         <div className="flex flex-col mt-6">
-            <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
-               <div className="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
-                  <div className="overflow-hidden border border-gray-200 dark:border-gray-700 md:rounded-lg">
-                     <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                        <thead className="bg-gray-50 dark:bg-gray-800">
-                           <tr>
-                              <th
-                                 scope="col"
-                                 className="py-3.5 px-4 text-sm font-normal text-left rtl:text-right text-gray-500 dark:text-gray-400"
+         {/* Blog Posts Table */}
+         <table
+            className="w-full text-left border border-separate rounded border-slate-200 mt-6"
+            cellSpacing="0"
+         >
+            <tbody>
+               <tr>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Title&apos;s
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Status
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Author
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Thumbnail
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Created At
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  ></th>
+               </tr>
+               {/* {blogs.map(({_id, titles, slug, author, thumbnail, published, createdAt}))} */}
+
+               {blogs.length === 0 ? (
+                  <tr>
+                     <td
+                        colSpan="6"
+                        className="px-6 py-4 text-center text-gray-500 dark:text-gray-400"
+                     >
+                        Oops! Looks like it’s empty.
+                     </td>
+                  </tr>
+               ) : (
+                  blogs.map(
+                     ({
+                        _id,
+                        titles,
+                        slug,
+                        author,
+                        thumbnail,
+                        published,
+                        createdAt
+                     }) => (
+                        <tr
+                           key={_id}
+                           className="block border-b sm:table-row last:border-b-0 border-slate-200 sm:border-none"
+                        >
+                           <td
+                              data-th="Title"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
+                           >
+                              <Link
+                                 href={`/CMS/blogs/${slug}`}
+                                 className="text-blue-600 hover:underline dark:text-blue-400"
                               >
-                                 <button className="flex items-center gap-x-3 focus:outline-none">
-                                    <span>Title</span>{" "}
-                                    <svg
-                                       className="h-3"
-                                       viewBox="0 0 10 11"
-                                       fill="none"
-                                       xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                       <path
-                                          d="M2.13347 0.0999756H2.98516L5.01902 4.79058H3.86226L3.45549 3.79907H1.63772L1.24366 4.79058H0.0996094L2.13347 0.0999756ZM2.54025 1.46012L1.96822 2.92196H3.11227L2.54025 1.46012Z"
-                                          fill="currentColor"
-                                          stroke="currentColor"
-                                          strokeWidth="0.1"
-                                       />
-                                       <path
-                                          d="M0.722656 9.60832L3.09974 6.78633H0.811638V5.87109H4.35819V6.78633L2.01925 9.60832H4.43446V10.5617H0.722656V9.60832Z"
-                                          fill="currentColor"
-                                          stroke="currentColor"
-                                          strokeWidth="0.1"
-                                       />
-                                       <path
-                                          d="M8.45558 7.25664V7.40664H8.60558H9.66065C9.72481 7.40664 9.74667 7.42274 9.75141 7.42691C9.75148 7.42808 9.75146 7.42993 9.75116 7.43262C9.75001 7.44265 9.74458 7.46304 9.72525 7.49314C9.72522 7.4932 9.72518 7.49326 9.72514 7.49332L7.86959 10.3529L7.86924 10.3534C7.83227 10.4109 7.79863 10.418 7.78568 10.418C7.77272 10.418 7.73908 10.4109 7.70211 10.3534L7.70177 10.3529L5.84621 7.49332C5.84617 7.49325 5.84612 7.49318 5.84608 7.49311C5.82677 7.46302 5.82135 7.44264 5.8202 7.43262C5.81989 7.42993 5.81987 7.42808 5.81994 7.42691C5.82469 7.42274 5.84655 7.40664 5.91071 7.40664H6.96578H7.11578V7.25664V0.633865C7.11578 0.42434 7.29014 0.249976 7.49967 0.249976H8.07169C8.28121 0.249976 8.45558 0.42434 8.45558 0.633865V7.25664Z"
-                                          fill="currentColor"
-                                          stroke="currentColor"
-                                          strokeWidth="0.3"
-                                       />
-                                    </svg>
-                                 </button>
-                              </th>
-
-                              <th
-                                 scope="col"
-                                 className="px-12 py-3.5 text-sm font-normal text-left rtl:text-right text-gray-500 dark:text-gray-400"
+                                 {titles}
+                              </Link>
+                           </td>
+                           <td
+                              data-th="Status"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
+                           >
+                              <span
+                                 className={`inline-flex items-center px-3 py-1 text-xs font-medium rounded-full ${
+                                    published
+                                       ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
+                                       : "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
+                                 }`}
                               >
-                                 Status
-                              </th>
-
-                              <th
-                                 scope="col"
-                                 className="px-4 py-3.5 text-sm font-normal text-left rtl:text-right text-gray-500 dark:text-gray-400"
+                                 {published ? "Published" : "Draft"}
+                              </span>
+                           </td>
+                           <td
+                              data-th="Author"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
+                           >
+                              <Link
+                                 href={`/CMS/authors/${author._id}`}
+                                 className="text-blue-600 hover:underline dark:text-blue-400"
                               >
-                                 Author
-                              </th>
-
-                              <th
-                                 scope="col"
-                                 className="px-4 py-3.5 text-sm font-normal text-left rtl:text-right text-gray-500 dark:text-gray-400"
+                                 {author.name}
+                              </Link>
+                           </td>
+                           <td
+                              data-th="Thumbnail"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
+                           >
+                              <Image
+                                 width={48}
+                                 height={48}
+                                 src={thumbnail}
+                                 alt={titles}
+                                 className="w-12 h-12 object-cover rounded"
+                              />
+                           </td>
+                           <td
+                              data-th="Created At"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
+                           >
+                              <time
+                                 dateTime={createdAt}
+                                 className="text-gray-500 dark:text-gray-400"
                               >
-                                 Thumbnail
-                              </th>
-
-                              <th
-                                 scope="col"
-                                 className="px-4 py-3.5 text-sm font-normal text-left rtl:text-right text-gray-500 dark:text-gray-400"
+                                 {new Date(createdAt).toLocaleDateString(
+                                    "en-US",
+                                    {
+                                       year: "numeric",
+                                       month: "short",
+                                       day: "numeric"
+                                    }
+                                 )}
+                              </time>
+                           </td>
+                           <td
+                              data-th="Actions"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
+                           >
+                              <Link
+                                 href={`/CMS/blogs/${slug}/edit`}
+                                 className="text-blue-600 hover:underline dark:text-blue-400"
                               >
-                                 Created On
-                              </th>
-
-                              <th scope="col" className="relative py-3.5 px-4">
-                                 <span className="sr-only">Actions</span>
-                              </th>
-                           </tr>
-                        </thead>
-                        <tbody className="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-900">
-                           {blogs.length === 0 ? (
-                              <tr>
-                                 <td
-                                    colSpan="6"
-                                    className="px-4 py-4 text-center text-sm text-gray-500 dark:text-gray-400"
-                                 >
-                                    No blog posts found.
-                                 </td>
-                              </tr>
-                           ) : (
-                              blogs.map(
-                                 ({
-                                    _id,
-                                    titles,
-                                    slug,
-                                    author,
-                                    thumbnail,
-                                    published,
-                                    createdAt
-                                 }) => {
-                                    const { formattedDate, relativeTime } =
-                                       formattedDateWithRelativeTime(createdAt);
-
-                                    return (
-                                       <tr key={_id}>
-                                          <td className="px-4 py-4 text-sm font-medium whitespace-nowrap">
-                                             <div>
-                                                <h2 className="font-medium text-gray-800 dark:text-white ">
-                                                   {titles}
-                                                </h2>
-                                                <Link
-                                                   href={`/blogs/${slug}`} // Link to view the actual blog post
-                                                   target="_blank"
-                                                   rel="noopener noreferrer"
-                                                   className="text-sm font-normal text-blue-600 dark:text-blue-400 hover:underline"
-                                                >
-                                                   View Post
-                                                </Link>
-                                             </div>
-                                          </td>
-                                          <td className="px-12 py-4 text-sm font-medium whitespace-nowrap">
-                                             <div
-                                                className={`inline px-1.5 py-1 text-sm font-normal gap-x-2 ${
-                                                   published
-                                                      ? "text-emerald-500 bg-emerald-100/60"
-                                                      : "text-orange-500 bg-orange-100/60"
-                                                } dark:bg-gray-800 outline-2 outline-offset-2 outline-solid`}
-                                                style={{
-                                                   borderRadius:
-                                                      "25px 8px 8px 8px"
-                                                }}
-                                             >
-                                                {published
-                                                   ? "PUBLISHED"
-                                                   : "DRAFT"}
-                                             </div>
-                                          </td>
-                                          <td className="px-4 py-4 text-sm whitespace-nowrap">
-                                             <div>
-                                                <h4 className="text-gray-700 dark:text-gray-200">
-                                                   {author?.name ||
-                                                      "Unknown Author"}
-                                                </h4>
-                                                <p className="text-gray-500 dark:text-gray-400">
-                                                   {author?.email || "N/A"}
-                                                </p>
-                                             </div>
-                                          </td>
-                                          <td className="px-4 py-4 text-sm whitespace-nowrap">
-                                             <div className="flex items-center">
-                                                <a
-                                                   href={thumbnail || "#"}
-                                                   target="_blank"
-                                                   rel="noopener noreferrer"
-                                                >
-                                                   <Image
-                                                      className="object-cover w-10 h-10 rounded-full shrink-0"
-                                                      src={
-                                                         thumbnail ||
-                                                         "https://placehold.co/40x40/cccccc/ffffff?text=NoImg"
-                                                      }
-                                                      alt={`${titles} thumbnail`}
-                                                      width={40}
-                                                      height={40}
-                                                   />
-                                                </a>
-                                             </div>
-                                          </td>
-                                          <td className="px-4 py-4 text-sm whitespace-nowrap">
-                                             {formattedDate}
-                                             <br />
-                                             <span className="text-xs text-gray-500 dark:text-gray-400">
-                                                {relativeTime}
-                                             </span>
-                                          </td>
-                                          <td className="px-4 py-4 text-sm whitespace-nowrap">
-                                             <div className="flex items-center gap-x-2">
-                                                {/* Edit Button */}
-                                                <Link
-                                                   href={`/CMS/posts/${slug}`}
-                                                >
-                                                   <button className="px-1 py-1 text-gray-500 transition-colors duration-200 rounded-lg dark:text-gray-300 hover:text-blue-500 text-2xl cursor-pointer">
-                                                      {/* FiEdit icon as inline SVG */}
-                                                      <svg
-                                                         xmlns="http://www.w3.org/2000/svg"
-                                                         width="24"
-                                                         height="24"
-                                                         viewBox="0 0 24 24"
-                                                         fill="none"
-                                                         stroke="currentColor"
-                                                         strokeWidth="2"
-                                                         strokeLinecap="round"
-                                                         strokeLinejoin="round"
-                                                         className="feather feather-edit"
-                                                      >
-                                                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                                                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                                                      </svg>
-                                                   </button>
-                                                </Link>
-                                                {/* Delete Button - No onClick functionality */}
-                                                <button className="px-1 py-1 text-gray-500 transition-colors duration-200 rounded-lg dark:text-gray-300 hover:text-red-500 text-2xl cursor-pointer">
-                                                   {/* MdDeleteOutline icon as inline SVG */}
-                                                   <svg
-                                                      xmlns="http://www.w3.org/2000/svg"
-                                                      width="24"
-                                                      height="24"
-                                                      viewBox="0 0 24 24"
-                                                      fill="none"
-                                                      stroke="currentColor"
-                                                      strokeWidth="2"
-                                                      strokeLinecap="round"
-                                                      strokeLinejoin="round"
-                                                      className="feather feather-trash-2"
-                                                   >
-                                                      <polyline points="3 6 5 6 21 6"></polyline>
-                                                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                                                      <line
-                                                         x1="10"
-                                                         y1="11"
-                                                         x2="10"
-                                                         y2="17"
-                                                      ></line>
-                                                      <line
-                                                         x1="14"
-                                                         y1="11"
-                                                         x2="14"
-                                                         y2="17"
-                                                      ></line>
-                                                   </svg>
-                                                </button>
-                                             </div>
-                                          </td>
-                                       </tr>
-                                    );
-                                 }
-                              )
-                           )}
-                        </tbody>
-                     </table>
-                  </div>
-               </div>
-            </div>
-         </div>
+                                 Edit
+                              </Link>
+                           </td>
+                        </tr>
+                     )
+                  )
+               )}
+               {/* <tr className="block border-b sm:table-row last:border-b-0 border-slate-200 sm:border-none">
+                  <td
+                     data-th="Name"
+                     className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                  >
+                     Ayub Salas
+                  </td>
+                  <td
+                     data-th="Title"
+                     className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                  >
+                     Designer
+                  </td>
+                  <td
+                     data-th="Company"
+                     className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                  >
+                     Carroll Group
+                  </td>
+                  <td
+                     data-th="Role"
+                     className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                  >
+                     Member
+                  </td>
+                  <td
+                     data-th="Username"
+                     className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                  >
+                     salas_a
+                  </td>
+               </tr> */}
+            </tbody>
+         </table>
 
          {/* Pagination Controls (Server-side) */}
          <div className="mt-6 sm:flex sm:items-center sm:justify-between ">

@@ -1,9 +1,13 @@
 // import AvatarComps from "@/app/components/AvatarComps";
+import { auth } from "@/auth";
+import AvatarComps from "@/components/menus/avatar-comps";
 import VerticalTravelingComps from "@/components/menus/CMS/vertical-traveling-comps";
 import LogoutComps from "@/components/menus/logout-comps";
 
 export default async function PrincipalLayout({ children }) {
    const logout = await LogoutComps();
+   const avatar = await AvatarComps();
+   const session = await auth();
 
    return (
       <>
@@ -22,12 +26,22 @@ export default async function PrincipalLayout({ children }) {
             </div>
          </main> */}
          <div className="flex">
-            <div className="w-64 flex-shrink-0">
-               {/* This div won't shrink below 64px width. */}
-               <VerticalTravelingComps logout={logout} />
+            {/* Sidebar */}
+            <div className="hidden md:block md:w-64 md:flex-shrink-0">
+               <VerticalTravelingComps
+                  logout={logout}
+                  avatar={avatar}
+                  session={session}
+               />
             </div>
+
+            {/* Main Content Area */}
             <div className="flex-grow">
-               {/* This div will take the remaining space. */}
+               <VerticalTravelingComps
+                  logout={logout}
+                  avatar={avatar}
+                  session={session}
+               />
                {children}
             </div>
          </div>
