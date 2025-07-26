@@ -3,14 +3,14 @@ export function formattedDateWithRelativeTime(dateString) {
    const date = new Date(dateString);
    const now = new Date();
 
-   const formattedDate = date.toLocaleDateString("en-US", {
-      weekday: "long",
+   const formattedDate = date.toLocaleDateString("en-GB", {
+      // weekday: "short",
       year: "2-digit",
-      month: "long",
-      day: "numeric",
+      month: "2-digit",
+      day: "2-digit",
       hour: "numeric",
       minute: "numeric",
-      second: "numeric",
+      // second: "numeric",
       hour12: false
    });
 

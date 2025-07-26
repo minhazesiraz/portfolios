@@ -297,7 +297,7 @@ export default function RegisterComps() {
                   <div className="mt-4 text-sm text-center text-gray-600">
                      Already have an account?{" "}
                      <Link
-                        href="/register"
+                        href="/login"
                         className="text-blue-600 hover:underline"
                      >
                         Log in here

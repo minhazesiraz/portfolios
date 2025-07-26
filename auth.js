@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
 import { auth_config } from "./auth.config";
 import dbConnect from "./config/db";
 import User from "./models/User";
@@ -87,6 +88,41 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                   error.message || "Authentication failed. Please try again."
                );
             }
+         }
+      }),
+      Google({
+         clientId: process.env.GOOGLE_CLIENT_ID,
+         clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+         authorization: {
+            params: {
+               prompt: "consent",
+               access_type: "offline",
+               response_type: "code"
+            }
+         },
+         async profile(profile) {
+            await dbConnect();
+
+            let user = await User.findOne({ email: profile.email });
+
+            if (!user) {
+               user = await User.create({
+                  name: `${profile.given_name} ${profile.family_name}`,
+                  email: profile.email,
+                  isVerified: profile.email_verified ?? true,
+                  picture: profile.picture,
+                  role: "editor"
+               });
+            }
+
+            return {
+               uid: user._id.toString(),
+               name: user.name,
+               email: user.email,
+               isVerified: user.isVerified,
+               picture: user.picture,
+               role: user.role
+            };
          }
       })
    ],

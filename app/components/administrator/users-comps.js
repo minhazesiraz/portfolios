@@ -1,5 +1,9 @@
 import { getUsers } from "@/app/queries/user-qrs";
 import { formattedDateWithRelativeTime } from "@/utils/formatted-date-with-relative-time";
+import Image from "next/image";
+import Link from "next/link";
+import { MdDelete } from "react-icons/md";
+import { RiEditFill } from "react-icons/ri";
 // Assuming this path is correct and it exports `formattedDateWithRelativeTime`
 
 const UsersComps = async () => {
@@ -346,57 +350,6 @@ const UsersComps = async () => {
                         formattedDateWithRelativeTime(createdAt);
 
                      return (
-                        // <tr key={_id}>
-                        //    <td className="px-6 py-4 text-sm font-medium whitespace-nowrap">
-                        //       {name}
-                        //       <br />
-                        //       <span className="text-xs text-gray-500 dark:text-gray-400">
-                        //          {email}
-                        //       </span>
-                        //    </td>
-                        //    <td className="px-6 py-4 text-sm font-medium whitespace-nowrap">
-                        //       <div
-                        //          className={`inline px-1.5 py-1 text-sm font-normal gap-x-2 ${
-                        //             isVerified
-                        //                ? "text-emerald-500 bg-emerald-100/60"
-                        //                : "text-red-500 bg-red-100/60"
-                        //          } dark:bg-gray-800 outline-2 outline-offset-2 outline-solid`}
-                        //          style={{ borderRadius: "25px 8px 8px 8px" }}
-                        //       >
-                        //          {isVerified ? "✓ VERIFIED" : "✗ UNVERIFIED"}
-                        //       </div>
-                        //    </td>
-                        //    <td className="px-6 py-4 text-sm whitespace-nowrap">
-                        //       {role === "admin" ? "Administrator" : "Moderator"}
-                        //    </td>
-                        //    <td className="px-6 py-4 text-sm whitespace-nowrap">
-                        //       <Image
-                        //          className="object-cover w-6 h-6 rounded-full shrink-0"
-                        //          src={
-                        //             picture ||
-                        //             "https://placehold.co/24x24/cccccc/ffffff?text=NA"
-                        //          }
-                        //          alt={`${name}'s avatar`}
-                        //          width={24}
-                        //          height={24}
-                        //       />
-                        //    </td>
-                        //    <td className="px-6 py-4 text-sm whitespace-nowrap">
-                        //       {formattedDate}
-                        //       <br />
-                        //       <span className="text-xs text-gray-500 dark:text-gray-400">
-                        //          {relativeTime}
-                        //       </span>
-                        //    </td>
-                        //    <td className="px-6 py-4 text-sm whitespace-nowrap">
-                        //       <Link href={`/dashboard/users/${_id}`}>
-                        //          <button className="px-1 py-1 text-gray-500 transition-colors duration-200 rounded-lg dark:text-gray-300 hover:text-blue-500 text-2xl cursor-pointer">
-                        //             <FiEdit />
-                        //          </button>
-                        //       </Link>
-                        //    </td>
-                        // </tr>
-
                         <tr
                            key={_id}
                            className="block border-b sm:table-row last:border-b-0 border-slate-200 sm:border-none"
@@ -405,37 +358,151 @@ const UsersComps = async () => {
                               data-th="Name"
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
                            >
-                              Ayub Salas
+                              <span className="flex flex-col gap-x-3">
+                                 <span>{name}</span>
+                                 <Link
+                                    href={`mailto:${email}`}
+                                    className="text-blue-500 hover:underline"
+                                 >
+                                    {email}
+                                 </Link>
+                              </span>
                            </td>
                            <td
                               data-th="Title"
-                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                              className={`before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500`}
                            >
-                              Designer
+                              <span
+                              //  className="border px-1.5 py-1 text-sm font-normal gap-x-2"
+                              //  style={{
+                              //     borderRadius: "25px 8px 8px 8px"
+                              //  }}
+                              >
+                                 {isVerified ? "✓ True" : "✗ False"}
+                              </span>
                            </td>
+                           {/* <td className="px-12 py-4 text-sm font-medium whitespace-nowrap">
+                                          <div
+                                             className={`inline px-1.5 py-1 text-sm font-normal gap-x-2 ${
+                                                isVerified
+                                                   ? "text-emerald-500 bg-emerald-100/60"
+                                                   : "text-red-500 bg-red-100/60"
+                                             } dark:bg-gray-800 outline-2 outline-offset-2 outline-solid`}
+                                             style={{
+                                                borderRadius: "25px 8px 8px 8px"
+                                             }}
+                                          >
+                                             {isVerified
+                                                ? "✓ VERIFIED"
+                                                : "✗ UNVERIFIED"}
+                                          </div>
+                                       </td> */}
                            <td
                               data-th="Company"
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
                            >
-                              Carroll Group
+                              {/* Carroll Group */}
+                              <div>
+                                 <h4>
+                                    {role === "admin"
+                                       ? "Administrator"
+                                       : "Moderator"}
+                                 </h4>
+                                 <p>
+                                    {role === "admin"
+                                       ? "Access to entire dashboard features"
+                                       : "Limited access"}
+                                 </p>
+                              </div>
                            </td>
                            <td
                               data-th="Role"
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
                            >
-                              Member
+                              {/* Member */}
+                              <div className="flex items-center">
+                                 <Link
+                                    href={picture || "#"}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                 >
+                                    <Image
+                                       className="object-cover w-6 h-6 rounded-full shrink-0"
+                                       src={
+                                          picture ||
+                                          "https://placehold.co/24x24/cccccc/ffffff?text=NA"
+                                       }
+                                       alt={`${name}'s avatar`}
+                                       width={24}
+                                       height={24}
+                                    />
+                                 </Link>
+                              </div>
                            </td>
                            <td
                               data-th="Username"
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
                            >
-                              salas_a
+                              {formattedDate}
+                              <br />
+                              {/* <span>{relativeTime}</span> */}
                            </td>
                            <td
                               data-th="Username"
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
                            >
-                              salas_a
+                              {/* salas_a */}
+                              {/* <Link href={`/CMS/users/${_id}`}>
+                                 <button
+                                    //  className="px-1 py-1 text-gray-500 transition-colors duration-200 rounded-lg dark:text-gray-300 hover:text-blue-500 text-2xl cursor-pointer"
+                                    className="px-2 py-1 text-sm font-medium text-blue-600 transition-colors duration-200 bg-blue-100 rounded-lg hover:bg-blue-200 dark:bg-blue-900 dark:text-blue-400 dark:hover:bg-blue-800"
+                                 >
+                                    Edit
+                                 </button>
+                              </Link> */}
+
+                              {/* add edit and delete buttons here */}
+                              <div className="inline-flex divide-x divide-emerald-100 overflow-hidden rounded">
+                                 <button className="inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap bg-blue-500 px-4 text-xs font-medium tracking-wide text-white transition duration-300 hover:bg-blue-600 focus:bg-blue-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-blue-300 disabled:bg-blue-300 disabled:shadow-none">
+                                    <span className="relative only:-mx-6">
+                                       {/* <svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          viewBox="0 0 24 24"
+                                          fill="currentColor"
+                                          className="h-4 w-4"
+                                          aria-label="Button icon"
+                                          role="graphics-symbol"
+                                       >
+                                          <path d="M4.913 2.658c2.075-.27 4.19-.408 6.337-.408 2.147 0 4.262.139 6.337.408 1.922.25 3.291 1.861 3.405 3.727a4.403 4.403 0 00-1.032-.211 50.89 50.89 0 00-8.42 0c-2.358.196-4.04 2.19-4.04 4.434v4.286a4.47 4.47 0 002.433 3.984L7.28 21.53A.75.75 0 016 21v-4.03a48.527 48.527 0 01-1.087-.128C2.905 16.58 1.5 14.833 1.5 12.862V6.638c0-1.97 1.405-3.718 3.413-3.979z" />
+                                          <path d="M15.75 7.5c-1.376 0-2.739.057-4.086.169C10.124 7.797 9 9.103 9 10.609v4.285c0 1.507 1.128 2.814 2.67 2.94 1.243.102 2.5.157 3.768.165l2.782 2.781a.75.75 0 001.28-.53v-2.39l.33-.026c1.542-.125 2.67-1.433 2.67-2.94v-4.286c0-1.505-1.125-2.811-2.664-2.94A49.392 49.392 0 0015.75 7.5z" />
+                                       </svg> */}
+                                       <RiEditFill />
+                                    </span>
+                                    <span>Edit</span>
+                                 </button>
+                                 <button className="inline-flex h-8 items-center justify-center gap-2 justify-self-center whitespace-nowrap bg-red-500 px-4 text-xs font-medium tracking-wide text-white transition duration-300 hover:bg-red-600 focus:bg-red-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-red-300 disabled:bg-red-300 disabled:shadow-none">
+                                    <span className="relative only:-mx-6 text-sm">
+                                       {/* <svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          className="h-4 w-4"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                          aria-label="Button icon"
+                                          role="graphics-symbol"
+                                       >
+                                          <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                          <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                                       </svg> */}
+                                       <MdDelete />
+                                       {/* <span className="absolute -right-0.5 -top-0.5 rounded-full bg-pink-500 p-1">
+                                          <span className="sr-only">
+                                             8 new emails
+                                          </span>
+                                       </span> */}
+                                    </span>
+                                    <span>Delete</span>
+                                 </button>
+                              </div>
                            </td>
                         </tr>
                      );
