@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-// import { usePathname, useSearchParams } = from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AiOutlineTeam } from "react-icons/ai";
 import { CgProfile } from "react-icons/cg";
@@ -20,26 +19,22 @@ import { MdAccountTree } from "react-icons/md";
 import { RiQuillPenAiFill } from "react-icons/ri";
 import { SiAutocannon, SiManageiq, SiWorkplace } from "react-icons/si";
 
+// Assuming SearchComps is still a client component and imported correctly
+// import SearchComps from "@/components/blogs/search-comps"; // Uncomment if SearchComps is a file you have
+
 export default function VerticalTravelingComps({ avatar, logout, session }) {
    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
    const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-   const [isServiceMenuOpen, setIsServiceMenuOpen] = useState(false); // Renamed and managed
+   const [isServiceMenuOpen, setIsServiceMenuOpen] = useState(false);
    const lastScrollY = useRef(0);
    const pathname = usePathname();
    const searchParams = useSearchParams();
    const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-   // Determine if it's the blogs page
    const isBlogsPage = pathname === "/blogs";
-   // Get the 'search' query parameter for the SearchComps defaultValue
    const currentSearchQuery = searchParams.get("search") || "";
 
-   // Consider simplifying isAdminUser if not strictly needed for rendering.
-   // The filtering for dashboardLinks already handles roles.
-   // const isAdminUser = session?.user?.role === "admin";
-
    const dashboardLinks = [
-      // GENERAL (non-admin)
       {
          name: "Profile",
          href: "/CMS/profile",
@@ -58,14 +53,12 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
          idol: <RiQuillPenAiFill />,
          roles: ["admin", "editor"]
       },
-      // ANALYTICS (non-admin)
       {
          name: "Charts",
          href: "/CMS/charts",
          idol: <FaRegChartBar />,
          roles: ["admin", "editor"]
       },
-      // ADMIN (only for admin users)
       {
          name: "Manage Accounts",
          href: "/CMS/users",
@@ -119,27 +112,25 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
       }
    ];
 
-   // Effect for header visibility on scroll
    useEffect(() => {
       const handleScroll = () => {
-         const isMobile = window.innerWidth < 768;
+         const isMobileView = window.innerWidth < 768; // Define mobile view here
 
-         if (!isMobile) {
-            setIsHeaderVisible(true); // Always show header on desktop
+         if (!isMobileView) {
+            setIsHeaderVisible(true); // Header always visible on desktop
             return;
          }
 
          const diff = Math.abs(window.scrollY - lastScrollY.current);
-         if (diff < 10) return; // Prevent rapid toggling
+         if (diff < 10) return;
 
          if (window.scrollY > lastScrollY.current) {
-            setIsHeaderVisible(false); // scrolling down
-            setIsMobileMenuOpen(false); // close mobile menu
-            setIsSearchOpen(false); // close search if open
+            setIsHeaderVisible(false); // Scrolling down
+            setIsMobileMenuOpen(false); // Close mobile menu
+            setIsSearchOpen(false); // Close search if open
          } else {
-            setIsHeaderVisible(true); // scrolling up
+            setIsHeaderVisible(true); // Scrolling up
          }
-
          lastScrollY.current = window.scrollY;
       };
 
@@ -147,19 +138,20 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
       return () => window.removeEventListener("scroll", handleScroll);
    }, []);
 
-   // Close mobile menu or search when route changes
    useEffect(() => {
+      // Close mobile menu or search when route changes
       setIsMobileMenuOpen(false);
       setIsSearchOpen(false);
    }, [pathname, searchParams]);
 
    return (
       <>
-         {/* Header (fixed on top, hidden on mobile scroll down) */}
+         {/* Mobile-only Header (fixed on top, hidden on scroll down) */}
          <header
-            className={`md:fixed md:top-0 md:left-0 z-50 md:hidden md:w-full transition-transform duration-300 ${
+            className={`fixed top-0 left-0 w-full transition-transform duration-300 md:hidden ${
+               // Header only visible on mobile
                isHeaderVisible ? "translate-y-0" : "-translate-y-full"
-            } bg-white dark:bg-gray-900 shadow md:shadow-none md:border-b dark:border-gray-700`}
+            } bg-white dark:bg-gray-900 shadow z-50`} // Higher z-index for mobile header
          >
             <nav className="container mx-auto flex items-center justify-between px-6 py-2.5">
                {/* Logo */}
@@ -175,7 +167,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                </Link>
 
                {/* Mobile menu and search buttons */}
-               <div className="md:hidden flex items-center gap-3">
+               <div className="flex items-center gap-3">
                   {isBlogsPage && (
                      <button
                         onClick={() => {
@@ -202,7 +194,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                      </button>
                   )}
 
-                  {/* Mobile menu button */}
+                  {/* Mobile menu button (Hamburger) */}
                   <button
                      onClick={() => {
                         setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -210,7 +202,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                      }}
                      aria-expanded={isMobileMenuOpen}
                      aria-label="Toggle navigation"
-                     className="relative z-40 block w-8 self-center"
+                     className="relative block w-8 self-center z-50" // Ensures hamburger is above search overlay
                   >
                      <div className="absolute left-1/2 top-1/2 w-6 -translate-x-1/2 -translate-y-1/2 transform">
                         <span
@@ -236,21 +228,38 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                   </button>
                </div>
             </nav>
+            {/* Mobile Search Input (appears directly below header) */}
+            {isBlogsPage && isSearchOpen && (
+               // Make sure SearchComps is imported and available
+               // If SearchComps requires "use client", ensure it's imported in a "use client" file
+               // that then renders this component, or refactor SearchComps to be a server component
+               <div className="md:hidden px-6 pb-2 bg-white dark:bg-gray-900 shadow-md">
+                  {/* <SearchComps search={currentSearchQuery} /> */}
+                  <input
+                     type="text"
+                     defaultValue={currentSearchQuery}
+                     placeholder="Search blogs..."
+                     className="block w-full py-1.5 px-3 border border-gray-300 rounded-lg dark:bg-gray-800 dark:border-gray-700 dark:text-gray-200"
+                  />
+               </div>
+            )}
          </header>
 
-         {/* Desktop Sidebar */}
-         <aside className="fixed top-0 left-0 z-40 hidden md:flex flex-col w-64 h-screen px-4 py-8 overflow-y-auto bg-white border-r rtl:border-r-0 rtl:border-l dark:bg-gray-900 dark:border-gray-700 pt-20">
+         {/* Desktop Sidebar (fixed on desktop, hidden on mobile) */}
+         <aside className="fixed top-0 left-0 bottom-0 hidden md:flex flex-col w-72 px-4 overflow-y-auto bg-white border-r rtl:border-r-0 rtl:border-l dark:bg-gray-900 dark:border-gray-700 pt-3 z-20">
+            {" "}
+            {/* Lower z-index than mobile header/menu */}
             {session ? (
-               <div className="flex flex-col items-center mt-6 -mx-2">
+               <div className="flex flex-col items-center -mx-2">
+                  {" "}
+                  {/* Added margin bottom */}
                   <Image
                      className="object-cover w-24 h-24 mx-2 rounded-full"
                      src={
-                        session.user.picture
-                           ? session.user.picture
-                           : `https://placehold.co/96x96/cccccc/ffffff?text=${
-                                session.user.name?.charAt(0).toUpperCase() ||
-                                "U"
-                             }`
+                        session.user.picture ||
+                        `https://placehold.co/96x96/cccccc/ffffff?text=${
+                           session.user.name?.charAt(0).toUpperCase() || "U"
+                        }`
                      }
                      alt="avatar"
                      width={96}
@@ -259,12 +268,12 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                   <h4 className="mx-2 mt-2 font-medium text-gray-800 dark:text-gray-200">
                      {session.user.name}
                   </h4>
-                  <p className="mx-2 mt-1 text-sm font-medium text-gray-600 dark:text-gray-400">
+                  <p className="mx-2 mt-1 text-sm font-medium text-gray-600 dark:text-gray-400 truncate max-w-full">
                      {session.user.email}
                   </p>
                </div>
             ) : (
-               <div className="flex flex-col items-center mt-6 -mx-2">
+               <div className="flex flex-col items-center -mx-2">
                   <Image
                      className="object-cover w-24 h-24 mx-2 rounded-full"
                      src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
@@ -280,14 +289,14 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                   </p>
                </div>
             )}
-
-            <div className="flex flex-col justify-between flex-1 mt-6">
+            <div className="flex flex-col justify-between flex-1">
                <nav>
                   {session && (
                      <>
-                        <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider mb-2">
+                        {/* <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider mb-2">
                            CMS Tools
-                        </h3>
+                        </h3> */}
+                        <hr className="mt-1 border-gray-200 dark:border-gray-600" />
                         {dashboardLinks
                            .filter(({ roles }) =>
                               roles.includes(session.user.role)
@@ -296,8 +305,8 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                               <Link
                                  key={i}
                                  href={href}
-                                 className={`flex items-center px-4 py-2 transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 ${
-                                    pathname.startsWith(href) // Use startsWith for CMS routes
+                                 className={`flex items-center px-4 py-2 transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 my-1 ${
+                                    pathname.startsWith(href)
                                        ? "bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-blue-400"
                                        : "text-gray-600 dark:text-gray-200"
                                  }`}
@@ -308,18 +317,18 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                                  </span>
                               </Link>
                            ))}
-                        <hr className="my-6 border-gray-200 dark:border-gray-600" />
+                        {/* <hr className="my-6 border-gray-200 dark:border-gray-600" /> */}
                      </>
                   )}
 
                   <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider mb-2">
-                     Main Navigation
+                     Explore
                   </h3>
                   {mainNavigationLinks.map((link, i) => (
                      <div key={i}>
                         <Link
                            href={link.href}
-                           className={`flex items-center px-4 py-2 transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 ${
+                           className={`flex items-center px-4 py-2 transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 my-1 ${
                               pathname === link.href
                                  ? "bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-blue-400"
                                  : "text-gray-600 dark:text-gray-200"
@@ -327,38 +336,40 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                            onClick={() =>
                               link.children &&
                               setIsServiceMenuOpen(!isServiceMenuOpen)
-                           } // Toggle service submenu
+                           }
                         >
                            <span className="w-5 h-5">{link.idol}</span>
                            <span className="mx-4 font-medium">{link.name}</span>
                         </Link>
-                        {link.children &&
-                           isServiceMenuOpen && ( // Render children only if service menu is open
-                              <div className="ml-8 mt-2 space-y-2">
-                                 {link.children.map((child, idx) => (
-                                    <Link
-                                       key={idx}
-                                       href={child.href}
-                                       className={`flex items-center px-4 py-2 text-sm transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 ${
-                                          pathname === child.href
-                                             ? "bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-blue-400"
-                                             : "text-gray-600 dark:text-gray-200"
-                                       }`}
-                                    >
-                                       {child.name}
-                                    </Link>
-                                 ))}
-                              </div>
-                           )}
+                        {link.children && isServiceMenuOpen && (
+                           <div className="ml-8 mt-2 space-y-2">
+                              {link.children.map((child, idx) => (
+                                 <Link
+                                    key={idx}
+                                    href={child.href}
+                                    className={`flex items-center px-4 py-2 text-sm transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 ${
+                                       pathname === child.href
+                                          ? "bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-blue-400"
+                                          : "text-gray-600 dark:text-gray-200"
+                                    }`}
+                                 >
+                                    {child.name}
+                                 </Link>
+                              ))}
+                           </div>
+                        )}
                      </div>
                   ))}
                </nav>
 
-               <div className="mt-6">
+               {/* Logout/Login section for desktop */}
+               <div>
+                  {" "}
+                  {/* Added padding bottom for logout button */}
                   {session ? (
                      <>
-                        <hr className="my-6 border-gray-200 dark:border-gray-600" />
-                        {logout}
+                        <hr className="border-gray-200 dark:border-gray-600" />
+                        <div>{logout}</div>
                      </>
                   ) : (
                      <div className="p-2.5 bg-gray-100 rounded dark:bg-gray-800 w-full max-w-md">
@@ -378,19 +389,18 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                               className="object-cover rounded w-full h-auto"
                            />
                         </div>
-                        <div className="my-3">{logout}</div>{" "}
-                        {/* This logout is likely a login button if session is null */}
+                        <div>{logout}</div>
                      </div>
                   )}
                </div>
             </div>
          </aside>
 
-         {/* Mobile Menu (hidden on desktop) */}
+         {/* Mobile Menu (slide-in on mobile, hidden on desktop) */}
          <aside
-            className={`fixed top-0 left-0 z-40 h-full w-64 px-5 pt-14 overflow-y-auto bg-white dark:bg-gray-900 shadow transform transition-transform duration-300 ease-in-out md:hidden ${
+            className={`fixed top-0 left-0 h-full w-64 px-5 pt-14 overflow-y-auto bg-white dark:bg-gray-900 shadow transform transition-transform duration-300 ease-in-out md:hidden ${
                isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-            }`}
+            } z-40`}
          >
             <div className="flex flex-col h-full">
                <nav className="-mx-3 space-y-3 flex-1 overflow-y-auto px-1">
@@ -399,13 +409,12 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                         <div className="flex items-center gap-4 my-3 mx-3">
                            <Image
                               src={
-                                 session.user.picture
-                                    ? session.user.picture
-                                    : `https://placehold.co/40x40/cccccc/ffffff?text=${
-                                         session.user.name
-                                            ?.charAt(0)
-                                            .toUpperCase() || "U"
-                                      }`
+                                 session.user.picture ||
+                                 `https://placehold.co/40x40/cccccc/ffffff?text=${
+                                    session.user.name
+                                       ?.charAt(0)
+                                       .toUpperCase() || "U"
+                                 }`
                               }
                               alt="Avatar"
                               width={40}
@@ -413,10 +422,10 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                               className="rounded-full ring-2 ring-offset-2 ring-blue-300 dark:ring-blue-600 object-cover"
                            />
                            <div>
-                              <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">
+                              <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate max-w-full">
                                  {session.user.name}
                               </p>
-                              <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
+                              <p className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-full">
                                  {session.user.email}
                               </p>
                            </div>
@@ -495,11 +504,11 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                </nav>
 
                {/* Logout/Login section for mobile */}
-               <div className="mt-auto pb-4">
+               <div className="">
                   {session ? (
                      <>
-                        <hr className="my-6 border-gray-200 dark:border-gray-600" />
-                        {logout}
+                        <hr className="mt-3 border-gray-200 dark:border-gray-600" />
+                        <div>{logout}</div>
                      </>
                   ) : (
                      <div className="mt-4">
@@ -521,8 +530,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                               />
                            </div>
                         </div>
-                        <div className="my-3">{logout}</div>{" "}
-                        {/* This is likely a login button if session is null */}
+                        <div>{logout}</div>
                      </div>
                   )}
                </div>
@@ -532,7 +540,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
          {/* Backdrop for mobile menu */}
          {isMobileMenuOpen && (
             <div
-               className="fixed inset-0 bg-black/50 z-30 md:hidden"
+               className="fixed inset-0 bg-black/50 z-30 md:hidden" // z-30 is good for backdrop
                onClick={() => setIsMobileMenuOpen(false)}
             />
          )}

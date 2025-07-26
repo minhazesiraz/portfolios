@@ -27,7 +27,7 @@ export default async function PrincipalLayout({ children }) {
          </main> */}
          <div className="flex">
             {/* Sidebar */}
-            <div className="hidden md:block md:w-64 md:flex-shrink-0">
+            <div className="hidden md:block md:w-72 md:flex-shrink-0">
                <VerticalTravelingComps
                   logout={logout}
                   avatar={avatar}

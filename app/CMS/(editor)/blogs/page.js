@@ -49,7 +49,7 @@ const BlogManagementTable = async ({ searchParams }) => {
    }
 
    return (
-      <section className="container px-4 mx-auto">
+      <section className="container px-4 mx-auto py-4">
          <div className="sm:flex sm:items-center sm:justify-between">
             <div>
                <div className="flex items-center gap-x-3">

@@ -1,9 +1,6 @@
 import { getUsers } from "@/app/queries/user-qrs";
-// Assuming this path is correct and it exports `formattedDateWithRelativeTime`
 import { formattedDateWithRelativeTime } from "@/utils/formatted-date-with-relative-time";
-import Image from "next/image";
-import Link from "next/link";
-import { FiEdit } from "react-icons/fi";
+// Assuming this path is correct and it exports `formattedDateWithRelativeTime`
 
 const UsersComps = async () => {
    const { users, total } = await getUsers();
@@ -110,7 +107,7 @@ const UsersComps = async () => {
             </div>
          </div>
 
-         <div className="flex flex-col mt-6">
+         {/* <div className="flex flex-col mt-6">
             <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
                <div className="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
                   <div className="overflow-hidden border border-gray-200 dark:border-gray-700 md:rounded-lg">
@@ -123,7 +120,6 @@ const UsersComps = async () => {
                               >
                                  <button className="flex items-center gap-x-3 focus:outline-none">
                                     <span>Name</span>{" "}
-                                    {/* Changed label to "User" */}
                                     <svg
                                        className="h-3"
                                        viewBox="0 0 10 11"
@@ -233,8 +229,6 @@ const UsersComps = async () => {
                                        <td className="px-4 py-4 text-sm whitespace-nowrap">
                                           <div>
                                              <h4 className="text-gray-700 dark:text-gray-200">
-                                                {/* {role.charAt(0).toUpperCase() +
-                                                   role.slice(1)} */}
                                                 {role === "admin"
                                                    ? "Administrator"
                                                    : "Moderator"}
@@ -265,7 +259,6 @@ const UsersComps = async () => {
                                                 />
                                              </Link>
                                           </div>
-                                          {/* <span>{_id}</span> */}
                                        </td>
                                        <td className="px-4 py-4 text-sm whitespace-nowrap">
                                           {formattedDate}
@@ -292,7 +285,164 @@ const UsersComps = async () => {
                   </div>
                </div>
             </div>
-         </div>
+         </div> */}
+
+         {/* convert below to a more responsive table layout */}
+
+         {/* users table */}
+
+         <table
+            className="w-full text-left border border-separate rounded border-slate-200 mt-6"
+            cellSpacing="0"
+         >
+            <tbody>
+               <tr>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Name
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Status
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Privileges
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Avatar
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Created At
+                  </th>
+                  <th
+                     scope="col"
+                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  ></th>
+               </tr>
+               {users.map(
+                  ({
+                     _id,
+                     name,
+                     email,
+                     role,
+                     picture,
+                     isVerified,
+                     createdAt
+                  }) => {
+                     const { formattedDate, relativeTime } =
+                        formattedDateWithRelativeTime(createdAt);
+
+                     return (
+                        // <tr key={_id}>
+                        //    <td className="px-6 py-4 text-sm font-medium whitespace-nowrap">
+                        //       {name}
+                        //       <br />
+                        //       <span className="text-xs text-gray-500 dark:text-gray-400">
+                        //          {email}
+                        //       </span>
+                        //    </td>
+                        //    <td className="px-6 py-4 text-sm font-medium whitespace-nowrap">
+                        //       <div
+                        //          className={`inline px-1.5 py-1 text-sm font-normal gap-x-2 ${
+                        //             isVerified
+                        //                ? "text-emerald-500 bg-emerald-100/60"
+                        //                : "text-red-500 bg-red-100/60"
+                        //          } dark:bg-gray-800 outline-2 outline-offset-2 outline-solid`}
+                        //          style={{ borderRadius: "25px 8px 8px 8px" }}
+                        //       >
+                        //          {isVerified ? "✓ VERIFIED" : "✗ UNVERIFIED"}
+                        //       </div>
+                        //    </td>
+                        //    <td className="px-6 py-4 text-sm whitespace-nowrap">
+                        //       {role === "admin" ? "Administrator" : "Moderator"}
+                        //    </td>
+                        //    <td className="px-6 py-4 text-sm whitespace-nowrap">
+                        //       <Image
+                        //          className="object-cover w-6 h-6 rounded-full shrink-0"
+                        //          src={
+                        //             picture ||
+                        //             "https://placehold.co/24x24/cccccc/ffffff?text=NA"
+                        //          }
+                        //          alt={`${name}'s avatar`}
+                        //          width={24}
+                        //          height={24}
+                        //       />
+                        //    </td>
+                        //    <td className="px-6 py-4 text-sm whitespace-nowrap">
+                        //       {formattedDate}
+                        //       <br />
+                        //       <span className="text-xs text-gray-500 dark:text-gray-400">
+                        //          {relativeTime}
+                        //       </span>
+                        //    </td>
+                        //    <td className="px-6 py-4 text-sm whitespace-nowrap">
+                        //       <Link href={`/dashboard/users/${_id}`}>
+                        //          <button className="px-1 py-1 text-gray-500 transition-colors duration-200 rounded-lg dark:text-gray-300 hover:text-blue-500 text-2xl cursor-pointer">
+                        //             <FiEdit />
+                        //          </button>
+                        //       </Link>
+                        //    </td>
+                        // </tr>
+
+                        <tr
+                           key={_id}
+                           className="block border-b sm:table-row last:border-b-0 border-slate-200 sm:border-none"
+                        >
+                           <td
+                              data-th="Name"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                           >
+                              Ayub Salas
+                           </td>
+                           <td
+                              data-th="Title"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                           >
+                              Designer
+                           </td>
+                           <td
+                              data-th="Company"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                           >
+                              Carroll Group
+                           </td>
+                           <td
+                              data-th="Role"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                           >
+                              Member
+                           </td>
+                           <td
+                              data-th="Username"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                           >
+                              salas_a
+                           </td>
+                           <td
+                              data-th="Username"
+                              className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500 "
+                           >
+                              salas_a
+                           </td>
+                        </tr>
+                     );
+                  }
+               )}
+            </tbody>
+         </table>
 
          <div className="mt-6 sm:flex sm:items-center sm:justify-between ">
             <div className="text-sm text-gray-500 dark:text-gray-400">
