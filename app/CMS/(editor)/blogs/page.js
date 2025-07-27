@@ -54,14 +54,14 @@ const BlogManagementTable = async ({ searchParams }) => {
             <div>
                <div className="flex items-center gap-x-3">
                   <h2 className="text-lg font-medium text-gray-800 dark:text-white">
-                     Blog Posts
+                     Posts
                   </h2>
                   <span className="px-3 py-1 text-xs text-blue-600 bg-blue-100 rounded-full dark:bg-gray-800 dark:text-blue-400">
                      {total} posts
                   </span>
                </div>
                <p className="mt-1 text-sm text-gray-500 dark:text-gray-300">
-                  Manage your blog posts.
+                  Manage your posts.
                </p>
             </div>
 
@@ -112,7 +112,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                         d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"
                      />
                   </svg>
-                  <span>New Post</span>
+                  <span>Create Article</span>
                </Link>
             </div>
          </div>
@@ -191,7 +191,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                      type="text"
                      name="search" // Important: name attribute for searchParams
                      defaultValue={searchQuery} // Pre-fill with current search query
-                     placeholder="Search by title or description"
+                     placeholder="Search here"
                      className="block w-full py-1.5 pr-5 text-gray-700 bg-white border border-gray-200 rounded-lg md:w-80 placeholder-gray-400/70 pl-11 rtl:pr-11 rtl:pl-5 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 dark:focus:border-blue-300 focus:ring-blue-300 focus:outline-none focus:ring focus:ring-opacity-40"
                   />
                   {/* Hidden inputs to preserve current page and status filter on search */}
@@ -199,7 +199,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                   <input type="hidden" name="status" value={statusFilter} />
                   {/* A hidden submit button can be added if you want to trigger search on Enter key */}
                   <button type="submit" className="sr-only">
-                     Search
+                     Search here
                   </button>
                </form>
             </div>
@@ -216,36 +216,66 @@ const BlogManagementTable = async ({ searchParams }) => {
                      scope="col"
                      className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
                   >
-                     Title&apos;s
+                     <button className="flex items-center gap-x-3 focus:outline-none">
+                        <span>Title&apos;s</span>
+
+                        <svg
+                           className="h-3"
+                           viewBox="0 0 10 11"
+                           fill="none"
+                           xmlns="http://www.w3.org/2000/svg"
+                        >
+                           <path
+                              d="M2.13347 0.0999756H2.98516L5.01902 4.79058H3.86226L3.45549 3.79907H1.63772L1.24366 4.79058H0.0996094L2.13347 0.0999756ZM2.54025 1.46012L1.96822 2.92196H3.11227L2.54025 1.46012Z"
+                              fill="currentColor"
+                              stroke="currentColor"
+                              strokeWidth="0.1"
+                           />
+                           <path
+                              d="M0.722656 9.60832L3.09974 6.78633H0.811638V5.87109H4.35819V6.78633L2.01925 9.60832H4.43446V10.5617H0.722656V9.60832Z"
+                              fill="currentColor"
+                              stroke="currentColor"
+                              strokeWidth="0.1"
+                           />
+                           <path
+                              d="M8.45558 7.25664V7.40664H8.60558H9.66065C9.72481 7.40664 9.74667 7.42274 9.75141 7.42691C9.75148 7.42808 9.75146 7.42993 9.75116 7.43262C9.75001 7.44265 9.74458 7.46304 9.72525 7.49314C9.72522 7.4932 9.72518 7.49326 9.72514 7.49332L7.86959 10.3529L7.86924 10.3534C7.83227 10.4109 7.79863 10.418 7.78568 10.418C7.77272 10.418 7.73908 10.4109 7.70211 10.3534L7.70177 10.3529L5.84621 7.49332C5.84617 7.49325 5.84612 7.49318 5.84608 7.49311C5.82677 7.46302 5.82135 7.44264 5.8202 7.43262C5.81989 7.42993 5.81987 7.42808 5.81994 7.42691C5.82469 7.42274 5.84655 7.40664 5.91071 7.40664H6.96578H7.11578V7.25664V0.633865C7.11578 0.42434 7.29014 0.249976 7.49967 0.249976H8.07169C8.28121 0.249976 8.45558 0.42434 8.45558 0.633865V7.25664Z"
+                              fill="currentColor"
+                              stroke="currentColor"
+                              strokeWidth="0.3"
+                           />
+                        </svg>
+                     </button>
                   </th>
                   <th
                      scope="col"
-                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                     className="hidden h-12 px-6 text-sm font-medium border-l border-slate-300 sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
                   >
                      Status
                   </th>
                   <th
                      scope="col"
-                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                     className="hidden h-12 px-6 text-sm font-medium border-l border-slate-300 sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
                   >
                      Author
                   </th>
                   <th
                      scope="col"
-                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                     className="hidden h-12 px-6 text-sm font-medium border-l border-slate-300 sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
                   >
                      Thumbnail
                   </th>
                   <th
                      scope="col"
-                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                     className="hidden h-12 px-6 text-sm font-medium border-l border-slate-300 sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
                   >
                      Created At
                   </th>
                   <th
                      scope="col"
-                     className="hidden h-12 px-6 text-sm font-medium border-l sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
-                  ></th>
+                     className="hidden h-12 px-6 text-sm font-medium border-l border-slate-300 sm:table-cell first:border-l-0 stroke-slate-700 text-slate-700 bg-slate-100"
+                  >
+                     Actions
+                  </th>
                </tr>
                {/* {blogs.map(({_id, titles, slug, author, thumbnail, published, createdAt}))} */}
 
@@ -278,7 +308,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
                            >
                               <Link
-                                 href={`/CMS/blogs/${slug}`}
+                                 href={`/blogs/${slug}`}
                                  className="text-blue-600 hover:underline dark:text-blue-400"
                               >
                                  {titles}
@@ -289,37 +319,51 @@ const BlogManagementTable = async ({ searchParams }) => {
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
                            >
                               <span
-                                 className={`inline-flex items-center px-3 py-1 text-xs font-medium rounded-full ${
+                                 className={`whitespace-nowrap ${
                                     published
-                                       ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
-                                       : "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
+                                       ? "text-blue-500 dark:text-blue-400"
+                                       : "text-red-500"
                                  }`}
                               >
-                                 {published ? "Published" : "Draft"}
+                                 {published
+                                    ? "✓\u00A0Published"
+                                    : "✗\u00A0Drafts"}
                               </span>
                            </td>
                            <td
                               data-th="Author"
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
                            >
-                              <Link
-                                 href={`/CMS/authors/${author._id}`}
-                                 className="text-blue-600 hover:underline dark:text-blue-400"
-                              >
-                                 {author.name}
-                              </Link>
+                              <span className="flex flex-col gap-x-2">
+                                 <Link
+                                    href={`/CMS/users/${author._id}`}
+                                    className="text-blue-600 hover:underline dark:text-blue-400"
+                                 >
+                                    {author.name}
+                                 </Link>
+                                 <span>{author.email}</span>
+                              </span>
                            </td>
                            <td
                               data-th="Thumbnail"
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
                            >
-                              <Image
-                                 width={48}
-                                 height={48}
-                                 src={thumbnail}
-                                 alt={titles}
-                                 className="w-12 h-12 object-cover rounded"
-                              />
+                              <Link
+                                 href={thumbnail}
+                                 target="_blank"
+                                 className="flex items-center"
+                              >
+                                 <Image
+                                    width={32}
+                                    height={32}
+                                    src={thumbnail}
+                                    alt={titles}
+                                    className="object-cover w-8 h-8 -mx-1 border-2 border-white rounded-full dark:border-gray-700 shrink-0"
+                                 />
+                                 <p className="flex items-center justify-center w-8 h-8 -mx-1 text-xs text-blue-600 bg-blue-100 border-2 border-white rounded-full dark:border-gray-700">
+                                    +4
+                                 </p>
+                              </Link>
                            </td>
                            <td
                               data-th="Created At"
@@ -330,11 +374,13 @@ const BlogManagementTable = async ({ searchParams }) => {
                                  className="text-gray-500 dark:text-gray-400"
                               >
                                  {new Date(createdAt).toLocaleDateString(
-                                    "en-US",
+                                    "en-GB",
                                     {
-                                       year: "numeric",
-                                       month: "short",
-                                       day: "numeric"
+                                       year: "2-digit",
+                                       month: "2-digit",
+                                       day: "2-digit",
+                                       hour: "2-digit",
+                                       minute: "2-digit"
                                     }
                                  )}
                               </time>
@@ -343,12 +389,48 @@ const BlogManagementTable = async ({ searchParams }) => {
                               data-th="Actions"
                               className="before:w-24 before:inline-block before:font-medium before:text-slate-700 before:content-[attr(data-th)':'] sm:before:content-none flex items-center sm:table-cell h-12 px-6 text-sm transition duration-300 sm:border-t sm:border-l first:border-l-0 border-slate-200 stroke-slate-500 text-slate-500"
                            >
-                              <Link
-                                 href={`/CMS/blogs/${slug}/edit`}
-                                 className="text-blue-600 hover:underline dark:text-blue-400"
-                              >
-                                 Edit
-                              </Link>
+                              <div className="inline-flex divide-x divide-emerald-100 overflow-hidden rounded">
+                                 <Link
+                                    href={`/CMS/posts/${slug}`}
+                                    className="inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap bg-blue-500 px-4 text-xs font-medium tracking-wide text-white transition duration-300 hover:bg-blue-600 focus:bg-blue-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-blue-300 disabled:bg-blue-300 disabled:shadow-none"
+                                 >
+                                    <span className="relative only:-mx-6">
+                                       {/* <svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          viewBox="0 0 24 24"
+                                          fill="currentColor"
+                                          className="h-4 w-4"
+                                          aria-label="Button icon"
+                                          role="graphics-symbol"
+                                       >
+                                          <path d="M4.913 2.658c2.075-.27 4.19-.408 6.337-.408 2.147 0 4.262.139 6.337.408 1.922.25 3.291 1.861 3.405 3.727a4.403 4.403 0 00-1.032-.211 50.89 50.89 0 00-8.42 0c-2.358.196-4.04 2.19-4.04 4.434v4.286a4.47 4.47 0 002.433 3.984L7.28 21.53A.75.75 0 016 21v-4.03a48.527 48.527 0 01-1.087-.128C2.905 16.58 1.5 14.833 1.5 12.862V6.638c0-1.97 1.405-3.718 3.413-3.979z" />
+                                          <path d="M15.75 7.5c-1.376 0-2.739.057-4.086.169C10.124 7.797 9 9.103 9 10.609v4.285c0 1.507 1.128 2.814 2.67 2.94 1.243.102 2.5.157 3.768.165l2.782 2.781a.75.75 0 001.28-.53v-2.39l.33-.026c1.542-.125 2.67-1.433 2.67-2.94v-4.286c0-1.505-1.125-2.811-2.664-2.94A49.392 49.392 0 0015.75 7.5z" />
+                                       </svg> */}
+                                    </span>
+                                    <span>REVISE</span>
+                                 </Link>
+                                 <button className="inline-flex h-8 items-center justify-center gap-2 justify-self-center whitespace-nowrap bg-red-500 px-4 text-xs font-medium tracking-wide text-white transition duration-300 hover:bg-red-600 focus:bg-red-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-red-300 disabled:bg-red-300 disabled:shadow-none cursor-pointer">
+                                    <span className="relative only:-mx-6 text-sm">
+                                       {/* <svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          className="h-4 w-4"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                          aria-label="Button icon"
+                                          role="graphics-symbol"
+                                       >
+                                          <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                          <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                                       </svg> */}
+                                       {/* <span className="absolute -right-0.5 -top-0.5 rounded-full bg-pink-500 p-1">
+                                          <span className="sr-only">
+                                             8 new emails
+                                          </span>
+                                       </span> */}
+                                    </span>
+                                    <span>DELETE</span>
+                                 </button>
+                              </div>
                            </td>
                         </tr>
                      )

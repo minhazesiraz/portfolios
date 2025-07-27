@@ -20,7 +20,7 @@ export const PUBLIC_ROUTES = [
    "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap"
 ];
 export const ADMIN_ROUTES = [
-   "/CMS",
+   //  "/CMS",
    "/CMS/settings",
    "/CMS/users",
    "/CMS/users/[_id]"

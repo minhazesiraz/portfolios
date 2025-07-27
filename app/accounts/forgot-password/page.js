@@ -1,4 +1,4 @@
-import ForgotPasswordComps from "@/app/components/accounts/forgot-password-comps";
+import ForgotPasswordComps from "@/components/accounts/forgot-password-comps";
 import Link from "next/link";
 
 export default function ForgotPasswordPage() {

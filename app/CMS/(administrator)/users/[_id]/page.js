@@ -4,7 +4,7 @@ import { convertsAMongoDoc } from "@/utils/converts-a-mongodb-doc";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-const allowedRoles = ["admin", "editor"];
+const acceptLabels = ["admin", "editor", "subscriber"];
 
 export default async function UserDetailPage({ params }) {
    const { _id } = await params;
@@ -16,13 +16,13 @@ export default async function UserDetailPage({ params }) {
    const user = convertsAMongoDoc(userData); // Convert _id, date fields etc.
 
    return (
-      <section className="container px-4 py-8 mx-auto">
+      <section className="container px-6 md:pt-3 md:pb-3 pt-14 mx-auto">
          <h1 className="text-2xl font-semibold text-gray-800 dark:text-white mb-6">
-            Manage User: {user.name}
+            {user.name}
          </h1>
 
-         <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-            <div className="flex items-center mb-4">
+         <div className="rounded-xs shadow">
+            <div className="flex items-center mb-4 bg-white dark:bg-gray-800 py-1.5 rounded-xs">
                <Image
                   src={
                      user.picture ||
@@ -41,7 +41,7 @@ export default async function UserDetailPage({ params }) {
                      {user.email}
                   </p>
                   <p className="text-gray-600 dark:text-gray-400 text-sm">
-                     Current Role:{" "}
+                     Labels:{" "}
                      <span className="font-semibold text-blue-500 capitalize">
                         {user.role}
                      </span>
@@ -63,18 +63,17 @@ export default async function UserDetailPage({ params }) {
                      htmlFor="role"
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200"
                   >
-                     Change Role to:
+                     Labels As:
                   </label>
                   <select
                      id="role"
                      name="role"
                      defaultValue={user.role}
-                     className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+                     className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 border rounded-xs"
                   >
-                     {allowedRoles.map((roleOption) => (
-                        <option key={roleOption} value={roleOption}>
-                           {roleOption.charAt(0).toUpperCase() +
-                              roleOption.slice(1)}
+                     {acceptLabels.map((labels) => (
+                        <option key={labels} value={labels}>
+                           {labels.charAt(0).toUpperCase() + labels.slice(1)}
                         </option>
                      ))}
                   </select>
@@ -82,9 +81,9 @@ export default async function UserDetailPage({ params }) {
 
                <button
                   type="submit"
-                  className="px-6 py-2 leading-5 text-white transition-colors duration-200 transform bg-blue-500 rounded-md hover:bg-blue-600 focus:outline-none focus:bg-blue-600"
+                  className="px-6 py-2 leading-5 text-white transition-colors duration-200 transform bg-blue-500 hover:bg-blue-600 focus:outline-none focus:bg-blue-600 cursor-pointer w-full rounded-xs"
                >
-                  Update Role
+                  UPDATE LABELS
                </button>
             </form>
          </div>

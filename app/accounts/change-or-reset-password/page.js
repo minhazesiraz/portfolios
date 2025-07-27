@@ -1,4 +1,4 @@
-import ChangeOrResetPasswordComps from "@/app/components/accounts/change-or-reset-password-comps";
+import ChangeOrResetPasswordComps from "@/components/accounts/change-or-reset-password-comps";
 import { Suspense } from "react";
 
 export default function OTPPage() {

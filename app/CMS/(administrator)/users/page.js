@@ -1,4 +1,4 @@
-import UsersComps from "@/app/components/administrator/users-comps";
+import UsersComps from "@/components/administrator/users-comps";
 
 export default function UsersPage() {
    return (

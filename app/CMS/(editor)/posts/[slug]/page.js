@@ -1,5 +1,5 @@
 import { getPostsBySlug } from "@/app/queries/blogs-qrs";
-import EditBlogForm from "@/components/editor/edit-posts-comps";
+import ManageArticleComps from "@/components/editor/manage-article-comps";
 
 // Assuming your dbConnect utility is in a separate file, e.g., lib/dbConnect.js
 // If not, you can define it directly here or import it from blog-actions.js
@@ -57,31 +57,31 @@ import EditBlogForm from "@/components/editor/edit-posts-comps";
  * This is a Server Component, meaning data fetching happens on the server.
  * @param {object} props.params Contains route parameters, e.g., { slug: 'my-blog-post' }
  */
-export default async function EditBlogPage({ params }) {
+export default async function ManageArticlePage({ params }) {
    const { slug } = await params;
 
-   let blogPost = null;
+   let article = null;
    try {
-      blogPost = await getPostsBySlug(slug);
+      article = await getPostsBySlug(slug);
    } catch (error) {
       console.error("Failed to fetch blog post:", error);
    }
 
    // If the blog post is not found, display an error message
-   if (!blogPost) {
+   if (!article) {
       return (
          <main className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
             <p className="text-xl text-red-500 dark:text-red-400">
-               Blog post not found or not published.
+               Article not found or not published.
             </p>
          </main>
       );
    }
 
-   // Pass the fetched blogPost data to the client component
+   // Pass the fetched article data to the client component
    return (
       <main>
-         <EditBlogForm blogPost={blogPost} />
+         <ManageArticleComps article={article} />
       </main>
    );
 }

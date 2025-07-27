@@ -1,4 +1,4 @@
-import OTPComps from "@/app/components/accounts/OTP-comps";
+import OTPComps from "@/components/accounts/OTP-comps";
 import Link from "next/link";
 import { Suspense } from "react";
 

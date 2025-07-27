@@ -1,4 +1,4 @@
-import AwaitingConfirmation from "@/app/components/accounts/awaiting-confirmation-comps";
+import AwaitingConfirmation from "@/components/accounts/awaiting-confirmation-comps";
 
 export default function AwaitingConfirmationPage() {
    return (

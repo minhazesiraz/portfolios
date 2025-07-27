@@ -12,12 +12,12 @@ const initialState = {
    slug: ""
 };
 
-export default function EditBlogForm({ blogPost }) {
+export default function ManageArticleComps({ article }) {
    const router = useRouter();
    const [state, setState] = useState(initialState);
    const [isPending, startTransition] = useTransition();
 
-   if (!blogPost || !blogPost._id) {
+   if (!article || !article._id) {
       return (
          <div className="min-h-screen flex items-center justify-center">
             <p className="text-red-500">
@@ -28,7 +28,7 @@ export default function EditBlogForm({ blogPost }) {
    }
 
    async function handleSubmit(formData) {
-      const res = await updatePosts(blogPost._id, initialState, formData);
+      const res = await updatePosts(article._id, initialState, formData);
       console.log("Redirecting to slug:", res.slug);
 
       startTransition(() => {
@@ -42,17 +42,17 @@ export default function EditBlogForm({ blogPost }) {
    }
 
    return (
-      <div className="min-h-screen bg-gray-100 dark:bg-gray-900 flex items-center justify-center p-4 sm:p-6 lg:p-8 font-inter">
-         <div className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 sm:p-8">
+      <div className="min-h-screen flex items-center justify-center font-inter md:pt-3 md:pb-3 pt-14">
+         <div className="w-full max-w-2xl rounded-xs shadow-xl/20 shadow-blue-500/50 p-6 sm:p-8">
             <h2 className="text-3xl font-bold text-gray-800 dark:text-white text-center mb-8">
-               Edit Blog Post
+               COMPOSE || REVISE ARTICLE
             </h2>
 
             <form action={handleSubmit} className="space-y-6">
                <input
                   type="hidden"
                   name="currentThumbnailUrl"
-                  value={blogPost.thumbnail || ""}
+                  value={article.thumbnail || ""}
                />
 
                {/* Title Input */}
@@ -61,7 +61,7 @@ export default function EditBlogForm({ blogPost }) {
                      htmlFor="titles"
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
                   >
-                     Title <span className="text-red-500">*</span>
+                     Headings <span className="text-red-500">*</span>
                   </label>
                   <input
                      type="text"
@@ -70,9 +70,9 @@ export default function EditBlogForm({ blogPost }) {
                      required
                      minLength={5}
                      maxLength={120}
-                     defaultValue={blogPost.titles}
+                     defaultValue={article.titles}
                      placeholder="Your blog post title (5-120 characters)"
-                     className="block w-full px-4 py-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
+                     className="block w-full px-4 py-2 text-gray-700 border border-gray-200 rounded-xs dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
                   />
                   {state?.errors?.titles && (
                      <p className="mt-1 text-sm text-red-500">
@@ -87,7 +87,7 @@ export default function EditBlogForm({ blogPost }) {
                      htmlFor="descriptions"
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
                   >
-                     Description <span className="text-red-500">*</span>
+                     Specs <span className="text-red-500">*</span>
                   </label>
                   <textarea
                      id="descriptions"
@@ -95,9 +95,9 @@ export default function EditBlogForm({ blogPost }) {
                      required
                      minLength={100}
                      rows={8}
-                     defaultValue={blogPost.descriptions}
+                     defaultValue={article.descriptions}
                      placeholder="Write your blog post content here (at least 100 characters)"
-                     className="block w-full px-4 py-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
+                     className="block w-full px-4 py-2 text-gray-700 border border-gray-200 rounded-xs dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
                   ></textarea>
                   {state?.errors?.descriptions && (
                      <p className="mt-1 text-sm text-red-500">
@@ -112,15 +112,15 @@ export default function EditBlogForm({ blogPost }) {
                      htmlFor="tags"
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
                   >
-                     Tags (comma-separated)
+                     Separate Categories with Commas
                   </label>
                   <input
                      type="text"
                      id="tags"
                      name="tags"
-                     defaultValue={blogPost.tags?.join(", ") || ""}
+                     defaultValue={article.tags?.join(", ") || ""}
                      placeholder="e.g., technology, programming"
-                     className="block w-full px-4 py-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
+                     className="block w-full px-4 py-2 text-gray-700 border border-gray-200 rounded-xs dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
                   />
                </div>
 
@@ -130,29 +130,45 @@ export default function EditBlogForm({ blogPost }) {
                      htmlFor="thumbnail"
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
                   >
-                     Thumbnail Image
+                     Thumbnail Preview
                   </label>
-                  {blogPost.thumbnail && (
+                  {article.thumbnail && (
                      <div className="mb-2">
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                           Current Thumbnail:
-                        </p>
+                        {/* <p className="text-sm text-gray-500 dark:text-gray-400">
+                           Active Thumbnail:
+                        </p> */}
                         <Image
-                           src={blogPost.thumbnail}
+                           src={article.thumbnail}
                            width={128}
                            height={128}
-                           alt="Current Thumbnail"
-                           className="w-32 h-auto rounded-md object-cover"
+                           alt="Thumbnail Preview"
+                           className="w-full h-24 rounded-xs object-cover"
                         />
                      </div>
                   )}
-                  <input
+                  {/* <input
                      type="file"
                      id="thumbnail"
                      name="thumbnail"
                      accept="image/*"
                      className="block w-full px-4 py-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring focus:ring-blue-300 focus:outline-none"
-                  />
+                  /> */}
+                  <div>
+                     <label
+                        htmlFor="image"
+                        className="block text-sm text-gray-500 dark:text-gray-300"
+                     >
+                        Image
+                     </label>
+
+                     <input
+                        type="file"
+                        id="thumbnail"
+                        name="thumbnail"
+                        accept="image/*"
+                        className="block w-full px-2 py-2 mt-2 text-sm text-gray-600 border border-gray-200 rounded-xs file:bg-blue-500 file:text-gray-700 file:text-sm file:px-4 file:py-1 file:border-none file:rounded-xs dark:file:bg-blue-400 dark:file:text-gray-200 dark:text-gray-300 placeholder-gray-400/70 dark:placeholder-gray-500 focus:border-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-40 dark:border-gray-600 dark:focus:border-blue-300"
+                     />
+                  </div>
                   {state?.errors?.thumbnail && (
                      <p className="mt-1 text-sm text-red-500">
                         {state.errors.thumbnail}
@@ -166,15 +182,15 @@ export default function EditBlogForm({ blogPost }) {
                      type="checkbox"
                      id="published"
                      name="published"
-                     defaultChecked={blogPost.published}
-                     //  defaultChecked={Boolean(blogPost.published)}
-                     className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                     defaultChecked={article.published}
+                     //  defaultChecked={Boolean(article.published)}
+                     className="h-4 w-4 text-blue-600 border-gray-300 rounded-xs focus:ring-blue-500"
                   />
                   <label
                      htmlFor="published"
-                     className="ml-2 text-sm font-medium text-gray-700 dark:text-gray-200"
+                     className="ml-2 text-sm font-medium text-blue-500 dark:text-blue-400"
                   >
-                     Publish immediately
+                     PUBLISH IMMEDIATELY
                   </label>
                </div>
 
@@ -182,9 +198,9 @@ export default function EditBlogForm({ blogPost }) {
                <button
                   type="submit"
                   disabled={isPending}
-                  className="w-full px-6 py-3 mt-4 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-md hover:bg-blue-500 focus:outline-none focus:ring focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-6 py-3 mt-4 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-xs hover:bg-blue-500 focus:outline-none focus:ring focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed"
                >
-                  {isPending ? "Updating..." : "Update Post"}
+                  {isPending ? "UPDATING..." : "UPDATE ARTICLE"}
                </button>
 
                {/* Server Messages */}
