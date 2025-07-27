@@ -21,7 +21,7 @@ export default function ManageArticleComps({ article }) {
       return (
          <div className="min-h-screen flex items-center justify-center">
             <p className="text-red-500">
-               Error: Blog post data is missing or invalid.
+               Error: Article data is missing or invalid.
             </p>
          </div>
       );
@@ -43,7 +43,7 @@ export default function ManageArticleComps({ article }) {
 
    return (
       <div className="min-h-screen flex items-center justify-center font-inter md:pt-3 md:pb-3 pt-14">
-         <div className="w-full max-w-2xl rounded-xs shadow-xl/20 shadow-blue-500/50 p-6 sm:p-8">
+         <div className="w-full max-w-2xl rounded-xs shadow-xl/20 shadow-slate-700/50 p-6 sm:p-8">
             <h2 className="text-3xl font-bold text-gray-800 dark:text-white text-center mb-8">
                COMPOSE || REVISE ARTICLE
             </h2>
@@ -200,7 +200,7 @@ export default function ManageArticleComps({ article }) {
                   disabled={isPending}
                   className="w-full px-6 py-3 mt-4 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-xs hover:bg-blue-500 focus:outline-none focus:ring focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed"
                >
-                  {isPending ? "UPDATING..." : "UPDATE ARTICLE"}
+                  {isPending ? "SAVING..." : "SAVE ARTICLE"}
                </button>
 
                {/* Server Messages */}
