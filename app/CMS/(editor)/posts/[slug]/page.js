@@ -1,5 +1,5 @@
 import { getPostsBySlug } from "@/app/queries/blogs-qrs";
-import ManageArticleComps from "@/components/editor/manage-article-comps";
+import ReviseArticleComps from "@/components/editor/revise-article-comps";
 
 // Assuming your dbConnect utility is in a separate file, e.g., lib/dbConnect.js
 // If not, you can define it directly here or import it from blog-actions.js
@@ -57,7 +57,7 @@ import ManageArticleComps from "@/components/editor/manage-article-comps";
  * This is a Server Component, meaning data fetching happens on the server.
  * @param {object} props.params Contains route parameters, e.g., { slug: 'my-blog-post' }
  */
-export default async function ManageArticlePage({ params }) {
+export default async function ReviseArticlePage({ params }) {
    const { slug } = await params;
 
    let article = null;
@@ -81,7 +81,7 @@ export default async function ManageArticlePage({ params }) {
    // Pass the fetched article data to the client component
    return (
       <main>
-         <ManageArticleComps article={article} />
+         <ReviseArticleComps article={article} />
       </main>
    );
 }

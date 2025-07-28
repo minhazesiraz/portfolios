@@ -23,7 +23,8 @@ export const ADMIN_ROUTES = [
    //  "/CMS",
    "/CMS/settings",
    "/CMS/users",
-   "/CMS/users/[_id]"
+   "/CMS/users/[_id]",
+   "/CMS/charts"
 ];
 export const EDITOR_ROUTES = [
    "/CMS",

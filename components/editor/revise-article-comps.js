@@ -12,7 +12,7 @@ const initialState = {
    slug: ""
 };
 
-export default function ManageArticleComps({ article }) {
+export default function ReviseArticleComps({ article }) {
    const router = useRouter();
    const [state, setState] = useState(initialState);
    const [isPending, startTransition] = useTransition();
@@ -42,10 +42,10 @@ export default function ManageArticleComps({ article }) {
    }
 
    return (
-      <div className="min-h-screen flex items-center justify-center font-inter md:pt-3 md:pb-3 pt-14">
-         <div className="w-full max-w-2xl rounded-xs shadow-xl/20 shadow-slate-700/50 p-6 sm:p-8">
-            <h2 className="text-3xl font-bold text-gray-800 dark:text-white text-center mb-8">
-               COMPOSE || REVISE ARTICLE
+      <div className="min-h-screen flex items-center justify-center font-inter md:pt-3 md:pb-3 pt-10">
+         <div className="w-full max-w-2xl rounded-xs p-6 sm:p-6">
+            <h2 className="text-xl md:text-3xl font-bold text-gray-800 dark:text-white mb-8">
+               Revise the Article to Ensure Accuracy and Readability
             </h2>
 
             <form action={handleSubmit} className="space-y-6">
@@ -156,9 +156,9 @@ export default function ManageArticleComps({ article }) {
                   <div>
                      <label
                         htmlFor="image"
-                        className="block text-sm text-gray-500 dark:text-gray-300"
+                        className="block text-sm text-gray-500 dark:text-gray-300 mt-6"
                      >
-                        Image
+                        Featured Image
                      </label>
 
                      <input
@@ -200,7 +200,7 @@ export default function ManageArticleComps({ article }) {
                   disabled={isPending}
                   className="w-full px-6 py-3 mt-4 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-xs hover:bg-blue-500 focus:outline-none focus:ring focus:ring-blue-300 disabled:opacity-50 disabled:cursor-not-allowed"
                >
-                  {isPending ? "SAVING..." : "SAVE ARTICLE"}
+                  {isPending ? "UPDATING..." : "UPDATE ARTICLE"}
                </button>
 
                {/* Server Messages */}

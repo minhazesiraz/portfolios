@@ -49,7 +49,7 @@ const BlogManagementTable = async ({ searchParams }) => {
    }
 
    return (
-      <section className="container px-4 mx-auto py-4">
+      <section className="container px-4 mx-auto md:pt-3 md:pb-3 pt-14">
          <div className="sm:flex sm:items-center sm:justify-between">
             <div>
                <div className="flex items-center gap-x-3">
@@ -95,7 +95,7 @@ const BlogManagementTable = async ({ searchParams }) => {
 
                {/* New Post Button */}
                <Link
-                  href="/dashboard/posts/new" // Link to your new blog post creation page
+                  href="/CMS/posts"
                   className="flex items-center justify-center w-1/2 px-5 py-2 text-sm tracking-wide text-white transition-colors duration-200 bg-blue-500 rounded-lg shrink-0 sm:w-auto gap-x-2 hover:bg-blue-600 dark:hover:bg-blue-500 dark:bg-blue-600"
                >
                   <svg
