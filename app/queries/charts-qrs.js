@@ -187,6 +187,58 @@ export async function getAuthorBlogCounts() {
  * @param {number} limit - The number of top authors to return (default: 10).
  * @returns {Promise<Array<{authorId: string, authorName: string, authorEmail: string, blogCount: number}>>}
  */
+// export async function getTopAuthorsByBlogCount(limit = 10) {
+//    await dbConnect();
+//    try {
+//       const topAuthors = await Blog.aggregate([
+//          {
+//             $group: {
+//                _id: "$author",
+//                blogCount: { $sum: 1 }
+//             }
+//          },
+//          {
+//             $lookup: {
+//                from: "users", // Collection name for the User model (usually pluralized lowercase)
+//                localField: "_id",
+//                foreignField: "_id",
+//                as: "authorDetails"
+//             }
+//          },
+//          {
+//             $unwind: "$authorDetails"
+//          },
+//          {
+//             $project: {
+//                _id: 0,
+//                authorId: "$_id",
+//                authorName: "$authorDetails.name",
+//                authorEmail: "$authorDetails.email",
+//                blogCount: 1
+//             }
+//          },
+//          {
+//             $sort: { blogCount: -1 }
+//          },
+//          {
+//             $limit: limit
+//          }
+//       ]);
+//       return topAuthors;
+//    } catch (error) {
+//       console.error(
+//          `Error fetching top ${limit} authors by blog count:`,
+//          error
+//       );
+//       throw new Error(`Failed to fetch top ${limit} authors by blog count.`);
+//    }
+// }
+
+/**
+ * Fetches the top N authors based on the count of their blogs.
+ * @param {number} limit - The number of top authors to return (default: 10).
+ * @returns {Promise<Array<{authorId: string, authorName: string, authorEmail: string, blogCount: number}>>}
+ */
 export async function getTopAuthorsByBlogCount(limit = 10) {
    await dbConnect();
    try {
@@ -199,7 +251,7 @@ export async function getTopAuthorsByBlogCount(limit = 10) {
          },
          {
             $lookup: {
-               from: "users", // Collection name for the User model (usually pluralized lowercase)
+               from: "users", // Collection name for the User model
                localField: "_id",
                foreignField: "_id",
                as: "authorDetails"
@@ -211,7 +263,8 @@ export async function getTopAuthorsByBlogCount(limit = 10) {
          {
             $project: {
                _id: 0,
-               authorId: "$_id",
+               // Convert ObjectId to string here
+               authorId: { $toString: "$_id" }, // Convert ObjectId to string
                authorName: "$authorDetails.name",
                authorEmail: "$authorDetails.email",
                blogCount: 1
@@ -223,7 +276,8 @@ export async function getTopAuthorsByBlogCount(limit = 10) {
          {
             $limit: limit
          }
-      ]);
+      ]); // Removed .lean()
+
       return topAuthors;
    } catch (error) {
       console.error(
@@ -231,6 +285,74 @@ export async function getTopAuthorsByBlogCount(limit = 10) {
          error
       );
       throw new Error(`Failed to fetch top ${limit} authors by blog count.`);
+   }
+}
+
+/**
+ * Fetches the count of draft and published blogs for each author.
+ * Includes author's name and email.
+ * @returns {Promise<Array<{authorId: string, authorName: string, authorEmail: string, draftCount: number, publishedCount: number}>>}
+ */
+export async function getAuthorBlogStatusCounts() {
+   await dbConnect();
+   try {
+      const authorBlogStatusCounts = await Blog.aggregate([
+         {
+            $group: {
+               _id: {
+                  author: "$author",
+                  published: "$published"
+               },
+               count: { $sum: 1 }
+            }
+         },
+         {
+            $group: {
+               _id: "$_id.author",
+               draftCount: {
+                  $sum: {
+                     $cond: [{ $eq: ["$_id.published", false] }, "$count", 0]
+                  }
+               },
+               publishedCount: {
+                  $sum: {
+                     $cond: [{ $eq: ["$_id.published", true] }, "$count", 0]
+                  }
+               },
+               totalBlogCount: { $sum: "$count" } // Optional: total for each author
+            }
+         },
+         {
+            $lookup: {
+               from: "users", // Collection name for the User model
+               localField: "_id",
+               foreignField: "_id",
+               as: "authorDetails"
+            }
+         },
+         {
+            $unwind: "$authorDetails"
+         },
+         {
+            $project: {
+               _id: 0,
+               authorId: { $toString: "$_id" }, // Convert ObjectId to string
+               authorName: "$authorDetails.name",
+               authorEmail: "$authorDetails.email",
+               draftCount: 1,
+               publishedCount: 1,
+               totalBlogCount: 1 // Include if needed
+            }
+         },
+         {
+            $sort: { totalBlogCount: -1 } // Sort by total blog count for easy review
+         }
+      ]);
+
+      return authorBlogStatusCounts;
+   } catch (error) {
+      console.error("Error fetching author blog status counts:", error);
+      throw new Error("Failed to fetch author blog status counts.");
    }
 }
 
@@ -331,7 +453,8 @@ export async function getStats(
          blogStatusCounts,
          authorBlogCounts,
          topAuthors,
-         monthlyBlogCounts
+         monthlyBlogCounts,
+         authorBlogStatusCounts
       ] = await Promise.all([
          getTotalUsers(),
          getUserVerificationCounts(),
@@ -340,7 +463,8 @@ export async function getStats(
          getBlogStatusCounts(),
          getAuthorBlogCounts(),
          getTopAuthorsByBlogCount(topAuthorsLimit),
-         getMonthlyBlogCounts(monthlyBlogYear)
+         getMonthlyBlogCounts(monthlyBlogYear),
+         getAuthorBlogStatusCounts()
       ]);
 
       return {
@@ -354,7 +478,8 @@ export async function getStats(
             ...blogStatusCounts,
             authorCounts: authorBlogCounts, // All author counts
             topAuthors: topAuthors, // Top N authors
-            monthlyCounts: monthlyBlogCounts
+            monthlyCounts: monthlyBlogCounts,
+            authorStatusCounts: authorBlogStatusCounts
          }
          // Add more combined stats here if needed
       };

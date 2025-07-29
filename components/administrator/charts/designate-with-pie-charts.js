@@ -11,13 +11,11 @@ import {
 
 const COLORS = ["#8884d8", "#82ca9d", "#ffc658", "#ff7f50", "#00c49f"];
 
-export default function DesignateWithPieCharts({ stats }) {
-   const designateData = Object.entries(stats.users.roles).map(
-      ([role, count]) => ({
-         name: role.charAt(0).toUpperCase() + role.slice(1),
-         value: count
-      })
-   );
+export default function DesignateWithPieCharts({ users }) {
+   const designateData = Object.entries(users.roles).map(([role, count]) => ({
+      name: role.charAt(0).toUpperCase() + role.slice(1),
+      value: count
+   }));
 
    return (
       <div className="w-full h-64">
@@ -32,11 +30,8 @@ export default function DesignateWithPieCharts({ stats }) {
                   outerRadius={80}
                   label
                >
-                  {designateData.map((entry, index) => (
-                     <Cell
-                        key={`cell-${index}`}
-                        fill={COLORS[index % COLORS.length]}
-                     />
+                  {designateData.map((entry, i) => (
+                     <Cell key={`cell-${i}`} fill={COLORS[i % COLORS.length]} />
                   ))}
                </Pie>
                <Tooltip />
