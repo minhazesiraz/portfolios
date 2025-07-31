@@ -77,12 +77,12 @@ export default function RegisterComps() {
                      Power BI · Excel · Python | Driving Business Growth with
                      Analytics
                   </p>
-                  <a
+                  <Link
                      href="/services"
                      className="mt-4 inline-block text-blue-400 underline hover:text-blue-600"
                   >
                      Explore More →
-                  </a>
+                  </Link>
                </div>
 
                {/* Login Form */}

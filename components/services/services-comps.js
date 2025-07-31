@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function ServicesComps() {
    return (
       <>
@@ -33,7 +35,7 @@ export default function ServicesComps() {
                         Provident ab nulla quod dignissimos vel non corrupti
                         doloribus voluptatum eveniet
                      </p>
-                     <a
+                     <Link
                         href="/services/Copy-and-paste-components"
                         className="flex items-center -mx-1 text-sm text-blue-500 capitalize transition-colors duration-300 transform dark:text-blue-400 hover:underline hover:text-blue-600 dark:hover:text-blue-500"
                      >
@@ -50,7 +52,7 @@ export default function ServicesComps() {
                               clipRule="evenodd"
                            ></path>
                         </svg>
-                     </a>
+                     </Link>
                   </div>
                   <div className="flex flex-col items-center p-6 space-y-3 text-center bg-gray-100 rounded-xl dark:bg-gray-800">
                      <span className="inline-block p-3 text-blue-500 bg-blue-100 rounded-full dark:text-white dark:bg-blue-500">
@@ -77,7 +79,7 @@ export default function ServicesComps() {
                         Provident ab nulla quod dignissimos vel non corrupti
                         doloribus voluptatum eveniet
                      </p>
-                     <a
+                     <Link
                         href="/services/Zero-Configuration"
                         className="flex items-center -mx-1 text-sm text-blue-500 capitalize transition-colors duration-300 transform dark:text-blue-400 hover:underline hover:text-blue-600 dark:hover:text-blue-500"
                      >
@@ -94,7 +96,7 @@ export default function ServicesComps() {
                               clipRule="evenodd"
                            ></path>
                         </svg>
-                     </a>
+                     </Link>
                   </div>
                   <div className="flex flex-col items-center p-6 space-y-3 text-center bg-gray-100 rounded-xl dark:bg-gray-800">
                      <span className="inline-block p-3 text-blue-500 bg-blue-100 rounded-full dark:text-white dark:bg-blue-500">
@@ -121,7 +123,7 @@ export default function ServicesComps() {
                         Provident ab nulla quod dignissimos vel non corrupti
                         doloribus voluptatum eveniet
                      </p>
-                     <a
+                     <Link
                         href="/services/simple-and-clean-designs"
                         className="flex items-center -mx-1 text-sm text-blue-500 capitalize transition-colors duration-300 transform dark:text-blue-400 hover:underline hover:text-blue-600 dark:hover:text-blue-500"
                      >
@@ -138,7 +140,7 @@ export default function ServicesComps() {
                               clipRule="evenodd"
                            ></path>
                         </svg>
-                     </a>
+                     </Link>
                   </div>
                </div>
             </div>
