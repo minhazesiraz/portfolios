@@ -1,12 +1,11 @@
+import FrequentlyAskedQuestionsComps from "@/components/services/frequently-asked-questions-comps";
+import ServicesComps from "@/components/services/services-comps";
+
 export default function ServicesPage() {
    return (
       <>
-         <div className="h-screen py-20">
-            <p className="text-red-900">
-               Lorem ipsum dolor sit amet. <br />
-               Lorem ipsum dolor sit amet.
-            </p>
-         </div>
+         <ServicesComps />
+         <FrequentlyAskedQuestionsComps />
       </>
    );
 }
