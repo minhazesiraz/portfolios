@@ -21,7 +21,7 @@ export default function AboutPage() {
          <section className="flex flex-col md:flex-row items-center gap-8">
             <div className="w-40 h-40 relative rounded-full overflow-hidden border-4 border-blue-500">
                <Image
-                  src="/your-photo.jpg" // Replace with your image path
+                  src="https://merakiui.com/images/components/Catalogue-pana.svg" // Replace with your image path
                   alt="Minhaz E Siraz"
                   fill
                   className="object-cover"

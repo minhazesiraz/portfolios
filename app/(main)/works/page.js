@@ -35,7 +35,7 @@ const portfolioItems = [
    },
    {
       id: 5,
-      image: "https://images.unsplash.com/photo-1560762484-eb139316f059?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+      image: "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
       title: "Smooth Web Animations",
       category: "Animation",
       type: "animation"
@@ -114,7 +114,7 @@ const IntroSection = () => {
                               className="object-cover w-full rounded-lg h-96"
                               src={
                                  imgError[item.id]
-                                    ? "https://placehold.co/600x400/cccccc/333333?text=Image+Not+Found"
+                                    ? "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
                                     : item.image
                               }
                               alt={item.title}
