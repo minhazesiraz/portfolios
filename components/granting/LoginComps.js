@@ -12,47 +12,40 @@ export default function LoginComps() {
    const [loading, setLoading] = useState(false);
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
+   const [error, setError] = useState(null);
    const router = useRouter();
 
    const isDisabled = !email || password.length < 8;
 
    const onSubmit = async (e) => {
       e.preventDefault();
+      setLoading(true); // Start loading when the form is submitted
+      setError(null); // Clear any previous errors on new submission
 
       try {
          const formData = new FormData(e.target);
-         // const userData = Object.fromEntries(formData.entries());
-         // const { email, password } = userData;
-
+         /* const userData = Object.fromEntries(formData.entries());
+            const { email, password } = userData; */
          const response = await credentialsLogin(formData);
 
          if (response?.error) {
-            console.error("Login failed:", response.error);
-            // You can also show an error toast or alert here
+            // console.error("Login failed:", response.error);
+            setError(response.error);
+         } else {
+            //  console.log("Login successful");
+            router.push("/");
          }
-
-         //  const email = session?.user?.email;
-         //  const isProve = session?.user?.isProve;
-
-         //  if (email && isProve !== true) {
-         //     await signOut({
-         //        callbackUrl: `/accounts/awaiting-confirmation?=email=${email}`
-         //     });
-         //  } else {
-         console.log("Login successful");
-         router.push("/");
-         // Redirect user or show success message
-         //  }
       } catch (error) {
-         console.error("An unexpected error occurred:", error);
-         setLoading(false);
-         // Handle unexpected errors
+         //  console.error("An unexpected error occurred:", error);
+         setError("An unexpected error occurred. Please try again.");
+      } finally {
+         setLoading(false); // Always stop loading, regardless of success or failure
       }
    };
 
    return (
       <>
-         {/* 🌐 Desktop Layout (md and above) */}
+         {/* Desktop Layout (md and above) */}
          <div className="hidden md:flex h-screen w-full bg-[url('/analytics.jpg')] bg-cover bg-center bg-fixed relative">
             {/* Overlay */}
             <div className="absolute inset-0 bg-black/40" />
@@ -101,7 +94,11 @@ export default function LoginComps() {
                         name="email"
                         placeholder="Your email"
                         className="peer h-12 w-full rounded border border-gray-300 px-4 text-slate-500 placeholder-transparent outline-none focus:border-emerald-500"
-                        onChange={(e) => setEmail(e.target.value)}
+                        // onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                           setEmail(e.target.value);
+                           setError(null);
+                        }}
                      />
                      <label
                         htmlFor="email-desktop"
@@ -118,7 +115,11 @@ export default function LoginComps() {
                         name="password"
                         placeholder="your password"
                         className="peer relative h-12 w-full rounded border border-gray-300 px-4 pr-12 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                        onChange={(e) => setPassword(e.target.value)}
+                        // onChange={(e) => setPassword(e.target.value)}
+                        onChange={(e) => {
+                           setPassword(e.target.value);
+                           setError(null);
+                        }}
                      />
                      <label
                         htmlFor="password-desktop"
@@ -138,8 +139,8 @@ export default function LoginComps() {
                            aria-labelledby="title-8 description-8"
                            role="graphics-symbol"
                         >
-                           <title id="title-8">Check mark icon</title>
-                           <desc id="description-8">Icon description here</desc>
+                           <title id="title-8">Hide password icon</title>
+                           <desc id="description-8">Icon to hide password</desc>
                            <path
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -163,8 +164,10 @@ export default function LoginComps() {
                            aria-labelledby="title-8d description-8d"
                            role="graphics-symbol"
                         >
-                           <title id="title-8">Check mark icon</title>
-                           <desc id="description-8">Icon description here</desc>
+                           <title id="title-8d">Show password icon</title>
+                           <desc id="description-8d">
+                              Icon to show password
+                           </desc>
                            <path
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -179,6 +182,13 @@ export default function LoginComps() {
                         Forgot Password?
                      </Link>
                   </div>
+
+                  {/* Error Message Display */}
+                  {error && (
+                     <div className="text-red-600 text-sm text-center mb-4">
+                        {error}
+                     </div>
+                  )}
 
                   {/* Submit */}
                   <div className="mt-2">
@@ -240,7 +250,11 @@ export default function LoginComps() {
                         name="email"
                         placeholder="Your email"
                         className="peer relative h-12 w-full rounded border border-gray-300 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                        onChange={(e) => setEmail(e.target.value)}
+                        // onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                           setEmail(e.target.value);
+                           setError(null); // Clear error on email change
+                        }}
                      />
                      <label
                         htmlFor="email-mobile"
@@ -258,7 +272,11 @@ export default function LoginComps() {
                         name="password"
                         placeholder="your password"
                         className="peer relative h-12 w-full rounded border border-gray-300 px-4 pr-12 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                        onChange={(e) => setPassword(e.target.value)}
+                        // onChange={(e) => setPassword(e.target.value)}
+                        onChange={(e) => {
+                           setPassword(e.target.value);
+                           setError(null); // Clear error on password change
+                        }}
                      />
                      <label
                         htmlFor="password-mobile"
@@ -278,8 +296,8 @@ export default function LoginComps() {
                            aria-labelledby="title-8 description-8"
                            role="graphics-symbol"
                         >
-                           <title id="title-8">Check mark icon</title>
-                           <desc id="description-8">Icon description here</desc>
+                           <title id="title-8">Hide password icon</title>
+                           <desc id="description-8">Icon to hide password</desc>
                            <path
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -303,8 +321,10 @@ export default function LoginComps() {
                            aria-labelledby="title-8d description-8d"
                            role="graphics-symbol"
                         >
-                           <title id="title-8">Check mark icon</title>
-                           <desc id="description-8">Icon description here</desc>
+                           <title id="title-8d">Show password icon</title>
+                           <desc id="description-8d">
+                              Icon to show password
+                           </desc>
                            <path
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -320,6 +340,13 @@ export default function LoginComps() {
                      </Link>
                   </div>
 
+                  {/* Error Message Display */}
+                  {error && (
+                     <div className="text-red-600 text-sm text-center mb-4">
+                        {error}
+                     </div>
+                  )}
+
                   <button
                      type="submit"
                      disabled={isDisabled || loading}
@@ -329,7 +356,14 @@ export default function LoginComps() {
                            : "bg-green-700 text-white hover:bg-green-800"
                      }`}
                   >
-                     {loading ? "Logging in..." : "Log in"}
+                     {/* {loading ? "Logging in..." : "Log in"} */}
+                     {loading ? (
+                        <span className="flex items-center justify-center gap-2">
+                           Logging in <Spinners />
+                        </span>
+                     ) : (
+                        "Log in"
+                     )}
                   </button>
                </form>
                {/* <div className="mt-4 text-center text-sm">

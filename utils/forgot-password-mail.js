@@ -1,6 +1,7 @@
+import { htmlTemplatesWithForgotPassword } from "@/components/html-templates/forgot-password-mail-templates";
 import nodemailer from "nodemailer";
 
-export async function dispatchOTP(email, token) {
+export async function dispatchOTP(email, name, token) {
    const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
@@ -9,13 +10,14 @@ export async function dispatchOTP(email, token) {
       }
    });
 
+   const htmlBody = htmlTemplatesWithForgotPassword({ name, token });
+
    await transporter.sendMail({
       from: `"Minhaz E Siraz" <${process.env.EMAIL_USER}>`,
       to: email,
-      subject: "Your Password Reset Code",
-      html: `
-    <p>Use this code to reset your password:</p><h2>${token}</h2>
-    <p>This link will expire in 15 minutes.</p>
-    `
+      subject: "Password Reset Code Inside – Expires in 15 Minutes",
+      html: htmlBody
    });
+
+   console.log(`OTP sent to ${email}`);
 }

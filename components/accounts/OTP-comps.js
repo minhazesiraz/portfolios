@@ -6,6 +6,7 @@ import {
 } from "@/app/actions/accounts/forgot-password-acts";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
+import { FaEnvelopeOpenText } from "react-icons/fa";
 
 export default function OTPComps() {
    const [code, setCode] = useState(["", "", "", "", "", ""]);
@@ -64,11 +65,12 @@ export default function OTPComps() {
 
    return (
       <div className="max-w-md mx-auto py-10">
-         <h2 className="text-xl font-bold mb-4">
-            Step 2 of 3: Verify your identity
-         </h2>
-         <p className="mb-4 text-gray-600">
-            Enter the 6-character code sent to {email}
+         <FaEnvelopeOpenText className="text-5xl mb-3" />
+         <h2 className="text-xl font-extrabold">Verify your identity</h2>
+         <p className="mb-4">
+            A one-time code has been sent to{" "}
+            <span className="text-blue-500 dark:text-blue-400">{email}.</span>{" "}
+            Please enter it.
          </p>
 
          <div className="space-y-6">
@@ -82,7 +84,9 @@ export default function OTPComps() {
                      maxLength={1}
                      value={char}
                      onChange={(e) => handleChange(e.target.value, i)}
-                     className="w-12 h-12 text-center text-xl border rounded uppercase"
+                     //  className="w-12 h-12 text-center text-xl border border-gray-700 rounded uppercase focus:border-blue-400"
+                     //  className="peer relative h-12 w-12 rounded-md border border-slate-200 px-4 text-sm text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                     class="block w-12 h-12 rounded-md placeholder-gray-400/70 dark:placeholder-gray-500 border border-gray-200 bg-white px-5 py-2.5 text-gray-700 focus:border focus:border-blue-500 focus:outline-none dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:focus:border-blue-400"
                      autoFocus={i === 0}
                   />
                ))}
@@ -91,16 +95,17 @@ export default function OTPComps() {
             <div className="text-sm text-gray-500">
                {timer > 0 ? (
                   <span>
-                     Resend available in <strong>{timer}s</strong>
+                     Almost there—resend in <strong>{timer}s</strong>
                   </span>
                ) : (
                   <button
                      type="button"
                      onClick={handleResend}
                      disabled={resendLoading}
-                     className="text-blue-600 underline"
+                     //  className="text-blue-600 underline"
+                     className="px-6 py-2 font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-md hover:bg-blue-500 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-80 cursor-pointer w-full"
                   >
-                     {resendLoading ? "Sending..." : "Resend Code"}
+                     {resendLoading ? "Sending..." : "Didn’t get it? Tap here"}
                   </button>
                )}
             </div>

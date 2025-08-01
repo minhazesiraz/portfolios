@@ -1,17 +1,30 @@
 import ChangeOrResetPasswordComps from "@/components/accounts/change-or-reset-password-comps";
 import { Suspense } from "react";
+import { FaExclamationCircle } from "react-icons/fa";
 
-export default function OTPPage() {
+export default function ChangeOrResetPasswordPage() {
    return (
       <>
          <section className="container mx-auto w-96 px-6">
-            {/* <ChangeOrResetPasswordComps /> */}
-            <Suspense fallback={<p className="text-center py-4">Loading...</p>}>
-               <ChangeOrResetPasswordComps />
-            </Suspense>
-            {/* <div>
-               <Link href="/login">Log in to a different account</Link>
-            </div> */}
+            <div className="flex flex-col items-start justify-evenly h-screen">
+               <div className="flex items-center gap-3 text-sm text-blue-500 dark:text-blue-400">
+                  <FaExclamationCircle />
+                  <h3>For your protection, please verify your identity.</h3>
+               </div>
+               <Suspense
+                  fallback={<p className="text-center py-4">Loading...</p>}
+               >
+                  <ChangeOrResetPasswordComps />
+               </Suspense>
+               {/* <div className="border-t w-full border-gray-400 dark:border-gray-700 flex">
+                  <Link
+                     href="/login"
+                     className="font-semibold text-blue-500 dark:text-blue-400 hover:text-blue-600 hover:dark:text-blue-500 mt-2.5"
+                  >
+                     Return to Log in
+                  </Link>
+               </div> */}
+            </div>
          </section>
       </>
    );

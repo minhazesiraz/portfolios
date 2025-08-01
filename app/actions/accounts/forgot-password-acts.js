@@ -37,6 +37,7 @@ export async function transmitOTP(inputs) {
 
    // Determine if inputs is FormData or email string
    let email;
+
    if (inputs instanceof FormData) {
       email = inputs.get("email");
    } else if (typeof inputs === "string") {
@@ -53,12 +54,13 @@ export async function transmitOTP(inputs) {
 
    // Generate and save token
    const { token, hashedToken, expires } = createResetToken();
+
    user.resetToken = hashedToken;
    user.resetTokenExpires = expires;
    await user.save();
 
-   // Send OTP
-   await dispatchOTP(email, token);
+   // Dispatch OTP from server
+   await dispatchOTP(email, user.name, token);
 
    return { success: true, email };
 }
