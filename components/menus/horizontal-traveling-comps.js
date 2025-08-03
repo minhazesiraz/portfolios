@@ -1,7 +1,7 @@
 "use client";
 
 import SearchComps from "@/components/blogs/search-comps";
-import FlyoutMenus from "@/components/menus/flyout-menus-comps";
+import FlyoutMenusComps from "@/components/menus/flyout-menus-comps";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -91,22 +91,22 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          idol: <GrServicePlay />,
          children: [
             {
-               name: "Web Development",
-               href: "/services/#web-development",
-               idol: <FaUser />,
-               desc: "Lorem ipsum dolor sit amet."
-            },
-            {
-               name: "SEO Optimization",
-               href: "/services/#seo",
-               idol: <FaUser />,
-               desc: "Lorem ipsum dolor sit amet."
-            },
-            {
                name: "UI/UX Design",
-               href: "/services/#ui-ux",
+               href: "/services/ui-ux-design",
                idol: <FaUser />,
-               desc: "Lorem ipsum dolor sit amet."
+               desc: "Designing intuitive, engaging interfaces that prioritize user needs and enhance overall experience cross all devices."
+            },
+            {
+               name: "Full-Stack Web Design",
+               href: "/services/full-stack-web-design",
+               idol: <FaUser />,
+               desc: "We create visually stunning and highly effective websites tailored to your brand, ensuring seamless performance and an engaging user experience across all devices."
+            },
+            {
+               name: "End-to-End Data Analytics",
+               href: "/services/end-to-end-data-analytics",
+               idol: <FaUser />,
+               desc: "Streamline your data processes and gain clear, actionable insights with tailored Excel tools, Python scripts, and Power BI visualizations."
             }
          ]
       },
@@ -205,7 +205,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                               {serviceOpen && (
                                  <div className="absolute w-screen -left-2.5 z-50">
                                     <div className="bg-white dark:bg-gray-900 shadow">
-                                       <FlyoutMenus
+                                       <FlyoutMenusComps
                                           items={children}
                                           onClick={() => setServiceOpen(false)}
                                        />

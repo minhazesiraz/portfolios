@@ -1,5 +1,4 @@
 import HerosComps from "@/components/intro/heros-comps";
-import TestimonialsComps from "@/components/intro/testimonials-comps";
 
 export const metadata = {
    title: "Intro | Minhaz E Siraz",
@@ -11,7 +10,7 @@ export default function Intro() {
    return (
       <>
          <HerosComps />
-         <TestimonialsComps />
+         {/* <TestimonialsComps /> */}
       </>
    );
 }

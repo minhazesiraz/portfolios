@@ -7,7 +7,7 @@ import Link from "next/link";
 // width={384}
 // height={384}
 
-export default function FlyoutMenus({ items, onClick }) {
+export default function FlyoutMenusComps({ items, onClick }) {
    //  const router = useRouter();
 
    return (
@@ -50,19 +50,14 @@ export default function FlyoutMenus({ items, onClick }) {
                            />
                         </a> */}
                         <div>
-                           <h3 className="text-xl font-medium">
-                              A day in the sun
-                           </h3>
+                           <h3 className="text-xl font-medium">{name}</h3>
                            {/* <p className="text-sm text-slate-400">
                               {" "}
                               By Sue, jun 3 2023
                            </p> */}
                         </div>
                      </header>
-                     <p className="text-gray-500 dark:text-gray-400">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                        A quo sapiente et aperiam, animi illo.
-                     </p>
+                     <p className="text-gray-500 dark:text-gray-400">{desc}</p>
                   </div>
                </Link>
             </div>

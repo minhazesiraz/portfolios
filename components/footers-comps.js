@@ -1,6 +1,48 @@
 import Link from "next/link";
+import { FaTelegramPlane, FaTwitter } from "react-icons/fa";
+import { FaDiscord, FaSnapchat } from "react-icons/fa6";
+import { FiGithub } from "react-icons/fi";
+import { TfiFacebook, TfiLinkedin } from "react-icons/tfi";
 
-export default function Footer() {
+export default function Footers() {
+   const viaLinks = [
+      {
+         logos: <TfiLinkedin />,
+         href: "https://www.linkedin.com/in/minhazesiraz",
+         aria_label: "LinkedIn Profile"
+      },
+      {
+         logos: <TfiFacebook />,
+         href: "https://www.facebook.com/minhazesiraz",
+         aria_label: "LinkedIn Profile"
+      },
+      {
+         logos: <FaTwitter />,
+         href: "https://x.com/minhazesiraz",
+         aria_label: "LinkedIn Profile"
+      },
+      {
+         logos: <FaTelegramPlane />,
+         href: "https://t.me/minhazesiraz",
+         aria_label: "LinkedIn Profile"
+      },
+      {
+         logos: <FaDiscord />,
+         href: "https://discord.com/users/1257056234323054663",
+         aria_label: "LinkedIn Profile"
+      },
+      {
+         logos: <FaSnapchat />,
+         href: "https://stackoverflow.com/users/30918821/minhaz-e-siraz",
+         aria_label: "Stack Overflow"
+      },
+      {
+         logos: <FiGithub />,
+         href: "https://github.com/minhazesiraz",
+         aria_label: "GitHub Profile"
+      }
+   ];
+
    return (
       <>
          <footer className="flex justify-center px-4 text-gray-800 bg-white dark:text-white dark:bg-gray-900 shadow-[0_-1px_3px_0_rgba(0,0,0,0.1)]">
@@ -34,31 +76,16 @@ export default function Footer() {
                   <Link href="/">Minhaz E Siraz</Link>
 
                   <div className="flex mt-4 md:m-0">
-                     <div className="-mx-4">
-                        <a
-                           href="#"
-                           className="px-4 text-sm text-gray-600 transition-colors duration-300 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 hover:underline"
-                        >
-                           About
-                        </a>
-                        <a
-                           href="#"
-                           className="px-4 text-sm text-gray-600 transition-colors duration-300 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 hover:underline"
-                        >
-                           Blog
-                        </a>
-                        <a
-                           href="#"
-                           className="px-4 text-sm text-gray-600 transition-colors duration-300 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 hover:underline"
-                        >
-                           News
-                        </a>
-                        <a
-                           href="#"
-                           className="px-4 text-sm text-gray-600 transition-colors duration-300 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 hover:underline"
-                        >
-                           Contact
-                        </a>
+                     <div className="-mx-2 flex gap-0.5">
+                        {viaLinks.map(({ logos, href, aria_label }, i) => (
+                           <Link
+                              key={i}
+                              href={href}
+                              className="px-2 text-sm text-gray-600 transition-colors duration-300 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 hover:underline"
+                           >
+                              {logos}
+                           </Link>
+                        ))}
                      </div>
                   </div>
                </div>
