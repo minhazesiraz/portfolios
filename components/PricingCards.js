@@ -45,7 +45,7 @@ export default function PricingCards({
                   </span>
                </h3>
                <h4>
-                  <span className="text-3xl">৳</span>
+                  <span className="text-3xl">$</span>
                   <span className="text-3xl font-bold tracking-tighter transition-all duration-300 lg:text-5xl">
                      {fee}
                   </span>

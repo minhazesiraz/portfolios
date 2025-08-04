@@ -1,5 +1,5 @@
-import Communicate from "@/components/hire-me/Communicate";
-import Inform from "@/components/hire-me/Inform";
+import CommunicateComps from "@/components/hire-me/communicate-comps";
+import InformComps from "@/components/hire-me/inform-comps";
 
 export const metadata = {
    title: "Contact Minhaz E Siraz | MERN Stack Developer & Data Analyst",
@@ -13,16 +13,16 @@ export default function HireMePage() {
          <section className="py-12 lg:py-20 p-6">
             <div className="mx-auto max-w-4xl text-center">
                <h2 className="text-base/7 font-semibold text-indigo-600">
-                  Pricing
+                  Hiring
                </h2>
-               <p className="mt-2 text-5xl font-semibold tracking-tight text-balance text-gray-900 sm:text-6xl">
-                  Choose the right plan for you
+               <p className="mt-2 text-5xl font-semibold tracking-tight text-balance text-gray-900 dark:text-gray-700 sm:text-6xl">
+                  Bring Your Ideas to Life
                </p>
             </div>
             <p className="mx-auto my-6 max-w-2xl text-center text-lg font-medium text-pretty text-gray-600 sm:text-xl/8">
-               Choose an affordable plan that’s packed with the best features
-               for engaging your audience, creating customer loyalty, and
-               driving sales.
+               Have a project or idea? Reach out today! Fill the form or connect
+               via the channels below — I’m ready to help bring your vision to
+               life with tailored solutions and dedicated support..
             </p>
             <div
                aria-label="Contact Section"
@@ -50,10 +50,10 @@ export default function HireMePage() {
                         className="col-span-4 lg:col-span-5 border-b border-gray-200 dark:border-gray-600 pr-0 lg:pr-6 lg:border-b-0 lg:border-r"
                         //  className="col-span-4 lg:col-span-5 border-b border-slate-700 pr-6 lg:border-b-0 lg:border-r lg:border-slate-700 lg:pr-6"
                      >
-                        <Inform />
+                        <InformComps />
                      </div>
                      <div className="col-span-4 lg:col-span-7">
-                        <Communicate />
+                        <CommunicateComps />
                      </div>
                   </div>
                </div>

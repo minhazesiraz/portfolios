@@ -6,7 +6,7 @@ import { FiGithub } from "react-icons/fi";
 import { SiMailboxdotorg } from "react-icons/si";
 import { TfiFacebook, TfiHeadphoneAlt, TfiLinkedin } from "react-icons/tfi";
 
-export default function Inform() {
+export default function InformComps() {
    const viaLinks = [
       {
          logos: <TfiLinkedin />,
@@ -89,9 +89,8 @@ export default function Inform() {
 
             <h2 className="text-2xl font-bold">Minhaz E Siraz</h2>
             <p className="text-gray-500 dark:text-gray-400">
-               Lorem ipsum dolor sit amet consectetur adipisicing elit.
-               Voluptatum velit eveniet assumenda error ab saepe porro, aliquid
-               reiciendis iure aut.
+               Data Analyst | Transforming Data into Actionable Insights | Power
+               BI · Excel · Python | Driving Business Growth with Analytics
             </p>
 
             <div className="space-y-2">
@@ -122,7 +121,7 @@ export default function Inform() {
                </div> */}
             </div>
             <div>
-               <h2 className="pb-3">Connect With Me</h2>
+               <h2 className="pb-3">Reach Out</h2>
                <div className="flex justify-center lg:justify-start items-center gap-4 mb-6">
                   {viaLinks.map(({ logos, href, aria_label }, i) => (
                      <Link
@@ -130,7 +129,7 @@ export default function Inform() {
                         href={href}
                         aria-label={aria_label}
                         target="_blank"
-                        className="text-white bg-gray-800 hover:scale-125 duration-150 rounded p-1 lg:p-2"
+                        className="text-white hover:text-blue-500 duration-150 rounded p-0.5 lg:p-0.5"
                      >
                         {logos}
                      </Link>

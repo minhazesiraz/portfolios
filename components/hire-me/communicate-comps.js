@@ -1,16 +1,70 @@
 "use client";
 
+import { sendMessage } from "@/app/actions/hire-me/send-message-acts";
+import MessageSuccess from "@/modals/MessageSuccess";
 import { useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
+import Spinners from "../Spinners";
 
-export default function Communicate() {
+export default function CommunicateComps() {
    const [loading, setLoading] = useState();
    const captchaRef = useRef(null);
    const [message, setMessage] = useState("");
+   const [firstName, setFirstName] = useState("");
+   const [lastName, setLastName] = useState("");
+   const [email, setEmail] = useState("");
+   const [subject, setSubject] = useState("");
+   const [showSuccess, setShowSuccess] = useState(false);
+   const [captchaToken, setCaptchaToken] = useState(null);
+
+   const name = firstName + " " + lastName;
+
+   const isDisable = name && email && subject && message;
+
+   const onSubmit = async (e) => {
+      e.preventDefault();
+
+      setLoading(true);
+
+      const formData = new FormData(e.target);
+      const userData = Object.fromEntries(formData.entries());
+
+      //  const userData = {
+      //    name: e.target.name.value,
+      //    company: e.target.company.value,
+      //    email: e.target.email.value,
+      //    isAccepted: e.target.isAccepted.value,
+      //  };
+
+      const token = captchaRef.current.getValue();
+      captchaRef.current.reset();
+
+      // formData.append("captchaToken", token);
+      formData.append("captchaToken", captchaToken);
+
+      const response = await sendMessage(formData);
+      // setLoading(true);
+
+      if (response.success) {
+         setShowSuccess(true);
+         setFirstName("");
+         setLastName("");
+         setEmail("");
+         setSubject("");
+         setMessage("");
+         //  setLoading(false);
+      } else {
+         //  setLoading(false);
+         console.error("Error sending message:", response.error);
+      }
+      setLoading(false);
+
+      console.log(userData);
+   };
 
    return (
       <>
-         <form className="space-y-4">
+         <form onSubmit={onSubmit} className="space-y-4">
             {/* <h2 className="text-2xl font-bold">Send a message</h2> */}
             {/* First name - Last name */}
             <div className="flex gap-6">
@@ -18,11 +72,11 @@ export default function Communicate() {
                   <input
                      id="id-l01"
                      type="text"
-                     name="id-l01"
+                     name="firstName"
                      placeholder="first name"
-                     // value={state["id-l01"]}
+                     value={firstName}
                      className="peer relative h-12 w-full rounded border border-gray-200 dark:border-gray-600 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                     // onChange={handleChange}
+                     onChange={(e) => setFirstName(e.target.value)}
                   />
                   <label
                      htmlFor="id-l01"
@@ -35,11 +89,11 @@ export default function Communicate() {
                   <input
                      id="id-l02"
                      type="text"
-                     name="id-l02"
+                     name="lastName"
                      placeholder="last name"
-                     // value={state["id-l01"]}
+                     value={lastName}
                      className="peer relative h-12 w-full rounded border border-gray-200 dark:border-gray-600 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                     // onChange={handleChange}
+                     onChange={(e) => setLastName(e.target.value)}
                   />
                   <label
                      htmlFor="id-l02"
@@ -54,11 +108,11 @@ export default function Communicate() {
                <input
                   id="id-l09"
                   type="email"
-                  name="id-l09"
+                  name="email"
                   placeholder="Your email"
-                  // value={state["id-l09"]}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   className="peer relative h-12 w-full rounded border border-gray-200 dark:border-gray-600 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                  // onChange={handleChange}
                />
                <label
                   htmlFor="id-l09"
@@ -72,11 +126,11 @@ export default function Communicate() {
                <input
                   id="id-s01"
                   type="text"
-                  name="id-s01"
+                  name="subject"
                   placeholder="your name"
-                  // value={state["id-l01"]}
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
                   className="peer relative h-12 w-full rounded border border-gray-200 dark:border-gray-600 px-4 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                  // onChange={handleChange}
                />
                <label
                   htmlFor="id-s01"
@@ -90,7 +144,7 @@ export default function Communicate() {
                <textarea
                   id="id-l03"
                   type="text"
-                  name="id-l03"
+                  name="message"
                   rows="3"
                   placeholder="Write your message"
                   maxLength={500}
@@ -119,16 +173,37 @@ export default function Communicate() {
             <ReCAPTCHA
                sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
                ref={captchaRef}
+               onChange={(token) => setCaptchaToken(token)}
+               onExpired={() => setCaptchaToken(null)}
             />
             {/* Submit */}
             <button
                type="submit"
-               disabled={loading}
-               className="w-full rounded px-4 py-2 text-sm text-white font-extrabold tracking-widest border border-blue-600 bg-blue-600 cursor-pointer"
+               aria-busy={loading}
+               aria-disabled={loading || !isDisable || !captchaToken}
+               disabled={loading || !isDisable || !captchaToken}
+               className={`w-full rounded px-4 py-2 text-sm text-white font-extrabold tracking-widest border border-blue-600 bg-blue-600 cursor-pointer ${
+                  loading || !isDisable || !captchaToken
+                     ? "cursor-not-allowed"
+                     : ""
+               }`}
             >
-               {loading ? "SENDING..." : "SEND MESSAGE"}
+               {/* {loading ? "SENDING..." : "SEND MESSAGE"} */}
+               {loading ? (
+                  <span className="flex items-center justify-center gap-2">
+                     SENDING <Spinners />
+                  </span>
+               ) : (
+                  "SEND MESSAGE"
+               )}
             </button>
          </form>
+         <MessageSuccess
+            isOpen={showSuccess}
+            onClose={() => setShowSuccess(false)}
+            title="Your request has been submitted."
+            message="Thanks for reaching out! IU+2019ll get back to you soon."
+         />
       </>
    );
 }

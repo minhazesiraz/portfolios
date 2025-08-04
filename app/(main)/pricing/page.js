@@ -2,10 +2,10 @@ import PricingCards from "@/components/PricingCards";
 
 const pricing_plans = [
    {
-      type: "Full-Time",
+      type: "Long-Term Alliance",
       tagline: "Long-term alliance for lasting success.",
       fee: 735.18,
-      basis: "month",
+      basis: "Monthly",
       features: [
          "Ongoing full-stack support covering design, frontend, backend, deployment, and maintenance every month.",
          "Unlimited design changes, feature updates, and iteration cycles tailored to evolving business needs.",
@@ -19,10 +19,10 @@ const pricing_plans = [
       cta: "Schedule a Meeting"
    },
    {
-      type: "Project-Based",
+      type: "One-Time",
       tagline: "Complete websites, delivered on time.",
       fee: 1470.36,
-      basis: "project",
+      basis: "One-Time",
       features: [
          "Includes up to 6 professionally designed, brand-consistent pages tailored to your business goals.",
          "Completely responsive layout ensures seamless experience across desktops, tablets, and mobile devices.",
@@ -36,10 +36,10 @@ const pricing_plans = [
       cta: "Schedule a Meeting"
    },
    {
-      type: "Hourly",
+      type: "Per Hour",
       tagline: "Pay as you go, no strings attached.",
       fee: 33.81,
-      basis: "hour",
+      basis: "Hourly",
       features: [
          "Perfect for one-off tasks, design tweaks, or urgent engineering help on demand.",
          "Ideal for bug fixing, layout adjustments, or adding small new features.",
@@ -57,7 +57,7 @@ const pricing_plans = [
 export default function PricingPage() {
    return (
       <>
-         <div className="container mx-auto py-12 lg:py-20 px-6">
+         <div className="container mx-auto py-14 lg:py-20 px-6">
             <div className="mx-auto max-w-4xl text-center">
                <h2 className="text-base/7 font-semibold text-indigo-600">
                   Pricing
