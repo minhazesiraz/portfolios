@@ -5,7 +5,7 @@ import { FaExclamationCircle } from "react-icons/fa";
 export default function AwaitingConfirmationPage() {
    return (
       <>
-         <section className="container mx-auto w-96 px-6">
+         <section className="container mx-auto w-full md:w-96 px-6">
             <div className="flex flex-col items-start justify-evenly h-screen">
                <div className="flex items-center gap-3 text-sm text-blue-500 dark:text-blue-400">
                   <FaExclamationCircle />

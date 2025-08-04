@@ -74,7 +74,17 @@ export default auth((req) => {
    }
 
    // ✅ Prevent verified users from accessing the confirmation page
-   if (user && isVerified === true && isAwaitingConfirmationPage) {
+   //  if (user && isVerified === true && isAwaitingConfirmationPage) {
+   //     return NextResponse.redirect(new URL("/", nextUrl));
+   //  }
+
+   if (
+      user &&
+      isVerified === true &&
+      (isAwaitingConfirmationPage ||
+         nextUrl.pathname === "/login" ||
+         nextUrl.pathname === "/register")
+   ) {
       return NextResponse.redirect(new URL("/", nextUrl));
    }
 

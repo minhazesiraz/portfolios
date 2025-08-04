@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 export default function PricingCards({
@@ -15,7 +16,7 @@ export default function PricingCards({
    const [expanded, setExpanded] = useState(false);
 
    // Define how many features to show by default per i
-   const defaultVisible = [7, 5, 3][i] || 3;
+   const defaultVisible = [5, 4, 3][i] || 3;
    const visibleFeatures = expanded
       ? features
       : features.slice(0, defaultVisible);
@@ -26,40 +27,42 @@ export default function PricingCards({
          className="w-full md:w-96"
       >
          <div
-            className={`flex flex-col overflow-hidden rounded-xl shadow-lg transition
+            className={`flex flex-col overflow-hidden rounded-lg transition
             ${
                isPopular
-                  ? "bg-blue-500 text-white shadow-emerald-300 dark:shadow-emerald-950 dark:bg-blue-600 dark:text-white"
-                  : "bg-white text-slate-700 shadow-slate-300 dark:shadow-slate-950 dark:bg-gray-800 dark:text-slate-200"
+                  ? "bg-blue-500 text-white dark:bg-blue-600 dark:text-white"
+                  : "border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-300"
             }`}
             // className={`flex flex-col overflow-hidden rounded-xl shadow-lg transition
             // ${isPopular ? "bg-gray-900" : "bg-white"}`}
          >
             {/* Header */}
             <header className="flex flex-col gap-6 p-6">
-               <h3 className="text-xl font-bold">
-                  {type}
+               <h3 className="text-xl font-semibold">
+                  <span className="uppercase">{type}</span>
                   <span className="block text-sm font-normal opacity-80">
                      {tagline}
                   </span>
                </h3>
                <h4>
-                  <span className="text-3xl">$</span>
-                  <span className="text-5xl font-bold tracking-tighter transition-all duration-300 lg:text-6xl">
+                  <span className="text-3xl">৳</span>
+                  <span className="text-3xl font-bold tracking-tighter transition-all duration-300 lg:text-5xl">
                      {fee}
                   </span>
                   <span className="text-sm">/{basis}</span>
                </h4>
-               <button
-                  className={`inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 text-sm font-medium tracking-wide shadow transition duration-300
+               <Link href="/hire-me">
+                  <button
+                     className={`inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-md px-6 text-sm font-medium tracking-wide transition duration-300 cursor-pointer
                 ${
                    isPopular
-                      ? "bg-white text-emerald-600 hover:bg-emerald-100 dark:hover:bg-emerald-200"
-                      : "bg-emerald-500 text-white hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-700"
+                      ? "bg-white text-blue-500 dark:text-blue-600 hover:bg-gray-100 dark:hover:bg-emerald-200"
+                      : "bg-blue-500 text-white hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700"
                 }`}
-               >
-                  {cta}
-               </button>
+                  >
+                     {cta}
+                  </button>
+               </Link>
             </header>
 
             {/* Feature List */}
@@ -73,8 +76,8 @@ export default function PricingCards({
                            fill="currentColor"
                            className={`h-6 w-6 shrink-0 p-1 ${
                               isPopular
-                                 ? ""
-                                 : "text-emerald-500 dark:text-emerald-500"
+                                 ? "text-white dark:text-white"
+                                 : "text-blue-500 dark:text-blue-600"
                            }`}
                            aria-hidden="true"
                         >
@@ -95,13 +98,13 @@ export default function PricingCards({
                className={`p-6 text-center text-sm border-t
               ${
                  isPopular
-                    ? "border-emerald-800 bg-blue-600 dark:border-emerald-500 dark:bg-blue-700"
-                    : "border-slate-200 bg-slate-100 dark:border-gray-700 dark:bg-gray-900"
+                    ? "border-blue-700 bg-blue-600 dark:border-blue-800 dark:bg-blue-700"
+                    : "border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900"
               }`}
             >
                {features.length > defaultVisible && (
                   <button
-                     className="transition-colors duration-300 hover:underline"
+                     className="transition-colors duration-300 hover:underline cursor-pointer"
                      onClick={() => setExpanded((prev) => !prev)}
                   >
                      {expanded ? "Show less" : "See all features"}

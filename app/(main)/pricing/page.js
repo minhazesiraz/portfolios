@@ -3,52 +3,54 @@ import PricingCards from "@/components/PricingCards";
 const pricing_plans = [
    {
       type: "Full-Time",
-      tagline: "Dedicated service for full months",
+      tagline: "Long-term alliance for lasting success.",
       fee: 735.18,
       basis: "month",
       features: [
-         "Complete eCommerce development",
-         "Unlimited design & content updates",
-         "Custom admin dashboard with role control",
-         "Advanced SEO & speed optimization",
-         "Weekly strategy and progress meetings",
-         "Dedicated priority support",
-         "Dedicated priority support",
-         "Ongoing performance monitoring"
+         "Ongoing full-stack support covering design, frontend, backend, deployment, and maintenance every month.",
+         "Unlimited design changes, feature updates, and iteration cycles tailored to evolving business needs.",
+         "High-performance, scalable architecture with built-in SEO, speed, and security improvements.",
+         "Business-specific admin dashboards with role-based access and workflow-specific tools.",
+         "User-centered UI/UX design with wireframes, prototypes, and real-user testing for better engagement.",
+         "Weekly strategy calls to review progress, align on goals, and adapt to business shifts.",
+         "Priority bug fixing, monitoring, and performance audits for a worry-free, ongoing digital presence."
       ],
       isPopular: false,
-      cta: "Let's Talk"
+      cta: "Schedule a Meeting"
    },
    {
       type: "Project-Based",
-      tagline: "One-time complete delivery within timeline",
+      tagline: "Complete websites, delivered on time.",
       fee: 1470.36,
       basis: "project",
       features: [
-         "Custom website (up to 6 pages)",
-         "Product upload (up to 20 products)",
-         "Payment gateway integration",
-         "Responsive UI/UX design",
-         "SEO-ready setup",
-         "1 month post-delivery support"
+         "Includes up to 6 professionally designed, brand-consistent pages tailored to your business goals.",
+         "Completely responsive layout ensures seamless experience across desktops, tablets, and mobile devices.",
+         "User-friendly interface and clean UX design for better navigation and engagement.",
+         "Integrated payment gateway to support secure and easy online transactions.",
+         "SEO-enhanced structure to improve search engine visibility and organic traffic.",
+         "One-month post-launch support for fixes, minor updates, and performance monitoring.",
+         "Built for speed and conversions using performance-focused code, visuals, and layout structure."
       ],
       isPopular: true,
-      cta: "Get Started"
+      cta: "Schedule a Meeting"
    },
    {
       type: "Hourly",
-      tagline: "Ideal for small tasks or consultations",
+      tagline: "Pay as you go, no strings attached.",
       fee: 33.81,
       basis: "hour",
       features: [
-         "Bug fixing",
-         "Consultation or code review",
-         "Small frontend/backend features",
-         "Responsive tweaks",
-         "Urgent tasks or emergency fixes"
+         "Perfect for one-off tasks, design tweaks, or urgent engineering help on demand.",
+         "Ideal for bug fixing, layout adjustments, or adding small new features.",
+         "Prompt turnaround for time-sensitive updates, patches, or code improvements.",
+         "One-on-one sessions available for strategy, UI feedback, or coding guidance.",
+         "Frontend or backend enhancements delivered with attention to detail and performance.",
+         "Pay only for the exact time used—no extended agreement necessary.",
+         "Efficient support for emerging needs, whether design, code, or quick deployments."
       ],
       isPopular: false,
-      cta: "Book Now"
+      cta: "Schedule a Meeting"
    }
 ];
 
