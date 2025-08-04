@@ -1,11 +1,31 @@
-import AwaitingConfirmation from "@/components/accounts/awaiting-confirmation-comps";
+import AwaitingConfirmationComps from "@/components/accounts/awaiting-confirmation-comps";
+import { Suspense } from "react";
+import { FaExclamationCircle } from "react-icons/fa";
 
 export default function AwaitingConfirmationPage() {
    return (
       <>
-         <p>Lorem ipsum dolor sit amet.</p>
-         <br />
-         <AwaitingConfirmation />
+         <section className="container mx-auto w-96 px-6">
+            <div className="flex flex-col items-start justify-evenly h-screen">
+               <div className="flex items-center gap-3 text-sm text-blue-500 dark:text-blue-400">
+                  <FaExclamationCircle />
+                  <h3>For your protection, please verify your identity.</h3>
+               </div>
+               <Suspense
+                  fallback={<p className="text-center py-4">Loading...</p>}
+               >
+                  <AwaitingConfirmationComps />
+               </Suspense>
+               {/* <div className="border-t w-full border-gray-400 dark:border-gray-700 flex">
+                  <Link
+                     href="/login"
+                     className="font-semibold text-blue-500 dark:text-blue-400 hover:text-blue-600 hover:dark:text-blue-500 mt-2.5"
+                  >
+                     Return to Log in
+                  </Link>
+               </div> */}
+            </div>
+         </section>
       </>
    );
 }

@@ -1,3 +1,5 @@
+import { htmlTemplatesWithAwaitingConfirmation } from "@/components/html-templates/awaiting-confirmation-mail-templates";
+
 const nodemailer = require("nodemailer");
 
 /**
@@ -7,13 +9,19 @@ const nodemailer = require("nodemailer");
  * @param {string} email - Recipient's email address
  * @param {string} verificationToken - Token used in verification URL
  * @param {string} verificationCode - 6-digit code for manual entry
+ * @param {string} name - User's name for a personalized greeting
  */
 export async function sendVerificationEmail(
    email,
    verificationToken,
-   verificationCode
+   verificationCode,
+   name
 ) {
    const baseUrl = process.env.NEXT_PUBLIC_URL;
+
+   if (!baseUrl || !process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+      throw new Error("Missing environment variables for email service.");
+   }
 
    const verificationUrl = `${baseUrl}/accounts/awaiting-confirmation?verificationToken=${verificationToken}`;
 
@@ -25,17 +33,23 @@ export async function sendVerificationEmail(
       }
    });
 
-   await transporter.sendMail({
-      from: '"Minhaz E Siraz" <noreply@minhazesiraz.com>',
-      to: email,
-      subject: "Verify your email address",
-      html: `
-         <h2>Welcome!</h2>
-         <p>Click the button below to verify your email:</p>
-         <a href="${verificationUrl}" style="padding: 10px 20px; background-color: #007bff; color: #fff; text-decoration: none;">Verify Email</a>
-         <p>Or enter this code in the app:</p>
-         <h3>${verificationCode}</h3>
-         <p>This link and code will expire in 15 minutes.</p>
-      `
+   const htmlBody = htmlTemplatesWithAwaitingConfirmation({
+      name,
+      token: verificationCode,
+      verificationUrl,
+      email
    });
+
+   try {
+      await transporter.sendMail({
+         from: '"Minhaz E Siraz" <noreply@minhazesiraz.com>',
+         to: email,
+         subject: "Complete Your Sign-Up – Code Inside",
+         html: htmlBody
+      });
+      console.log("Verification email sent successfully!");
+   } catch (error) {
+      console.error("Error sending verification email:", error);
+      throw new Error("Failed to send verification email.");
+   }
 }

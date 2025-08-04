@@ -86,7 +86,7 @@ export default function OTPComps() {
                      onChange={(e) => handleChange(e.target.value, i)}
                      //  className="w-12 h-12 text-center text-xl border border-gray-700 rounded uppercase focus:border-blue-400"
                      //  className="peer relative h-12 w-12 rounded-md border border-slate-200 px-4 text-sm text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
-                     class="block w-12 h-12 rounded-md placeholder-gray-400/70 dark:placeholder-gray-500 border border-gray-200 bg-white px-5 py-2.5 text-gray-700 focus:border focus:border-blue-500 focus:outline-none dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:focus:border-blue-400"
+                     className="block w-14 h-14 rounded-md text-xl placeholder-gray-400/70 dark:placeholder-gray-500 border border-gray-200 bg-white px-5 py-2.5 text-gray-700 focus:border focus:border-blue-500 focus:outline-none dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:focus:border-blue-400"
                      autoFocus={i === 0}
                   />
                ))}

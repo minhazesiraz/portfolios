@@ -1,14 +1,9 @@
+// src/app/actions/accounts/awaiting-confirmation-acts.js
 "use server";
 
 import dbConnect from "@/config/db";
-// import {
-//    createVerificationCode,
-//    createVerificationToken,
-//    createVerificationTokenExpires
-// } from "@/lib/token-expires";
 import User from "@/models/User";
 import { sendVerificationEmail } from "@/utils/awaiting-confirmation-mail";
-// import { dispatchIsProveLinks } from "@/utils/e-mail/isprove-e-mail";
 import {
    createVerificationCode,
    createVerificationToken,
@@ -34,10 +29,7 @@ export async function verifyEmailByToken(verificationToken) {
    user.verificationCode = undefined;
    await user.save();
 
-   revalidatePath("/login"); // optional, to ensure the login page re-renders
-
-   // ✅ Redirect to sign-out route that clears cookies/session
-   //  redirect("/api/auth/signout?callbackUrl=/login");
+   revalidatePath("/login");
 
    return { success: true, message: "Email verified successfully!" };
 }
@@ -73,11 +65,6 @@ export async function againIsProveLinks(email) {
       const verificationTokenExpires = createVerificationTokenExpires();
       const verificationCode = createVerificationCode();
 
-      // const code = Math.floor(100000 + Math.random() * 900000).toString();
-      // const token = Math.random().toString(36).slice(2);
-      // const expiry = Date.now() + 10 * 60 * 1000; // 10 min
-
-      console.log("Updating user with email:", email);
       const user = await User.findOneAndUpdate(
          { email },
          {
@@ -87,25 +74,25 @@ export async function againIsProveLinks(email) {
                verificationTokenExpires
             }
          },
-         // don't use upsert if you don't want to create a new user
-         //  { upsert: true, new: true }
          { new: true }
       );
 
       if (!user) {
-         return { success: false, message: "User not found" };
+         return { success: false, error: "User not found." };
       }
 
-      // Simulate sending email
-      console.log(
-         `📨 Send to ${email}: Code = ${verificationCode}, Token = ${verificationToken}`
+      const name = user.name;
+
+      await sendVerificationEmail(
+         email,
+         verificationToken,
+         verificationCode,
+         name
       );
 
-      await sendVerificationEmail(email, verificationToken, verificationCode);
-
-      return { success: true, message: "Verification sent!" };
+      return { success: true, message: "Verification email sent!" };
    } catch (err) {
       console.error("Resend error:", err);
-      return { success: false, error: "Something went wrong" };
+      return { success: false, error: "Failed to resend verification email." };
    }
 }
