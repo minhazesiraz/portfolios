@@ -436,9 +436,9 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                      {session && (
                         <>
                            <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider">
-                              CMS Tools
+                              {/* CMS Tools */}
                            </h3>
-                           {/* <hr className="border-gray-200 dark:border-gray-600 mx-1.5" /> */}
+                           <hr className="border-blue-500 dark:border-blue-400 mx-1.5 w-1/3" />
                            {dashboardLinks
                               .filter(({ roles }) =>
                                  roles.includes(session.user.role)

@@ -182,10 +182,10 @@ export default function CommunicateComps() {
                aria-busy={loading}
                aria-disabled={loading || !isDisable || !captchaToken}
                disabled={loading || !isDisable || !captchaToken}
-               className={`w-full rounded px-4 py-2 text-sm text-white font-extrabold tracking-widest border border-blue-600 bg-blue-600 cursor-pointer ${
+               className={`w-full rounded px-4 py-2 text-sm text-white font-extrabold tracking-widest border border-blue-600 bg-blue-600 ${
                   loading || !isDisable || !captchaToken
                      ? "cursor-not-allowed"
-                     : ""
+                     : "cursor-pointer"
                }`}
             >
                {/* {loading ? "SENDING..." : "SEND MESSAGE"} */}

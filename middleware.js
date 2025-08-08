@@ -4,6 +4,7 @@ import {
    AWAITING_CONFIRMATION_ROUTES,
    EDITOR_ROUTES,
    PUBLIC_ROUTES,
+   SUBSCRIBER_ROUTES,
    VERIFIED_ROUTES
 } from "./utils/routes";
 
@@ -39,9 +40,9 @@ export default auth((req) => {
       pathname.startsWith(street)
    );
 
-   //  const isClientPage = CLIENT_ROUTES.some((street) =>
-   //     pathname.startsWith(street)
-   //  );
+   const isSubscriberPage = SUBSCRIBER_ROUTES.some((street) =>
+      pathname.startsWith(street)
+   );
 
    const isVerifiedPage = VERIFIED_ROUTES.some((street) =>
       pathname.startsWith(street)
@@ -92,7 +93,13 @@ export default auth((req) => {
       return null;
    }
 
-   if (!user && (isAdminPage || isEditorPage || isAwaitingConfirmationPage)) {
+   if (
+      !user &&
+      (isAdminPage ||
+         isEditorPage ||
+         isSubscriberPage ||
+         isAwaitingConfirmationPage)
+   ) {
       return NextResponse.redirect(new URL("/login", nextUrl));
    }
 
@@ -104,9 +111,9 @@ export default auth((req) => {
       return NextResponse.redirect(new URL("/", nextUrl));
    }
 
-   //  if (isClientPage && !["admin", "client"].includes(role)) {
-   //     return NextResponse.redirect(new URL("/", nextUrl));
-   //  }
+   if (isSubscriberPage && !["admin", "subscriber"].includes(role)) {
+      return NextResponse.redirect(new URL("/", nextUrl));
+   }
 
    return NextResponse.next();
 });

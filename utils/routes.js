@@ -27,12 +27,12 @@ export const ADMIN_ROUTES = [
    "/CMS/charts"
 ];
 export const EDITOR_ROUTES = [
-   "/CMS",
+   //  "/CMS",
    "/CMS/posts",
-   "/CMS/posts/[slug],",
-   "/CMS/profile"
+   "/CMS/posts/[slug],"
+   //  "/CMS/profile"
 ];
-// export const CLIENT_ROUTES = [];
+export const SUBSCRIBER_ROUTES = ["/CMS/profile"];
 export const VERIFIED_ROUTES = [
    //  "/accounts/awaiting-confirmation",
    //  "/api/auth/providers",
