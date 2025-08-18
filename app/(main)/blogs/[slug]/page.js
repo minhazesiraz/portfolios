@@ -167,7 +167,11 @@ export default async function DetailsPage({ params }) {
       //    )}
       // </div>
       <>
-         <CardOfSlugComps posts={posts} relevant_blogs={relatedBlogs} />
+         <CardOfSlugComps
+            posts={posts}
+            relevant_blogs={relatedBlogs}
+            slug={slug}
+         />
       </>
    );
 }

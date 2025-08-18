@@ -46,7 +46,7 @@ import Link from "next/link";
 //    };
 // }
 
-const CardOfSlugComps = ({ posts, relevant_blogs }) => {
+const CardOfSlugComps = ({ posts, relevant_blogs, slug }) => {
    return (
       <section>
          <div className="container px-6 py-16 lg:py-20 mx-auto">
@@ -76,7 +76,7 @@ const CardOfSlugComps = ({ posts, relevant_blogs }) => {
 
                      {/* ShareComps inside image container, bottom-left corner */}
                      <div className="absolute bottom-4 left-4 z-10">
-                        <ShareComps posts={posts} />
+                        <ShareComps posts={posts} slug={slug} />
                      </div>
                   </div>
 
@@ -122,7 +122,7 @@ const CardOfSlugComps = ({ posts, relevant_blogs }) => {
                         </h3>
 
                         <Link
-                           href={`blogs/${posts.slug}`}
+                           href={`${posts.slug}`}
                            className="block mt-2 font-medium text-gray-700 hover:underline hover:text-gray-500 dark:text-gray-400"
                         >
                            {posts.descriptions.slice(0, 50)}...
