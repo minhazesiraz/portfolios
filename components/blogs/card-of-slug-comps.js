@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
 const CardOfSlugComps = ({ posts, relevant_blogs }) => {
    return (
       <section>
-         <div className="container px-6 py-12 lg:py-20 mx-auto">
+         <div className="container px-6 py-16 lg:py-20 mx-auto">
             <div className="lg:flex lg:-mx-6">
                <div className="lg:w-3/4 lg:px-6">
                   {/* Share */}

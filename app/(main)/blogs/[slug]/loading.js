@@ -2,7 +2,7 @@ export default function Loading() {
    // Or a custom loading skeleton component
    return (
       <section>
-         <div className="container px-6 py-12 lg:py-20 mx-auto animate-pulse">
+         <div className="container px-6 py-16 lg:py-20 mx-auto animate-pulse">
             <div className="lg:flex lg:-mx-6">
                <div className="lg:w-3/4 lg:px-6">
                   <div className="relative">

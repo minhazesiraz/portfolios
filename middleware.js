@@ -173,6 +173,11 @@ export default auth(async (req) => {
 
       console.log("\n user in middleware:", user, "RequestId:", requestId);
 
+      // custom error handling
+      // if (req.nextUrl.pathname.includes("test")) {
+      //    throw new Error("Something went wrong in the test route!");
+      // }
+
       const isPublicPage = PUBLIC_ROUTES.some((street) => {
          if (street.endsWith("/[slug]")) {
             const base = street.replace("/[slug]", "");
@@ -255,6 +260,12 @@ export default auth(async (req) => {
 
       return NextResponse.next();
    } catch (error) {
+      // custom error handling
+      //  await sendTelegramError({
+      //     error: error.message,
+      //     requestId,
+      //     extra: `Path: ${req.nextUrl.pathname}`
+      //  });
       // 🔹 send to Telegram with requestId
       await logToTelegram(error, requestId);
       return NextResponse.redirect(new URL("/error", req.nextUrl));
