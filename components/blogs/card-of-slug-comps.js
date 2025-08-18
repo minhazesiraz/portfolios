@@ -1,50 +1,50 @@
-import { getPostsBySlug } from "@/app/queries/blogs-qrs";
+// import { getPostsBySlug } from "@/app/queries/blogs-qrs";
 import ShareComps from "@/components/blogs/share-comps";
 import Image from "next/image";
 import Link from "next/link";
 
-export async function generateMetadata({ params }) {
-   const { slug } = await params;
+// export async function generateMetadata({ params }) {
+//    const { slug } = await params;
 
-   const posts = await getPostsBySlug(slug);
+//    const posts = await getPostsBySlug(slug);
 
-   if (!posts) {
-      return {
-         titles: "Blog not found",
-         descriptions: "This blog does not exist or is no longer published."
-      };
-   }
+//    if (!posts) {
+//       return {
+//          titles: "Blog not found",
+//          descriptions: "This blog does not exist or is no longer published."
+//       };
+//    }
 
-   const titles = posts.titles;
-   const descriptions = posts.descriptions.slice(0, 150);
-   const images = posts.thumbnail || "https://picsum.photos/id/1081/800/600";
-   const url = `${process.env.NEXT_PUBLIC_URL}/blogs/${slug}`;
+//    const titles = posts.titles;
+//    const descriptions = posts.descriptions.slice(0, 150);
+//    const images = posts.thumbnail || "https://picsum.photos/id/1081/800/600";
+//    const url = `${process.env.NEXT_PUBLIC_URL}/blogs/${slug}`;
 
-   return {
-      title: titles,
-      description: descriptions,
-      openGraph: {
-         title: titles,
-         description: descriptions,
-         type: "article",
-         url,
-         images: [
-            {
-               url: images,
-               width: 1200,
-               height: 630,
-               alt: titles
-            }
-         ]
-      },
-      twitter: {
-         card: "summary_large_image",
-         title: titles,
-         description: descriptions,
-         images: [images]
-      }
-   };
-}
+//    return {
+//       title: titles,
+//       description: descriptions,
+//       openGraph: {
+//          title: titles,
+//          description: descriptions,
+//          type: "article",
+//          url,
+//          images: [
+//             {
+//                url: images,
+//                width: 1200,
+//                height: 630,
+//                alt: titles
+//             }
+//          ]
+//       },
+//       twitter: {
+//          card: "summary_large_image",
+//          title: titles,
+//          description: descriptions,
+//          images: [images]
+//       }
+//    };
+// }
 
 const CardOfSlugComps = ({ posts, relevant_blogs }) => {
    return (

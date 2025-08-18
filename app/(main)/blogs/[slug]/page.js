@@ -63,6 +63,62 @@ import { notFound } from "next/navigation";
 </div>; */
 }
 
+export async function generateMetadata({ params }) {
+   const { slug } = await params;
+
+   const posts = await getPostsBySlug(slug);
+
+   if (!posts) {
+      return {
+         title: "Blog not found",
+         description: "This blog does not exist or is no longer published."
+      };
+   }
+
+   const titles = posts.titles;
+   const descriptions = posts.descriptions.slice(0, 150);
+   const images = posts.thumbnail || "https://picsum.photos/id/1081/800/600";
+   const url = `${process.env.NEXT_PUBLIC_URL}/blogs/${slug}`;
+   const tags = posts.tags?.join(", ") || "";
+   const author = posts.author?.name || "Minhaz E Siraz";
+
+   return {
+      title: titles,
+      description: descriptions,
+      authors: [{ name: author }],
+      keywords: tags,
+      robots: {
+         index: true,
+         follow: true
+      },
+      openGraph: {
+         title: titles,
+         description: descriptions,
+         url,
+         type: "article",
+         images: [
+            {
+               url: images,
+               width: 1200,
+               height: 630,
+               alt: titles
+            }
+         ],
+         tags
+      },
+      twitter: {
+         card: "summary_large_image",
+         title: titles,
+         description: descriptions,
+         images: [images],
+         url
+      },
+      alternates: {
+         canonical: url
+      }
+   };
+}
+
 export default async function DetailsPage({ params }) {
    const { slug } = await params;
 

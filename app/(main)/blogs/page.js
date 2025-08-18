@@ -3,7 +3,13 @@ import CardOfBlogs from "@/components/blogs/card-of-blogs-comps";
 import PagingComps from "@/components/blogs/paging-comps";
 // import SearchComps from "@/components/blogs/search-comps";
 
-export default async function BlogsPage({ searchParams }) {
+export const metadata = {
+   title: "Blogs | Minhaz E Siraz",
+   description:
+      "Explore my blogs on data analytics, Power BI, Python, and more. Dive into insights and tutorials that transform data into actionable knowledge."
+};
+
+export default async function Blogs({ searchParams }) {
    const { page = "1", limit = "6", search = "" } = await searchParams; // searchParams is already an object, no need for await
 
    const parsedPage = parseInt(page);
