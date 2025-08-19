@@ -11,11 +11,11 @@ export default function WhoIAmComps() {
                   <h2 className="text-base/7 font-semibold text-indigo-600">
                      Who I Am?
                   </h2>
-                  <p className="mt-2 text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl">
+                  {/* <p className="mt-2 text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl">
                      I’m a Full-Stack Developer delivering reliable, innovative
                      web apps with a strong focus on modern tools and design
                      integration.
-                  </p>
+                  </p> */}
                </div>
             </section>
 
@@ -31,6 +31,11 @@ export default function WhoIAmComps() {
                </div>
 
                <div>
+                  <p className="mt-6 text-lg font-medium text-pretty text-gray-600 sm:text-xl/8">
+                     I’m a Full-Stack Developer delivering reliable, innovative
+                     web apps with a strong focus on modern tools and design
+                     integration.
+                  </p>
                   <h3 className="text-2xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl">
                      Behind the Scenes
                   </h3>

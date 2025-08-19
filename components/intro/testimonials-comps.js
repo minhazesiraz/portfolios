@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import TestimonialsSkeleton from "./testimonials-skeleton";
 
 export default function TestimonialsComps() {
    const [testimonials, setTestimonials] = useState([]);
@@ -43,7 +44,7 @@ export default function TestimonialsComps() {
       );
    };
 
-   if (loading) return <p>Loading testimonials...</p>;
+   if (loading) return <TestimonialsSkeleton />;
    if (!testimonials.length) return <p>No testimonials found.</p>;
 
    // Get the current testimonial based on the index
