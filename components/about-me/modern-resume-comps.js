@@ -71,7 +71,7 @@ export default function ModernResumeComps({ fileUrl, fileName }) {
       if (downloading) {
          return `${Math.round(progress)}%`;
       }
-      return "Get Resume";
+      return "Get Resume!";
    };
 
    const getButtonStyle = () => {
