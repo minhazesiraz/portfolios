@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FiDownload } from "react-icons/fi";
 
 export default function ModernResumeComps({ fileUrl, fileName }) {
    const [downloading, setDownloading] = useState(false);
@@ -71,7 +72,7 @@ export default function ModernResumeComps({ fileUrl, fileName }) {
       if (downloading) {
          return `${Math.round(progress)}%`;
       }
-      return "Get Resume!";
+      return "Discover Career Resume & Experience";
    };
 
    const getButtonStyle = () => {
@@ -89,17 +90,41 @@ export default function ModernResumeComps({ fileUrl, fileName }) {
    };
 
    return (
-      <button
-         onClick={handleDownload}
-         className={`relative inline-block text-white px-3 py-1.5 rounded-md shadow-md transition-colors duration-300 overflow-hidden cursor-pointer uppercase ${getButtonStyle()} `}
-         disabled={downloading || isDone}
-      >
-         <div
-            className={`absolute inset-0 bg-blue-500 transition-all duration-300 ease-out`}
-            style={progressStyle}
-         ></div>
-         <span className="relative z-10 font-medium">{buttonText()}</span>
-      </button>
+      // <button
+      //    onClick={handleDownload}
+      //    className={`relative inline-block text-white px-3 py-1.5 rounded-md shadow-md transition-colors duration-300 overflow-hidden cursor-pointer uppercase ${getButtonStyle()} `}
+      //    disabled={downloading || isDone}
+      // >
+      //    <div
+      //       className={`absolute inset-0 bg-blue-500 transition-all duration-300 ease-out`}
+      //       style={progressStyle}
+      //    ></div>
+      //    <span className="relative z-10 font-medium">{buttonText()}</span>
+      // </button>
+
+      <div className="mt-12 text-center max-w-6xl mx-auto">
+         <div className="px-0 md:px-8">
+            <div className="w-full md:w-1/3 mx-auto">
+               <button
+                  onClick={handleDownload}
+                  disabled={downloading || isDone}
+                  className={`relative w-full flex items-center justify-center gap-2 py-1.5 rounded-md font-semibold text-white shadow-md overflow-hidden transition-colors duration-300 cursor-pointer uppercase ${getButtonStyle()} disabled:opacity-60 disabled:cursor-not-allowed`}
+               >
+                  {/* Progress overlay */}
+                  <div
+                     className="absolute inset-0 bg-blue-500 transition-all duration-300 ease-out"
+                     style={progressStyle}
+                  ></div>
+
+                  {/* Button icon & text */}
+                  <span className="relative z-10 flex items-center gap-2 tracking-tight">
+                     <FiDownload className="w-5 h-5" />
+                     {buttonText()}
+                  </span>
+               </button>
+            </div>
+         </div>
+      </div>
    );
 }
 

@@ -39,7 +39,7 @@ const FrequentlyAskedQuestionsComps = () => {
 
    return (
       <section>
-         <div className="container px-6 py-10 mx-auto">
+         <div className="container px-6 mx-auto">
             <h1 className="text-2xl font-semibold text-gray-800 lg:text-3xl dark:text-white">
                Frequently Asked Questions.
             </h1>

@@ -16,7 +16,6 @@ import Link from "next/link";
 // } from "react-icons/si";
 import TestimonialsComps from "../intro/testimonials-comps";
 import FrequentlyAskedQuestionsComps from "../services/frequently-asked-questions-comps";
-import ModernResumeComps from "./modern-resume-comps";
 import StatsComps from "./stats-comps";
 import TechnologiesIWorkWithComps from "./technologies-i-work-with-comps";
 
@@ -88,93 +87,97 @@ export default function WhoIAmComps() {
       <>
          <div className="container mx-auto py-14 lg:py-20 space-y-12">
             {/* Hero Section */}
-            <section className="text-center px-6">
-               <div>
-                  <h2
-                     // className="text-base/7 font-semibold text-indigo-600"
-                     className="text-2xl font-semibold text-gray-800 lg:text-3xl dark:text-white uppercase"
-                  >
-                     Who I Am?
-                  </h2>
-                  {/* <p className="mt-2 text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl">
+
+            {/* Image and Bio */}
+            <section className="px-6">
+               <div className="text-center px-6 pb-4">
+                  <div>
+                     <h2
+                        // className="text-base/7 font-semibold text-indigo-600"
+                        className="text-2xl font-semibold text-gray-800 lg:text-3xl dark:text-white uppercase"
+                     >
+                        Who I Am?
+                     </h2>
+                     {/* <p className="mt-2 text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl">
                      I’m a Full-Stack Developer delivering reliable, innovative
                      web apps with a strong focus on modern tools and design
                      integration.
                   </p> */}
+                  </div>
+                  <div className="flex flex-col items-center my-1.5 space-y-2">
+                     {/* Top thin line */}
+                     <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+
+                     {/* Middle thick line */}
+                     <div className="h-[2px] w-40 rounded-full bg-gray-700 dark:bg-gray-300"></div>
+
+                     {/* Bottom thin line */}
+                     <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+                  </div>
                </div>
-               <div className="flex flex-col items-center my-1.5 space-y-2">
-                  {/* Top thin line */}
-                  <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+               <div className="flex flex-col md:flex-row items-center gap-8">
+                  <div className="w-96 h-48 relative overflow-hidden">
+                     <Image
+                        src="/avatar.png"
+                        alt="Minhaz E Siraz"
+                        fill
+                        className="object-contain"
+                     />
+                  </div>
 
-                  {/* Middle thick line */}
-                  <div className="h-[2px] w-40 rounded-full bg-gray-700 dark:bg-gray-300"></div>
-
-                  {/* Bottom thin line */}
-                  <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
-               </div>
-            </section>
-
-            {/* Image and Bio */}
-            <section className="flex flex-col md:flex-row items-center gap-8 px-6">
-               <div className="w-96 h-48 relative overflow-hidden">
-                  <Image
-                     src="/avatar.png"
-                     alt="Minhaz E Siraz"
-                     fill
-                     className="object-contain"
-                  />
-               </div>
-
-               <div className="space-y-4">
-                  <p
-                     // className="text-lg font-medium text-pretty text-gray-600 sm:text-xl/8"
-                     className="text-gray-500 dark:text-gray-300 text-xl tracking-tight"
-                  >
-                     I’m{" "}
-                     <span className="text-blue-500 font-semibold">
-                        Minhaz E Siraz
-                     </span>{" "}
-                     — a{" "}
-                     <span className="font-semibold">Full-Stack Developer</span>{" "}
-                     delivering reliable, innovative web apps with a strong
-                     focus on modern tools and design integration.
-                  </p>
-                  <h3
-                     // className="my-3 text-2xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl"
-                     className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
-                  >
-                     Behind the Scenes
-                  </h3>
-                  <p
-                     // className="text-lg font-medium text-pretty text-gray-600 sm:text-xl/8"
-                     className="text-gray-500 dark:text-gray-300 text-xl"
-                  >
-                     Since 2020, I have been dedicated to mastering the art of
-                     merging design and functionality through development. Over
-                     the years, I’ve built everything from dynamic blogs to
-                     scalable SaaS platforms using{" "}
-                     <span className="font-semibold text-blue-500">
-                        React.js
-                     </span>
-                     ,{" "}
-                     <span className="font-semibold text-blue-500">
-                        Next.js
-                     </span>
-                     ,{" "}
-                     <span className="font-semibold text-blue-500">
-                        Express.js
-                     </span>
-                     ,{" "}
-                     <span className="font-semibold text-blue-500">
-                        Node.js
-                     </span>{" "}
-                     and{" "}
-                     <span className="font-semibold text-blue-500">
-                        MongoDB
-                     </span>
-                     —always prioritizing performance, usability, and clean
-                     code.
-                  </p>
+                  <div className="space-y-4">
+                     <p
+                        // className="text-lg font-medium text-pretty text-gray-600 sm:text-xl/8"
+                        className="text-gray-500 dark:text-gray-300 text-xl tracking-tight"
+                     >
+                        I’m{" "}
+                        <span className="text-blue-500 font-semibold">
+                           Minhaz E Siraz
+                        </span>{" "}
+                        — a{" "}
+                        <span className="font-semibold">
+                           Full-Stack Developer
+                        </span>{" "}
+                        delivering reliable, innovative web apps with a strong
+                        focus on modern tools and design integration.
+                     </p>
+                     <h3
+                        // className="my-3 text-2xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl"
+                        className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
+                     >
+                        Behind the Scenes
+                     </h3>
+                     <p
+                        // className="text-lg font-medium text-pretty text-gray-600 sm:text-xl/8"
+                        className="text-gray-500 dark:text-gray-300 text-xl"
+                     >
+                        Since 2020, I have been dedicated to mastering the art
+                        of merging design and functionality through development.
+                        Over the years, I’ve built everything from dynamic blogs
+                        to scalable SaaS platforms using{" "}
+                        <span className="font-semibold text-blue-500">
+                           React.js
+                        </span>
+                        ,{" "}
+                        <span className="font-semibold text-blue-500">
+                           Next.js
+                        </span>
+                        ,{" "}
+                        <span className="font-semibold text-blue-500">
+                           Express.js
+                        </span>
+                        ,{" "}
+                        <span className="font-semibold text-blue-500">
+                           Node.js
+                        </span>{" "}
+                        and{" "}
+                        <span className="font-semibold text-blue-500">
+                           MongoDB
+                        </span>
+                        —always prioritizing performance, usability, and clean
+                        code.
+                     </p>
+                  </div>
                </div>
             </section>
             <StatsComps />
@@ -212,16 +215,6 @@ export default function WhoIAmComps() {
                </ul>
             </section> */}
 
-            {/* CTA / Resume */}
-            <section className="text-center">
-               {/* <button className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg shadow-md hover:bg-blue-700 transition cursor-pointer">
-               Download My Resume
-            </button> */}
-               <ModernResumeComps
-                  fileUrl="/Minhaz-E-Siraz-Resume.pdf"
-                  fileName="Minhaz-E-Siraz-Resume.pdf"
-               />
-            </section>
             <div>
                <div className="mb-8">
                   <h2 className="text-2xl lg:text-3xl font-bold text-center text-gray-900 dark:text-gray-100 uppercase">
@@ -229,31 +222,31 @@ export default function WhoIAmComps() {
                   </h2>
                   <div className="flex flex-col items-center my-1.5 space-y-2">
                      {/* Top thin line */}
-                     <div className="h-px w-24 md:w-32 lg:w-40 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+                     <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
 
                      {/* Middle thick line */}
-                     <div className="h-[2px] w-40 md:w-56 lg:w-64 rounded-full bg-gray-700 dark:bg-gray-300"></div>
+                     <div className="h-[2px] w-40 rounded-full bg-gray-700 dark:bg-gray-300"></div>
 
                      {/* Bottom thin line */}
-                     <div className="h-px w-24 md:w-32 lg:w-40 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+                     <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
                   </div>
                </div>
                <TestimonialsComps />
             </div>
-            <div>
-               <div className="mb-8">
+            <div className="pt-12">
+               <div className="mb-6">
                   <h2 className="text-2xl lg:text-3xl font-bold text-center text-gray-900 dark:text-gray-100 uppercase">
                      Have any questions?
                   </h2>
                   <div className="flex flex-col items-center my-1.5 space-y-2">
                      {/* Top thin line */}
-                     <div className="h-px w-24 md:w-32 lg:w-40 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+                     <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
 
                      {/* Middle thick line */}
-                     <div className="h-[2px] w-40 md:w-56 lg:w-72 rounded-full bg-gray-700 dark:bg-gray-300"></div>
+                     <div className="h-[2px] w-40 rounded-full bg-gray-700 dark:bg-gray-300"></div>
 
                      {/* Bottom thin line */}
-                     <div className="h-px w-24 md:w-32 lg:w-40 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+                     <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
                   </div>
                </div>
                <FrequentlyAskedQuestionsComps />
@@ -270,13 +263,13 @@ export default function WhoIAmComps() {
                      </h2>
                      <div className="flex flex-col items-center my-1.5 space-y-2">
                         {/* Top thin line */}
-                        <div className="h-px w-24 md:w-32 lg:w-40 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+                        <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
 
                         {/* Middle thick line */}
-                        <div className="h-[2px] w-40 md:w-56 lg:w-72 rounded-full bg-gray-700 dark:bg-gray-300"></div>
+                        <div className="h-[2px] w-40 rounded-full bg-gray-700 dark:bg-gray-300"></div>
 
                         {/* Bottom thin line */}
-                        <div className="h-px w-24 md:w-32 lg:w-40 rounded-full bg-gray-500 dark:bg-gray-400"></div>
+                        <div className="h-px w-24 rounded-full bg-gray-500 dark:bg-gray-400"></div>
                      </div>
                   </div>
 
