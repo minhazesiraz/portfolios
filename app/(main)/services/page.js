@@ -5,7 +5,7 @@ import ServicesComps from "@/components/services/services-comps";
 export const metadata = {
    title: "Services | Minhaz E Siraz",
    description:
-      "Data Analyst | Transforming Data into Actionable Insights | Power BI · Excel · Python | Driving Business Growth with Analytics"
+      "Offering UI/UX design, full-stack web development, and end-to-end data analytics. Crafting brands, building digital futures, and delivering modern, impactful experiences with design, technology, and data."
 };
 
 export default function Services() {
@@ -13,8 +13,12 @@ export default function Services() {
       <>
          <div className="py-6 lg:py-10">
             <ServicesComps />
-            <TestimonialsComps />
-            <FrequentlyAskedQuestionsComps />
+            <div className="mt-4 mb-12 lg:mt-8 lg:mb-16">
+               <TestimonialsComps />
+            </div>
+            <div>
+               <FrequentlyAskedQuestionsComps />
+            </div>
          </div>
       </>
    );
