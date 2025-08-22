@@ -1,8 +1,10 @@
 "use server";
 
+import { auth } from "@/auth";
 import dbConnect from "@/config/db";
 import Blog from "@/models/Blog";
 import { createSlug } from "@/utils/create-slug-utils";
+import mongoose from "mongoose";
 import { revalidatePath } from "next/cache";
 
 async function uploadImageToImgBB(imageFile) {
@@ -202,6 +204,26 @@ async function uploadThumbnailToCloudinary(file) {
 }
 
 export async function createPosts(prev, formData) {
+   const session = await auth();
+
+   if (!session?.user || !session.user.uid) {
+      return {
+         success: false,
+         message: "You must be logged in to post a blog."
+      };
+   }
+
+   if (!(formData instanceof FormData)) {
+      console.error(
+         "createPosts received an argument that is not FormData:",
+         formData
+      );
+      return {
+         success: false,
+         message: "Invalid form submission. Please try again."
+      };
+   }
+
    try {
       await dbConnect();
 
@@ -252,6 +274,15 @@ export async function createPosts(prev, formData) {
          thumbnailUrl = await uploadThumbnailToCloudinary(thumbnailFile);
       }
 
+      const author = new mongoose.Types.ObjectId(session.user.uid); // Converts to ObjectId
+
+      if (!author) {
+         return {
+            success: false,
+            message: "Authentication required to post a blog."
+         };
+      }
+
       await Blog.create({
          titles,
          descriptions,
@@ -260,7 +291,7 @@ export async function createPosts(prev, formData) {
          thumbnail: thumbnailUrl,
          published,
          slug,
-         author: { name: "Minhaz E Siraz" }
+         author: author
       });
 
       return { success: true, message: "Article created successfully!" };
