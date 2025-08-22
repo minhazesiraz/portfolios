@@ -52,7 +52,8 @@ const nextConfig = {
             hostname: "i.pravatar.cc",
             port: "",
             pathname: "/**"
-         }
+         },
+         { protocol: "https", hostname: "**.cloudinary.com" }
       ]
    }
 };

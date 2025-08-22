@@ -20,6 +20,7 @@ const blogSchema = new mongoose.Schema(
             "Let’s make it longer! Your content needs 100+ characters."
          ]
       },
+      content: String,
       author: {
          type: mongoose.Schema.Types.ObjectId,
          ref: "User",
@@ -51,3 +52,24 @@ const blogSchema = new mongoose.Schema(
 
 const Blog = mongoose.models.Blog || mongoose.model("Blog", blogSchema);
 export default Blog;
+
+// import mongoose from "mongoose";
+
+// const BlogSchema = new mongoose.Schema(
+//    {
+//       titles: String,
+//       slug: { type: String, unique: true },
+//       descriptions: String,
+//       content: String,
+//       tags: [String],
+//       published: { type: Boolean, default: false },
+//       thumbnail: String,
+//       author: {
+//          type: mongoose.Schema.Types.ObjectId,
+//          ref: "User" // 🔥 must match the model name
+//       }
+//    },
+//    { timestamps: true }
+// );
+
+// export default mongoose.models.Blog || mongoose.model("Blog", BlogSchema);

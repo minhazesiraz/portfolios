@@ -1,10 +1,8 @@
 "use server";
 
-import { auth } from "@/auth";
 import dbConnect from "@/config/db";
 import Blog from "@/models/Blog";
 import { createSlug } from "@/utils/create-slug-utils";
-import mongoose from "mongoose";
 import { revalidatePath } from "next/cache";
 
 async function uploadImageToImgBB(imageFile) {
@@ -45,134 +43,229 @@ async function uploadImageToImgBB(imageFile) {
    }
 }
 
-export async function createPosts(prevState, formData) {
-   const session = await auth();
+// export async function createPosts(prevState, formData) {
+//    const session = await auth();
 
-   if (!session?.user || !session.user.uid) {
-      return {
-         success: false,
-         message: "You must be logged in to post a blog."
-      };
-   }
+//    if (!session?.user || !session.user.uid) {
+//       return {
+//          success: false,
+//          message: "You must be logged in to post a blog."
+//       };
+//    }
 
-   if (!(formData instanceof FormData)) {
-      console.error(
-         "createPosts received an argument that is not FormData:",
-         formData
-      );
-      return {
-         success: false,
-         message: "Invalid form submission. Please try again."
-      };
-   }
+//    if (!(formData instanceof FormData)) {
+//       console.error(
+//          "createPosts received an argument that is not FormData:",
+//          formData
+//       );
+//       return {
+//          success: false,
+//          message: "Invalid form submission. Please try again."
+//       };
+//    }
 
-   await dbConnect();
+//    await dbConnect();
 
-   const titles = formData.get("titles");
-   const descriptions = formData.get("descriptions");
-   const tagsString = formData.get("tags"); // Comma-separated string
-   const thumbnail = formData.get("thumbnail");
-   const published = formData.get("published") === "on";
+//    const titles = formData.get("titles");
+//    const descriptions = formData.get("descriptions");
+//    const tagsString = formData.get("tags"); // Comma-separated string
+//    const thumbnail = formData.get("thumbnail");
+//    const published = formData.get("published") === "on";
 
-   const errors = {};
+//    const errors = {};
 
-   if (
-      !titles ||
-      typeof titles !== "string" ||
-      titles.length < 5 ||
-      titles.length > 120
-   ) {
-      errors.titles = "Title must be between 5 and 120 characters.";
-   }
+//    if (
+//       !titles ||
+//       typeof titles !== "string" ||
+//       titles.length < 5 ||
+//       titles.length > 120
+//    ) {
+//       errors.titles = "Title must be between 5 and 120 characters.";
+//    }
 
-   if (
-      !descriptions ||
-      typeof descriptions !== "string" ||
-      descriptions.length < 100
-   ) {
-      errors.descriptions = "Description must be at least 100 characters.";
-   }
+//    if (
+//       !descriptions ||
+//       typeof descriptions !== "string" ||
+//       descriptions.length < 100
+//    ) {
+//       errors.descriptions = "Description must be at least 100 characters.";
+//    }
 
-   if (!thumbnail || !(thumbnail instanceof File) || thumbnail.size === 0) {
-      errors.thumbnail = "Thumbnail image file is missing.";
-   } else if (!thumbnail.type.startsWith("image/")) {
-      errors.thumbnail = "Uploaded file is not an image.";
-   }
+//    if (!thumbnail || !(thumbnail instanceof File) || thumbnail.size === 0) {
+//       errors.thumbnail = "Thumbnail image file is missing.";
+//    } else if (!thumbnail.type.startsWith("image/")) {
+//       errors.thumbnail = "Uploaded file is not an image.";
+//    }
 
-   if (Object.keys(errors).length > 0) {
-      return {
-         success: false,
-         message: "Validation failed. Please check your inputs.",
-         errors
-      };
-   }
+//    if (Object.keys(errors).length > 0) {
+//       return {
+//          success: false,
+//          message: "Validation failed. Please check your inputs.",
+//          errors
+//       };
+//    }
 
-   const thumbnailUrl = await uploadImageToImgBB(thumbnail);
-   if (!thumbnailUrl) {
-      return {
-         success: false,
-         message: "Failed to upload thumbnail image. Please try again."
-      };
-   }
+//    const thumbnailUrl = await uploadImageToImgBB(thumbnail);
+//    if (!thumbnailUrl) {
+//       return {
+//          success: false,
+//          message: "Failed to upload thumbnail image. Please try again."
+//       };
+//    }
 
-   const tags = tagsString
-      .split(",")
-      .map((tag) => tag.trim())
-      .filter(Boolean);
+//    const tags = tagsString
+//       .split(",")
+//       .map((tag) => tag.trim())
+//       .filter(Boolean);
 
-   const author = new mongoose.Types.ObjectId(session.user.uid); // Converts to ObjectId
+//    const author = new mongoose.Types.ObjectId(session.user.uid); // Converts to ObjectId
 
-   if (!author) {
-      return {
-         success: false,
-         message: "Authentication required to post a blog."
-      };
-   }
+//    if (!author) {
+//       return {
+//          success: false,
+//          message: "Authentication required to post a blog."
+//       };
+//    }
 
-   /*
-    const slug = titles
-       .toLowerCase()
-       .replace(/\s+/g, "-")
-       .replace(/[^\w-]+/g, "");
-       */
+//    /*
+//     const slug = titles
+//        .toLowerCase()
+//        .replace(/\s+/g, "-")
+//        .replace(/[^\w-]+/g, "");
+//        */
 
-   const slug = createSlug(titles);
+//    const slug = createSlug(titles);
 
+//    try {
+//       const newPosts = new Blog({
+//          titles,
+//          descriptions,
+//          author: author,
+//          tags,
+//          published,
+//          thumbnail: thumbnailUrl, // the URL from ImgBB
+//          slug
+//       });
+
+//       await newPosts.save();
+
+//       console.log("Blog post created successfully:", newPosts);
+
+//       revalidatePath("/blogs");
+
+//       return { success: true, message: "Posts created successfully!" };
+//    } catch (error) {
+//       console.error("Error creating blog post:", error);
+//       // mongoose errors (e.g., duplicate slug!)
+//       if (error.code === 11000 && error.keyPattern && error.keyPattern.slug) {
+//          return {
+//             success: false,
+//             message:
+//                "A posts with this title's already exists. Please choose a different title's.",
+//             errors: { slug: "This title's is already taken." }
+//          };
+//       }
+//       return {
+//          success: false,
+//          message: `Failed to create posts: ${
+//             error.message || "An unknown error occurred."
+//          }`
+//       };
+//    }
+// }
+
+// app/actions/editor/posts-acts.js
+// "use server";
+
+// import Blog from "@/models/blog-model";
+// import dbConnect from "@/lib/dbConnect";
+
+async function uploadThumbnailToCloudinary(file) {
+   const cloud = process.env.CLOUDINARY_CLOUD_NAME;
+   const preset = process.env.CLOUDINARY_UPLOAD_PRESET;
+
+   const body = new FormData();
+   body.append("file", file); // file from <input type="file" />
+   body.append("upload_preset", preset); // unsigned preset
+
+   const res = await fetch(
+      `https://api.cloudinary.com/v1_1/${cloud}/image/upload`,
+      {
+         method: "POST",
+         body
+      }
+   );
+   const data = await res.json();
+   if (!res.ok)
+      throw new Error(data?.error?.message || "Thumbnail upload failed");
+   return data.secure_url;
+}
+
+export async function createPosts(prev, formData) {
    try {
-      const newPosts = new Blog({
-         titles,
-         descriptions,
-         author: author,
-         tags,
-         published,
-         thumbnail: thumbnailUrl, // the URL from ImgBB
-         slug
-      });
+      await dbConnect();
 
-      await newPosts.save();
+      const titles = formData.get("titles")?.toString().trim();
+      const descriptions = formData.get("descriptions")?.toString().trim();
+      const content = formData.get("content")?.toString(); // MDX text
+      const tagStr = formData.get("tags")?.toString() || "";
+      const tags = tagStr
+         ? tagStr
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean)
+         : [];
+      const published = formData.get("published") === "on";
 
-      console.log("Blog post created successfully:", newPosts);
-
-      revalidatePath("/blogs");
-
-      return { success: true, message: "Posts created successfully!" };
-   } catch (error) {
-      console.error("Error creating blog post:", error);
-      // mongoose errors (e.g., duplicate slug!)
-      if (error.code === 11000 && error.keyPattern && error.keyPattern.slug) {
+      if (!titles || titles.length < 5)
          return {
             success: false,
-            message:
-               "A posts with this title's already exists. Please choose a different title's.",
-            errors: { slug: "This title's is already taken." }
+            message: "Title too short",
+            errors: { titles: "Min length 5" }
          };
+      if (!descriptions || descriptions.length < 100)
+         return {
+            success: false,
+            message: "Description too short",
+            errors: { descriptions: "Min length 100" }
+         };
+      if (!content)
+         return {
+            success: false,
+            message: "Content required",
+            errors: { content: "Provide MDX content" }
+         };
+
+      const slug = titles
+         .toLowerCase()
+         .replace(/[^a-z0-9]+/g, "-")
+         .replace(/(^-|-$)+/g, "");
+
+      // handle thumbnail upload
+      let thumbnailUrl = "";
+      const thumbnailFile = formData.get("thumbnail");
+      if (
+         thumbnailFile &&
+         typeof thumbnailFile === "object" &&
+         "name" in thumbnailFile
+      ) {
+         thumbnailUrl = await uploadThumbnailToCloudinary(thumbnailFile);
       }
-      return {
-         success: false,
-         message: `Failed to create posts: ${
-            error.message || "An unknown error occurred."
-         }`
-      };
+
+      await Blog.create({
+         titles,
+         descriptions,
+         content,
+         tags,
+         thumbnail: thumbnailUrl,
+         published,
+         slug,
+         author: { name: "Minhaz E Siraz" }
+      });
+
+      return { success: true, message: "Article created successfully!" };
+   } catch (err) {
+      return { success: false, message: err.message };
    }
 }
 

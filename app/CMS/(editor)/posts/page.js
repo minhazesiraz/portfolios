@@ -1,7 +1,8 @@
 "use client";
 
 import { createPosts } from "@/app/actions/editor/posts-acts";
-import React from "react";
+import InlineImageUploader from "@/components/editor/InlineImageUploader";
+import React, { useRef } from "react";
 import { useFormStatus } from "react-dom";
 
 /* define the initial state for the form, including success, message, and errors */
@@ -27,6 +28,7 @@ function SubmitFunc() {
 
 export default function CreateArticleComps() {
    const [state, formAction] = React.useActionState(createPosts, initialState);
+   const contentRef = useRef(null);
 
    return (
       <div className="min-h-screen flex items-center justify-center md:pt-3 md:pb-3 pt-10 font-inter">
@@ -85,6 +87,42 @@ export default function CreateArticleComps() {
                      </p>
                   )}
                </div>
+
+               {/* Markdown/MDX Content will be added later */}
+               <div className="flex items-center justify-between">
+                  <label
+                     htmlFor="content"
+                     className="block text-sm font-medium text-gray-700 dark:text-gray-200"
+                  >
+                     Blog Content (Markdown/MDX){" "}
+                     <span className="text-red-500">*</span>
+                  </label>
+                  {/* Inline uploader */}
+                  <InlineImageUploader textareaRef={contentRef} />
+               </div>
+
+               <textarea
+                  id="content"
+                  name="content"
+                  required
+                  rows={18}
+                  ref={contentRef}
+                  placeholder={`Write your blog in MDX. Example:
+
+# Heading
+
+Some paragraph with **bold**.
+
+![diagram](https://...)
+`}
+                  className="block w-full px-4 py-2 text-gray-700 border border-gray-200 rounded-xs dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-blue-300 focus:outline-none"
+               ></textarea>
+               {state?.errors?.content && (
+                  <p className="mt-1 text-sm text-red-500">
+                     {state.errors.content}
+                  </p>
+               )}
+               {/* Markdown/MDX Content will be added above */}
 
                <div>
                   <label

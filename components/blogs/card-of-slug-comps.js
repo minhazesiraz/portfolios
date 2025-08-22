@@ -1,4 +1,5 @@
 // import { getPostsBySlug } from "@/app/queries/blogs-qrs";
+import Mdx from "@/components/blogs/Mdx";
 import ShareComps from "@/components/blogs/share-comps";
 import Image from "next/image";
 import Link from "next/link";
@@ -47,6 +48,7 @@ import Link from "next/link";
 // }
 
 const CardOfSlugComps = ({ posts, relevant_blogs, slug }) => {
+   console.log("CardOfSlugComps posts:", posts);
    return (
       <section>
          <div className="container px-6 py-16 lg:py-20 mx-auto">
@@ -90,7 +92,10 @@ const CardOfSlugComps = ({ posts, relevant_blogs, slug }) => {
                         {posts.titles}
                      </h1>
 
-                     <p className="mt-6">{posts.descriptions}</p>
+                     {/* <p className="mt-6">{posts.descriptions}</p> */}
+                     <div className="mt-6">
+                        <Mdx source={posts.content} />
+                     </div>
 
                      <div className="flex items-center mt-6">
                         <Image

@@ -180,7 +180,7 @@ export async function getPostsBySlug(slug) {
       .populate("author", "name email picture")
       .lean();
 
-   console.log(posts);
+   console.log("getPostsBySlug func:", posts);
 
    if (!posts) return null;
 
@@ -190,6 +190,7 @@ export async function getPostsBySlug(slug) {
       titles: posts.titles,
       // slug: posts.slug,
       descriptions: posts.descriptions,
+      content: posts.content, // MDX content
       tags: posts.tags,
       published: posts.published,
       thumbnail: posts.thumbnail,
