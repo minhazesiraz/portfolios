@@ -89,32 +89,38 @@ export default function CreateArticleComps() {
                </div>
 
                {/* Markdown/MDX Content will be added later */}
-               <div className="flex items-center justify-between">
+               {/* <div className="flex items-center justify-between">
                   <label
                      htmlFor="content"
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200"
                   >
                      Blog Content (Markdown/MDX){" "}
                      <span className="text-red-500">*</span>
-                  </label>
-                  {/* Inline uploader */}
-                  <InlineImageUploader textareaRef={contentRef} />
-               </div>
+                  </label> */}
+               {/* Inline uploader */}
+               <InlineImageUploader textareaRef={contentRef} />
+               {/* </div> */}
 
                <textarea
                   id="content"
                   name="content"
                   required
-                  rows={18}
+                  rows={14}
                   ref={contentRef}
-                  placeholder={`Write your blog in MDX. Example:
+                  placeholder={`Start writing your posts. For example:
 
 # Heading
 
-Some paragraph with **bold**.
+Insert your starting paragraph here, with **bold** or *italic* for emphasis.
 
-![diagram](https://...)
-`}
+## Subheading
+
+Elaborate on your points here. Use bullets for clarity:
+- Point one
+- Point two
+- Point three
+
+![alt text](https://images.minhazesiraz.com)`}
                   className="block w-full px-4 py-2 text-gray-700 border border-gray-200 rounded-xs dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-blue-300 focus:outline-none"
                ></textarea>
                {state?.errors?.content && (
