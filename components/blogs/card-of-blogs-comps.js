@@ -28,7 +28,8 @@ export default function CardOfBlogs({ blog }) {
                <div className="relative">
                   <Image
                      className="object-cover object-center w-full h-64 rounded-lg lg:h-80"
-                     src="https://images.unsplash.com/photo-1624996379697-f01d168b1a52?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+                     //  src="https://images.unsplash.com/photo-1624996379697-f01d168b1a52?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+                     src={blog.thumbnail}
                      alt="Laptop on desk with UI design"
                      width={1470}
                      height={800}
