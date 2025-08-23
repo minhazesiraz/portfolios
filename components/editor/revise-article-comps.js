@@ -1,9 +1,10 @@
 "use client";
 
 import { updatePosts } from "@/app/actions/editor/posts-acts";
+import InlineImageUploader from "@/components/editor/InlineImageUploader";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 
 const initialState = {
    success: false,
@@ -16,6 +17,7 @@ export default function ReviseArticleComps({ article }) {
    const router = useRouter();
    const [state, setState] = useState(initialState);
    const [isPending, startTransition] = useTransition();
+   const contentRef = useRef(null);
 
    if (!article || !article._id) {
       return (
@@ -87,7 +89,7 @@ export default function ReviseArticleComps({ article }) {
                      htmlFor="descriptions"
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
                   >
-                     Specs <span className="text-red-500">*</span>
+                     Desc <span className="text-red-500">*</span>
                   </label>
                   <textarea
                      id="descriptions"
@@ -106,13 +108,53 @@ export default function ReviseArticleComps({ article }) {
                   )}
                </div>
 
+               <InlineImageUploader textareaRef={contentRef} />
+
+               <div>
+                  <label
+                     htmlFor="content"
+                     className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
+                  >
+                     Contents <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                     id="content"
+                     name="content"
+                     required
+                     rows={18}
+                     defaultValue={article.content}
+                     ref={contentRef}
+                     placeholder={`Start writing your posts. For example:
+
+# Heading
+
+Insert your starting paragraph here, with **bold** or *italic* for emphasis.
+
+## Subheading
+
+Elaborate on your points here. Use bullets for clarity:
+- Point one
+- Point two
+- Point three
+
+![alt text](https://images.minhazesiraz.com)`}
+                     className="block w-full px-4 py-2 text-gray-700 border border-gray-200 rounded-xs dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-blue-300 focus:outline-none"
+                  ></textarea>
+                  {state?.errors?.content && (
+                     <p className="mt-1 text-sm text-red-500">
+                        {state.errors.content}
+                     </p>
+                  )}
+               </div>
+
                {/* Tags */}
                <div>
                   <label
                      htmlFor="tags"
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
                   >
-                     Separate Categories with Commas
+                     Separate Categories with Commas{" "}
+                     <span className="text-red-500">*</span>
                   </label>
                   <input
                      type="text"
@@ -158,7 +200,7 @@ export default function ReviseArticleComps({ article }) {
                         htmlFor="image"
                         className="block text-sm text-gray-500 dark:text-gray-300 mt-6"
                      >
-                        Featured Image
+                        Upload Thumbnail <span className="text-red-500">*</span>
                      </label>
 
                      <input

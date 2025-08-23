@@ -69,15 +69,15 @@ export default function CreateArticleComps() {
                      htmlFor="descriptions"
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
                   >
-                     Specs <span className="text-red-500">*</span>
+                     Desc <span className="text-red-500">*</span>
                   </label>
                   <textarea
                      id="descriptions"
                      name="descriptions"
                      required
-                     minLength={100}
-                     rows={8}
-                     placeholder="Begin drafting your article here — at least 100 characters required."
+                     minLength={50}
+                     rows={6}
+                     placeholder="Begin drafting your article here — at least 50 characters required."
                      className="block w-full px-4 py-2 text-gray-700 border border-gray-200 rounded-xs dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring"
                   ></textarea>
                   {/* display server-side validation error for description */}
@@ -101,13 +101,20 @@ export default function CreateArticleComps() {
                <InlineImageUploader textareaRef={contentRef} />
                {/* </div> */}
 
-               <textarea
-                  id="content"
-                  name="content"
-                  required
-                  rows={14}
-                  ref={contentRef}
-                  placeholder={`Start writing your posts. For example:
+               <div>
+                  <label
+                     htmlFor="content"
+                     className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
+                  >
+                     Contents <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                     id="content"
+                     name="content"
+                     required
+                     rows={18}
+                     ref={contentRef}
+                     placeholder={`Start writing your posts. For example:
 
 # Heading
 
@@ -121,13 +128,14 @@ Elaborate on your points here. Use bullets for clarity:
 - Point three
 
 ![alt text](https://images.minhazesiraz.com)`}
-                  className="block w-full px-4 py-2 text-gray-700 border border-gray-200 rounded-xs dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-blue-300 focus:outline-none"
-               ></textarea>
-               {state?.errors?.content && (
-                  <p className="mt-1 text-sm text-red-500">
-                     {state.errors.content}
-                  </p>
-               )}
+                     className="block w-full px-4 py-2 text-gray-700 border border-gray-200 rounded-xs dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-blue-300 focus:outline-none"
+                  ></textarea>
+                  {state?.errors?.content && (
+                     <p className="mt-1 text-sm text-red-500">
+                        {state.errors.content}
+                     </p>
+                  )}
+               </div>
                {/* Markdown/MDX Content will be added above */}
 
                <div>
@@ -136,6 +144,7 @@ Elaborate on your points here. Use bullets for clarity:
                      className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2"
                   >
                      Separate Categories with Commas
+                     <span className="text-red-500">*</span>
                   </label>
                   <input
                      type="text"
@@ -152,7 +161,7 @@ Elaborate on your points here. Use bullets for clarity:
                      htmlFor="image"
                      className="block text-sm text-gray-500 dark:text-gray-300 mt-6"
                   >
-                     Featured Image
+                     Upload Thumbnail <span className="text-red-500">*</span>
                   </label>
 
                   <input
