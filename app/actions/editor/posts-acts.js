@@ -317,6 +317,7 @@ export async function updatePosts(_id, prevState, formData) {
 
    const titles = formData.get("titles");
    const descriptions = formData.get("descriptions");
+   const content = formData.get("content");
    const tagsString = formData.get("tags");
    const thumbnailFile = formData.get("thumbnail");
    const published = formData.get("published") === "on";
@@ -398,6 +399,7 @@ export async function updatePosts(_id, prevState, formData) {
          {
             titles,
             descriptions,
+            content,
             tags,
             published,
             thumbnail: thumbnailUrl, // Use the (newly uploaded or existing) URL
