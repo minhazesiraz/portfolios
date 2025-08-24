@@ -121,7 +121,7 @@ export default function InformComps() {
                </div> */}
             </div>
             <div>
-               <h2 className="pb-3">Reach Out</h2>
+               <h2 className="pb-3">Stay Connected</h2>
                <div className="flex justify-center lg:justify-start items-center gap-4 mb-6">
                   {viaLinks.map(({ logos, href, aria_label }, i) => (
                      <Link

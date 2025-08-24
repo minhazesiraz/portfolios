@@ -128,10 +128,11 @@ export default function WhoIAmComps() {
                   <div className="space-y-4">
                      <p
                         // className="text-lg font-medium text-pretty text-gray-600 sm:text-xl/8"
-                        className="text-gray-500 dark:text-gray-300 text-xl tracking-tight"
+                        className="text-gray-600 dark:text-gray-600 text-xl tracking-tight"
+                        // className="mx-auto my-6 max-w-2xl text-center text-lg font-medium text-pretty text-gray-600 sm:text-xl/8"
                      >
                         I’m{" "}
-                        <span className="text-blue-500 font-semibold">
+                        <span className="text-blue-400 font-semibold">
                            Minhaz E Siraz
                         </span>{" "}
                         — a{" "}
@@ -143,35 +144,35 @@ export default function WhoIAmComps() {
                      </p>
                      <h3
                         // className="my-3 text-2xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl"
-                        className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
+                        className="text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-300"
                      >
                         Behind the Scenes
                      </h3>
                      <p
                         // className="text-lg font-medium text-pretty text-gray-600 sm:text-xl/8"
-                        className="text-gray-500 dark:text-gray-300 text-xl"
+                        className="text-gray-600 dark:text-gray-600 text-xl"
                      >
                         Since 2020, I have been dedicated to mastering the art
                         of merging design and functionality through development.
                         Over the years, I’ve built everything from dynamic blogs
                         to scalable SaaS platforms using{" "}
-                        <span className="font-semibold text-blue-500">
+                        <span className="font-semibold text-blue-400">
                            React.js
                         </span>
                         ,{" "}
-                        <span className="font-semibold text-blue-500">
+                        <span className="font-semibold text-blue-400">
                            Next.js
                         </span>
                         ,{" "}
-                        <span className="font-semibold text-blue-500">
+                        <span className="font-semibold text-blue-400">
                            Express.js
                         </span>
                         ,{" "}
-                        <span className="font-semibold text-blue-500">
+                        <span className="font-semibold text-blue-400">
                            Node.js
                         </span>{" "}
                         and{" "}
-                        <span className="font-semibold text-blue-500">
+                        <span className="font-semibold text-blue-400">
                            MongoDB
                         </span>
                         —always prioritizing performance, usability, and clean
@@ -281,13 +282,13 @@ export default function WhoIAmComps() {
                   <div className="flex justify-center gap-2 mt-6">
                      <Link
                         href="/hire-me"
-                        className="inline-block px-4 py-2 text-white font-medium border border-blue-600 rounded-md hover:bg-blue-600 transition-colors duration-300 shadow-lg"
+                        className="inline-block px-4 py-2 text-gray-900 dark:text-white font-medium border border-blue-600 rounded-md hover:bg-blue-600 transition-colors duration-300"
                      >
                         Schedule a Meeting
                      </Link>
                      <Link
                         href="/services"
-                        className="px-8 py-2 text-blue-500 hover:text-blue-600 font-medium rounded-md transition-colors duration-300 shadow-lg hidden md:inline-block"
+                        className="px-8 py-2 text-blue-500 hover:text-blue-600 font-medium rounded-md transition-colors duration-300 hidden md:inline-block"
                      >
                         Learn more →
                      </Link>

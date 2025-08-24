@@ -93,7 +93,7 @@ export default function TechnologiesIWorkWithComps() {
          <div className="max-w-6xl mx-auto grid gap-12 md:grid-cols-3">
             {categories.map((category) => (
                <div key={category}>
-                  <h3 className="text-xl font-semibold mb-6 text-gray-800 dark:text-gray-200">
+                  <h3 className="text-xl font-semibold mb-6 text-gray-600 dark:text-gray-200">
                      {category}
                   </h3>
                   <div className="grid grid-cols-1 gap-4">
@@ -102,12 +102,12 @@ export default function TechnologiesIWorkWithComps() {
                         .map((skill) => (
                            <div
                               key={skill.name}
-                              className="flex items-center gap-3 px-3 py-1.5 border border-gray-400 dark:border-gray-700 rounded-md shadow hover:shadow-lg transition uppercase"
+                              className="flex items-center gap-3 px-3 py-1.5 border border-gray-400 dark:border-gray-700 rounded-md shadow hover:shadow-lg transition"
                            >
                               <span className="text-2xl text-blue-500">
                                  {skill.icon}
                               </span>
-                              <span className="font-medium text-gray-800 dark:text-gray-100">
+                              <span className="font-medium text-gray-600 dark:text-gray-200">
                                  {skill.name}
                               </span>
                            </div>

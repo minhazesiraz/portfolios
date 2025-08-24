@@ -67,7 +67,7 @@ export default function ModernResumeComps({ fileUrl, fileName }) {
 
    const buttonText = () => {
       if (isDone) {
-         return "Done!";
+         return "Ready to Use!";
       }
       if (downloading) {
          return `${Math.round(progress)}%`;
@@ -108,7 +108,7 @@ export default function ModernResumeComps({ fileUrl, fileName }) {
                <button
                   onClick={handleDownload}
                   disabled={downloading || isDone}
-                  className={`relative w-full flex items-center justify-center gap-2 py-1.5 rounded-md font-semibold text-white shadow-md overflow-hidden transition-colors duration-300 cursor-pointer uppercase ${getButtonStyle()} disabled:opacity-60 disabled:cursor-not-allowed`}
+                  className={`relative w-full flex items-center gap-2 py-1.5 px-3 rounded-md font-semibold text-white shadow-md overflow-hidden transition-colors duration-300 cursor-pointer tracking-widest ${getButtonStyle()} disabled:opacity-60 disabled:cursor-not-allowed`}
                >
                   {/* Progress overlay */}
                   <div
