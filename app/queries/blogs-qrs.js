@@ -177,7 +177,7 @@ export async function getPostsBySlug(slug) {
 
    //  { slug, published: true }
    const posts = await Blog.findOne({ slug })
-      .populate("author", "name email picture")
+      .populate("author", "name email role picture")
       .lean();
 
    console.log("getPostsBySlug func:", posts);
@@ -197,6 +197,7 @@ export async function getPostsBySlug(slug) {
       author: {
          name: posts.author.name || "Unnamed",
          email: posts.author.email || "minhazesiraz@gmail.com",
+         role: posts.author.role || "Moderator",
          picture: posts.author.picture || null
       }
       // createdAt: posts.createdAt.toISOString(),
@@ -204,7 +205,7 @@ export async function getPostsBySlug(slug) {
    };
 }
 
-export async function getRelevantBlogsByTags({
+export async function getRelatedPostsByTags({
    tags = [],
    excludeSlug,
    limit = 3
@@ -215,6 +216,7 @@ export async function getRelevantBlogsByTags({
       slug: { $ne: excludeSlug }, // exclude the current blog
       tags: { $in: tags }
    })
+      .populate("author", "name email role picture")
       .sort({ createdAt: -1 })
       .limit(limit)
       .lean();

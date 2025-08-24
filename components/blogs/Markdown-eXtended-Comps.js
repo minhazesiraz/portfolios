@@ -85,7 +85,7 @@ const components = {
    BrComps
 };
 
-export default async function Mdx({ source }) {
+export default async function Markdown_eXtended_Comps({ source }) {
    const { content } = await compileMDX({
       source,
       options: mdxOptions,

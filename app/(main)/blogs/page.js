@@ -41,8 +41,8 @@ export default async function Blogs({ searchParams }) {
       <div className="space-y-6 py-16 lg:py-20 px-6">
          {/* <SearchComps search={search} /> */}
          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {blogs.map((blog) => (
-               <CardOfBlogs key={blog._id} blog={blog} />
+            {blogs.map((blogs) => (
+               <CardOfBlogs key={blogs._id} blogs={blogs} />
             ))}
          </div>
          <PagingComps

@@ -1,7 +1,4 @@
-import {
-   getPostsBySlug,
-   getRelevantBlogsByTags
-} from "@/app/queries/blogs-qrs";
+import { getPostsBySlug, getRelatedPostsByTags } from "@/app/queries/blogs-qrs";
 import CardOfSlugComps from "@/components/blogs/card-of-slug-comps";
 import { notFound } from "next/navigation";
 
@@ -126,10 +123,10 @@ export default async function DetailsPage({ params }) {
 
    if (!posts) return notFound();
 
-   const relatedBlogs = await getRelevantBlogsByTags({
+   const related_posts = await getRelatedPostsByTags({
       tags: posts.tags,
       excludeSlug: posts.slug,
-      limit: 3
+      limit: 5
    });
 
    return (
@@ -169,7 +166,7 @@ export default async function DetailsPage({ params }) {
       <>
          <CardOfSlugComps
             posts={posts}
-            relevant_blogs={relatedBlogs}
+            related_posts={related_posts}
             slug={slug}
          />
       </>
