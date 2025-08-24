@@ -46,18 +46,20 @@
 // }
 
 // components/blogs/Mdx.jsx
+import BrComps from "@/components/br-comps";
 import CodeCopierComps from "@/components/code-copier-comps";
 import { compileMDX } from "next-mdx-remote/rsc";
 import Image from "next/image";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
+import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 
 const mdxOptions = {
    parseFrontmatter: false,
    mdxOptions: {
-      remarkPlugins: [remarkGfm],
+      remarkPlugins: [remarkGfm, remarkBreaks],
       rehypePlugins: [
          rehypeSlug,
          [rehypeAutolinkHeadings, { behavior: "wrap" }],
@@ -79,7 +81,8 @@ const components = {
       />
    ),
    pre: (props) => <pre className="my-4 overflow-auto rounded-lg" {...props} />,
-   CodeCopierComps // Use CodeCopierComps for code blocks
+   CodeCopierComps, // Use CodeCopierComps for code blocks
+   BrComps
 };
 
 export default async function Mdx({ source }) {
