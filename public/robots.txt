@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://minhazesiraz.com
+
+# Sitemaps
+Sitemap: https://minhazesiraz.com/sitemap.xml

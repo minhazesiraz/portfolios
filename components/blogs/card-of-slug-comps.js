@@ -134,6 +134,13 @@ const CardOfSlugComps = ({ posts, related_posts, slug }) => {
                   </h3>
                   {related_posts.map((posts, i) => (
                      <div key={i} className="mb-6">
+                        <Image
+                           src={posts.thumbnail}
+                           alt={posts.titles}
+                           width={400}
+                           height={250}
+                           className="w-full h-40 object-cover rounded-md mb-4"
+                        />
                         <Link
                            href={`${posts.slug}`}
                            className="text-blue-500 capitalize hover:underline hover:text-blue-700 font-semibold"

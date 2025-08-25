@@ -116,7 +116,7 @@ export async function generateMetadata({ params }) {
    };
 }
 
-export default async function DetailsPage({ params }) {
+export default async function Details({ params }) {
    const { slug } = await params;
 
    const posts = await getPostsBySlug(slug);

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url><loc>https://minhazesiraz.com/about-me</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://minhazesiraz.com/hire-me</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://minhazesiraz.com/works</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/how-to-start-with-javascript</loc><lastmod>2025-08-25T12:49:12.627Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/mastering-mongodb-aggregation</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/tips-for-writing-clean-code</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/understanding-restful-apis</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/why-learn-nextjs-in-2025</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/deploying-mern-stack-on-vercel</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/seo-best-practices-for-blogs</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/introduction-to-typescript</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/top-vscode-extensions</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/environment-variables-nodejs</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/getting-started-with-tailwind</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/server-side-rendering-nextjs</loc><lastmod>2025-08-25T12:49:12.628Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/what-is-lorem-ipsum</loc><lastmod>2025-07-15T15:12:39.181Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/why-do-we-use-it</loc><lastmod>2025-07-28T19:34:16.612Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/-</loc><lastmod>2025-08-22T09:30:42.876Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/hello-world</loc><lastmod>2025-08-22T19:25:52.420Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/getting-started-with-nextjs-mdx</loc><lastmod>2025-08-23T18:08:01.636Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://minhazesiraz.com/blogs/advantages-of-object-oriented-programming-and-why-you-should-learn-it</loc><lastmod>2025-08-24T23:21:58.271Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>
