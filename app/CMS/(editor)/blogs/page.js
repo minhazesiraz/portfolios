@@ -4,6 +4,7 @@
 import Link from "next/link"; // For navigation to edit page and pagination
 // Assuming this path is correct and it exports `formattedDateWithRelativeTime`
 import { getCMSBlogs } from "@/app/queries/blogs-qrs"; // Changed import to getCMSBlogs (assuming blogs-qrs is now blog-queries)
+import DeletePostsComps from "@/components/blogs/delete-posts-comps";
 import Image from "next/image";
 // Removed: import Image from "next/image"; // Replaced with standard <img> tag
 
@@ -409,9 +410,9 @@ const BlogManagementTable = async ({ searchParams }) => {
                                     </span>
                                     <span>REVISE</span>
                                  </Link>
-                                 <button className="inline-flex h-8 items-center justify-center gap-2 justify-self-center whitespace-nowrap bg-red-500 px-4 text-xs font-medium tracking-wide text-white transition duration-300 hover:bg-red-600 focus:bg-red-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-red-300 disabled:bg-red-300 disabled:shadow-none cursor-pointer">
+                                 {/* <button className="inline-flex h-8 items-center justify-center gap-2 justify-self-center whitespace-nowrap bg-red-500 px-4 text-xs font-medium tracking-wide text-white transition duration-300 hover:bg-red-600 focus:bg-red-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-red-300 disabled:bg-red-300 disabled:shadow-none cursor-pointer">
                                     <span className="relative only:-mx-6 text-sm">
-                                       {/* <svg
+                                       <svg
                                           xmlns="http://www.w3.org/2000/svg"
                                           className="h-4 w-4"
                                           viewBox="0 0 20 20"
@@ -421,15 +422,16 @@ const BlogManagementTable = async ({ searchParams }) => {
                                        >
                                           <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                                           <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                                       </svg> */}
-                                       {/* <span className="absolute -right-0.5 -top-0.5 rounded-full bg-pink-500 p-1">
+                                       </svg>
+                                       <span className="absolute -right-0.5 -top-0.5 rounded-full bg-pink-500 p-1">
                                           <span className="sr-only">
                                              8 new emails
                                           </span>
-                                       </span> */}
+                                       </span>
                                     </span>
                                     <span>DELETE</span>
-                                 </button>
+                                 </button> */}
+                                 <DeletePostsComps slug={slug} />
                               </div>
                            </td>
                         </tr>
