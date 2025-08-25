@@ -3,20 +3,6 @@ const nextConfig = {
    //  experimental: {
    //     instrumentationHook: true
    //  },
-   async redirects() {
-      return [
-         {
-            source: "/about",
-            destination: "/about-me",
-            permanent: true // 308 redirect
-         },
-         {
-            source: "/hire",
-            destination: "/hire-me",
-            permanent: true
-         }
-      ];
-   },
    images: {
       remotePatterns: [
          {
