@@ -4,7 +4,7 @@ import { FaDiscord, FaSnapchat } from "react-icons/fa6";
 import { FiGithub } from "react-icons/fi";
 import { TfiFacebook, TfiLinkedin } from "react-icons/tfi";
 
-export default function Footers() {
+export default function FootersComps() {
    const viaLinks = [
       {
          logos: <TfiLinkedin />,
@@ -45,7 +45,7 @@ export default function Footers() {
 
    return (
       <>
-         <footer className="flex justify-center px-4 text-gray-800 bg-white dark:text-white dark:bg-gray-900 shadow-[0_-1px_3px_0_rgba(0,0,0,0.1)]">
+         <footer className="flex justify-center px-4 text-gray-800 border-t border-white/30 dark:border-gray-900/30 bg-white/30 dark:text-white dark:bg-gray-900/30 backdrop-blur-md shadow-[0_-1px_3px_0_rgba(0,0,0,0.1)]">
             <div className="container px-6 py-6">
                <h1 className="text-lg font-bold text-center lg:text-2xl">
                   Join 31,000+ others and never miss <br /> out on new tips,

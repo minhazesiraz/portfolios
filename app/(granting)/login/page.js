@@ -1,4 +1,4 @@
-import LoginComps from "@/components/granting/LoginComps";
+import LoginComps from "@/components/granting/login-comps";
 
 export const metadata = {
    title: "Log in or sign up - Minhaz E Siraz",

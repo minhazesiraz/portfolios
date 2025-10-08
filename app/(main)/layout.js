@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import Footers from "@/components/footers-comps";
+import FootersComps from "@/components/footers-comps";
 import AvatarComps from "@/components/menus/avatar-comps";
 import HorizontalTravelingComps from "@/components/menus/horizontal-traveling-comps";
 import LogoutComps from "@/components/menus/logout-comps";
@@ -17,7 +17,7 @@ export default async function PrincipalLayout({ children }) {
             session={session}
          />
          <main className="container mx-auto">{children}</main>
-         <Footers />
+         <FootersComps />
       </>
    );
 }

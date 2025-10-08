@@ -46,7 +46,7 @@ export default function LoginComps() {
    return (
       <>
          {/* Desktop Layout (md and above) */}
-         <div className="hidden md:flex h-screen w-full bg-[url('/analytics.jpg')] bg-cover bg-center bg-fixed relative">
+         <div className="hidden md:flex min-h-screen w-full bg-[url('/analytics.jpg')] bg-cover bg-center bg-fixed relative">
             {/* Overlay */}
             <div className="absolute inset-0 bg-black/40" />
 
@@ -70,17 +70,18 @@ export default function LoginComps() {
                {/* Login Form */}
                <form
                   onSubmit={onSubmit}
-                  className="w-full max-w-sm bg-white opacity-85 text-black rounded-lg shadow-lg p-6"
+                  // className="w-full max-w-sm bg-white opacity-85 text-black rounded-lg shadow-lg p-6"
+                  className="w-full max-w-sm bg-white/30 backdrop-blur-sm text-white rounded-lg shadow-lg p-6"
                >
-                  <h2 className="text-2xl font-semibold mb-4 text-green-800 font-serif">
+                  <h2 className="text-2xl font-semibold mb-4 text-white font-serif">
                      Log in to your account
                   </h2>
 
                   <OnlinePlatforms name="Log in" />
 
                   <div className="relative flex items-center my-6">
-                     <div className="flex-grow border-t border-gray-300" />
-                     <span className="px-3 text-sm text-gray-700">
+                     <div className="flex-grow border-t border-gray-400" />
+                     <span className="px-3 text-sm text-gray-200">
                         Or with email and password
                      </span>
                      <div className="flex-grow border-t border-gray-300" />
@@ -93,7 +94,7 @@ export default function LoginComps() {
                         type="email"
                         name="email"
                         placeholder="Your email"
-                        className="peer h-12 w-full rounded border border-gray-300 px-4 text-slate-500 placeholder-transparent outline-none focus:border-emerald-500"
+                        className="peer h-12 w-full rounded border border-gray-400 bg-transparent px-4 text-white placeholder-transparent outline-none focus:border-emerald-500"
                         // onChange={(e) => setEmail(e.target.value)}
                         onChange={(e) => {
                            setEmail(e.target.value);
@@ -102,7 +103,7 @@ export default function LoginComps() {
                      />
                      <label
                         htmlFor="email-desktop"
-                        className="absolute left-2 -top-2 z-[1] px-2 text-xs text-slate-400 bg-white peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-2 peer-focus:text-xs peer-focus:text-emerald-500"
+                        className="absolute left-2 -top-4 z-[1] px-2 text-xs text-gray-300 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-focus:-top-4 peer-focus:text-xs peer-focus:text-emerald-500"
                      >
                         Email address
                      </label>
@@ -114,7 +115,7 @@ export default function LoginComps() {
                         type={showPassword ? "text" : "password"}
                         name="password"
                         placeholder="your password"
-                        className="peer relative h-12 w-full rounded border border-gray-300 px-4 pr-12 text-slate-500 placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
+                        className="peer relative h-12 w-full rounded border border-gray-400 bg-transparent px-4 pr-12 text-white placeholder-transparent outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400"
                         // onChange={(e) => setPassword(e.target.value)}
                         onChange={(e) => {
                            setPassword(e.target.value);
@@ -123,7 +124,7 @@ export default function LoginComps() {
                      />
                      <label
                         htmlFor="password-desktop"
-                        className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-slate-400 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-white before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
+                        className="absolute left-2 -top-2 z-[1] cursor-text px-2 text-xs text-gray-300 transition-all before:absolute before:top-0 before:left-0 before:z-[-1] before:block before:h-full before:w-full before:bg-gray-900/10 before:transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-autofill:-top-2 peer-required:after:text-pink-500 peer-required:after:content-['\00a0*'] peer-invalid:text-pink-500 peer-focus:-top-2 peer-focus:cursor-default peer-focus:text-xs peer-focus:text-emerald-500 peer-invalid:peer-focus:text-pink-500 peer-disabled:cursor-not-allowed peer-disabled:text-slate-400 peer-disabled:before:bg-transparent"
                      >
                         Password
                      </label>
@@ -131,7 +132,7 @@ export default function LoginComps() {
                         <svg
                            onClick={() => setShowPassword(!showPassword)}
                            xmlns="http://www.w3.org/2000/svg"
-                           className="absolute top-3 right-4 h-6 w-6 cursor-pointer stroke-slate-400 peer-disabled:cursor-not-allowed"
+                           className="absolute top-3 right-4 h-6 w-6 cursor-pointer stroke-gray-400 peer-disabled:cursor-not-allowed"
                            fill="none"
                            viewBox="0 0 24 24"
                            stroke="currentColor"
@@ -156,7 +157,7 @@ export default function LoginComps() {
                         <svg
                            onClick={() => setShowPassword(!showPassword)}
                            xmlns="http://www.w3.org/2000/svg"
-                           className="absolute top-3 right-4 h-6 w-6 cursor-pointer stroke-slate-400 peer-disabled:cursor-not-allowed"
+                           className="absolute top-3 right-4 h-6 w-6 cursor-pointer stroke-gray-400 peer-disabled:cursor-not-allowed"
                            fill="none"
                            viewBox="0 0 24 24"
                            stroke="currentColor"
@@ -177,7 +178,7 @@ export default function LoginComps() {
                      )}
                   </div>
 
-                  <div className="flex justify-end text-blue-600 mb-4">
+                  <div className="flex justify-end text-blue-400 hover:text-blue-300 mb-4">
                      <Link href="/accounts/forgot-password">
                         Forgot Password?
                      </Link>
@@ -185,7 +186,7 @@ export default function LoginComps() {
 
                   {/* Error Message Display */}
                   {error && (
-                     <div className="text-red-600 text-sm text-center mb-4">
+                     <div className="text-red-400 text-sm text-center mb-4">
                         {error}
                      </div>
                   )}
@@ -197,8 +198,8 @@ export default function LoginComps() {
                         disabled={isDisabled || loading}
                         className={`w-full py-2 rounded font-semibold transition-all duration-300 ${
                            isDisabled || loading
-                              ? "bg-gradient-to-r from-gray-200 to-gray-400 text-gray-500 cursor-not-allowed"
-                              : "text-white bg-gradient-to-r from-green-600 to-green-800 hover:from-green-700 hover:to-green-900 cursor-pointer"
+                              ? "bg-gray-400/50 text-gray-300 cursor-not-allowed"
+                              : "text-white bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 cursor-pointer"
                         }`}
                      >
                         {loading ? (
@@ -211,11 +212,11 @@ export default function LoginComps() {
                      </button>
                   </div>
 
-                  <div className="mt-4 text-sm text-center text-gray-600">
+                  <div className="mt-4 text-sm text-center text-gray-300">
                      Don&apos;t have an account?{" "}
                      <Link
                         href="/register"
-                        className="text-blue-600 hover:underline"
+                        className="text-blue-400 hover:underline"
                      >
                         Register here
                      </Link>
@@ -225,8 +226,8 @@ export default function LoginComps() {
          </div>
 
          {/* 📱 Mobile Layout (below md) */}
-         <div className="md:hidden flex items-center justify-center h-screen w-full bg-white text-black p-2">
-            <div className="w-full max-w-md p-2 flex flex-col items-center justify-around h-screen">
+         <div className="md:hidden flex items-center justify-center min-h-screen w-full bg-white text-black p-2">
+            <div className="w-full max-w-md p-2 flex flex-col items-center justify-around min-h-screen">
                <form onSubmit={onSubmit} className="w-full max-w-sm">
                   <h2 className="text-2xl font-semibold mb-4 text-green-800 font-serif">
                      Log in to your account
@@ -352,8 +353,8 @@ export default function LoginComps() {
                      disabled={isDisabled || loading}
                      className={`w-full py-2 rounded font-semibold transition-all duration-300 ${
                         isDisabled || loading
-                           ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-                           : "bg-green-700 text-white hover:bg-green-800"
+                           ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                           : "bg-blue-700 text-white hover:bg-blue-800"
                      }`}
                   >
                      {/* {loading ? "Logging in..." : "Log in"} */}

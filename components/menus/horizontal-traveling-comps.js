@@ -122,7 +122,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
 
    useEffect(() => {
       const handleScroll = () => {
-         const isMobile = window.innerWidth < 768;
+         const isMobile = window.innerWidth < 1024;
 
          if (!isMobile) {
             setVisible(true); // Always show header on desktop
@@ -160,9 +160,9 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          <header
             className={`fixed group top-0 left-0 z-50 w-full transition-transform duration-300 ${
                visible ? "translate-y-0" : "-translate-y-full"
-            } bg-white dark:bg-gray-900 shadow`}
+            } bg-white border-b border-white/30 dark:border-gray-900/30 backdrop-blur-md dark:bg-gray-900/30 shadow`}
          >
-            <nav className="container mx-auto flex items-center justify-between px-6 py-2.5">
+            <nav className="container mx-auto flex items-center justify-between h-14 md:h-16 lg:h-18 text-sm md:text-base lg:text-lg px-6 py-2.5">
                {/* Logo */}
                <Link
                   href="/"
@@ -172,7 +172,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                </Link>
 
                {/* Desktop Menu */}
-               <div className="hidden md:flex items-center space-x-6">
+               <div className="hidden lg:flex items-center space-x-6">
                   {horizontalLinks.map(({ name, href, children }, i) => (
                      <div key={i}>
                         {!children ? (
@@ -180,7 +180,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                               href={href}
                               className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 ${
                                  pathname === href
-                                    ? "text-blue-500 dark:text-blue-400"
+                                    ? "text-blue-500 dark:text-blue-400 underline underline-offset-6 decoration-blue-500 decoration-2"
                                     : "text-gray-700 dark:text-gray-200"
                               }`}
                            >
@@ -247,7 +247,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                </div>
 
                {/* Mobile menu button */}
-               <div className="md:hidden flex items-center gap-3">
+               <div className="lg:hidden flex items-center gap-3">
                   {/* Search Icon */}
                   {isBlogsPage && (
                      <button
@@ -295,7 +295,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                      }}
                      aria-expanded={isOpen}
                      aria-label="Toggle navigation"
-                     className="relative z-40 order-10 block w-8 self-center md:hidden"
+                     className="relative z-40 order-10 block w-8 self-center lg:hidden"
                   >
                      <div className="absolute left-1/2 top-1/2 w-6 -translate-x-1/2 -translate-y-1/2 transform">
                         <span
@@ -355,7 +355,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                </div> */}
             </nav>
             {isBlogsPage && isSearchOpen && (
-               <div className="fixed w-screen md:hidden px-6 py-2 bg-white dark:bg-gray-900 shadow">
+               <div className="fixed w-screen lg:hidden px-6 py-2 bg-white dark:bg-gray-900 shadow">
                   <SearchComps search={currentSearchQuery} />
                </div>
             )}
@@ -364,7 +364,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          {/* Mobile Menu */}
 
          <aside
-            className={`fixed top-0 left-0 z-40 h-full w-64 px-5 pt-14 overflow-y-auto bg-white dark:bg-gray-900 shadow transform transition-transform duration-300 ease-in-out md:hidden ${
+            className={`fixed top-0 left-0 z-40 h-full w-64 px-5 pt-16 md:pt-18 lg:pt-20 overflow-y-auto bg-white/30 dark:bg-gray-900/30 backdrop-blur-md shadow transform transition-transform duration-300 ease-in-out lg:hidden ${
                isOpen ? "translate-x-0" : "-translate-x-full"
             }`}
          >
@@ -545,7 +545,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          {/* Backdrop */}
          {isOpen && (
             <div
-               className="fixed inset-0 bg-black/50 z-30 md:hidden"
+               className="fixed inset-0 bg-black/60 z-30 lg:hidden"
                onClick={() => setIsOpen(false)}
             />
          )}

@@ -26,7 +26,7 @@ export default function DeletePostsComps({ slug }) {
          disabled={isPending}
          className="inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap bg-red-500 px-4 text-xs font-medium tracking-wide text-white transition duration-300 hover:bg-red-600 focus:bg-red-700 disabled:opacity-50 rounded cursor-pointer"
       >
-         {isPending ? "Deleting..." : "DELETE"}
+         {isPending ? "DELETING..." : "DELETE"}
       </button>
    );
 }
