@@ -160,65 +160,84 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          <header
             className={`fixed group top-0 left-0 z-50 w-full transition-transform duration-300 ${
                visible ? "translate-y-0" : "-translate-y-full"
-            } bg-white border-b border-white/30 dark:border-gray-900/30 backdrop-blur-md dark:bg-gray-900/30 shadow`}
+            } bg-white/30 dark:bg-gray-900/30 backdrop-blur-md shadow border-b border-gray-200 dark:border-gray-700`}
          >
-            <nav className="container mx-auto flex items-center justify-between h-14 md:h-16 lg:h-18 text-sm md:text-base lg:text-lg px-6 py-2.5">
+            <nav className="container mx-auto flex items-center justify-between h-14 md:h-16 lg:h-18 px-6 py-2.5">
                {/* Logo */}
                <Link
                   href="/"
-                  className="text-xl font-bold text-gray-800 dark:text-white"
+                  className="text-2xl font-bold text-gray-800 dark:text-white"
                >
                   Minhaz E Siraz
                </Link>
 
                {/* Desktop Menu */}
                <div className="hidden lg:flex items-center space-x-6">
-                  {horizontalLinks.map(({ name, href, children }, i) => (
-                     <div key={i}>
-                        {!children ? (
-                           <Link
-                              href={href}
-                              className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 ${
-                                 pathname === href
-                                    ? "text-blue-500 dark:text-blue-400 underline underline-offset-6 decoration-blue-500 decoration-2"
-                                    : "text-gray-700 dark:text-gray-200"
-                              }`}
-                           >
-                              {name}
-                           </Link>
-                        ) : (
-                           // ✅ Wrap both button and FlyoutMenus inside the same hoverable container
+                  {horizontalLinks.map(({ name, href, children, idol }, i) => {
+                     if (name === "Schedule a Meeting") {
+                        return (
                            <div
-                              onMouseEnter={() => setServiceOpen(true)}
-                              onMouseLeave={() => setServiceOpen(false)}
+                              key={i}
+                              className="rounded-xs bg-gradient-to-br from-purple-500 to-blue-500 p-0.5"
                            >
-                              <button
-                                 className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer ${
+                              <Link
+                                 href={href}
+                                 className="flex h-full w-full items-center justify-center rounded-xs bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition-colors hover:bg-transparent hover:text-white dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-transparent"
+                              >
+                                 <span>{name}</span>
+                              </Link>
+                           </div>
+                        );
+                     }
+                     return (
+                        <div key={i}>
+                           {!children ? (
+                              <Link
+                                 href={href}
+                                 className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 text-base ${
                                     pathname === href
                                        ? "text-blue-500 dark:text-blue-400"
                                        : "text-gray-700 dark:text-gray-200"
                                  }`}
                               >
-                                 {name}
-                              </button>
+                                 {" "}
+                                 {name}{" "}
+                              </Link>
+                           ) : (
+                              <div
+                                 onMouseEnter={() => setServiceOpen(true)}
+                                 onMouseLeave={() => setServiceOpen(false)}
+                              >
+                                 <button
+                                    className={`transition-colors duration-300 transform hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer ${
+                                       pathname === href
+                                          ? "text-blue-500 dark:text-blue-400"
+                                          : "text-gray-700 dark:text-gray-200"
+                                    }`}
+                                 >
+                                    {name}
+                                 </button>
 
-                              {serviceOpen && (
-                                 <div className="absolute w-screen -left-2.5 z-50">
-                                    <div className="bg-white dark:bg-gray-900 shadow">
-                                       <FlyoutMenusComps
-                                          items={children}
-                                          onClick={() => setServiceOpen(false)}
-                                       />
+                                 {serviceOpen && (
+                                    <div className="absolute w-screen -left-2.5 z-50">
+                                       <div className="bg-white dark:bg-gray-900 shadow">
+                                          <FlyoutMenusComps
+                                             items={children}
+                                             onClick={() =>
+                                                setServiceOpen(false)
+                                             }
+                                          />
+                                       </div>
                                     </div>
-                                 </div>
-                              )}
-                           </div>
-                        )}
-                     </div>
-                  ))}
+                                 )}
+                              </div>
+                           )}
+                        </div>
+                     );
+                  })}
 
                   {/* <span className="w-px h-6 bg-white"></span> */}
-                  <span className="h-[1.75rem] w-px bg-gray-400 dark:bg-gray-700"></span>
+                  <span className="h-9 w-px bg-gray-400 dark:bg-gray-700"></span>
 
                   {/* Conditional Search Box for Desktop */}
                   {isBlogsPage && (
@@ -401,22 +420,42 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                            <hr className="border-gray-200 dark:border-gray-600 mx-1.5" />
                         </>
                      )}
-                     {horizontalLinks.map(({ name, href, idol }, i) => (
-                        <Link
-                           key={i}
-                           href={href}
-                           onClick={() => setIsOpen(false)}
-                           className={`flex items-center px-3 transition-colors duration-300 transform rounded-lg hover:text-blue-500 dark:hover:text-blue-400 ${
-                              pathname === href
-                                 ? "text-blue-500 dark:text-blue-400"
-                                 : "text-gray-600 dark:text-gray-200"
-                           }`}
-                        >
-                           <span className="w-5 h-5">{idol}</span>
-
-                           <span className="mx-2">{name}</span>
-                        </Link>
-                     ))}
+                     {horizontalLinks.map(({ name, href, idol }, i) => {
+                        if (name === "Schedule a Meeting") {
+                           return (
+                              <div
+                                 key={i}
+                                 className="my-1 rounded-xs bg-gradient-to-r from-purple-500 to-blue-500 p-0.5"
+                              >
+                                 <Link
+                                    href={href}
+                                    onClick={() => setIsOpen(false)}
+                                    className="flex h-full w-full rounded-xs bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition-colors hover:bg-transparent hover:text-white dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-transparent"
+                                 >
+                                    {/* {idol}
+                                    <span>{name}</span> */}
+                                    <span className="w-5 h-5">{idol}</span>
+                                    <span className="mx-2">{name}</span>
+                                 </Link>
+                              </div>
+                           );
+                        }
+                        return (
+                           <Link
+                              key={i}
+                              href={href}
+                              onClick={() => setIsOpen(false)}
+                              className={`flex items-center px-3 transition-colors duration-300 transform rounded-lg hover:text-blue-500 dark:hover:text-blue-400 ${
+                                 pathname === href
+                                    ? "text-blue-500 dark:text-blue-400"
+                                    : "text-gray-600 dark:text-gray-200"
+                              }`}
+                           >
+                              <span className="w-5 h-5">{idol}</span>
+                              <span className="mx-2">{name}</span>
+                           </Link>
+                        );
+                     })}
                      {/* <hr className="border-gray-200 dark:border-gray-600" /> */}
 
                      {/* {dashboardLinks
@@ -495,7 +534,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                   <>
                      {/* <div>{logout}</div> */}
                      <div>
-                        <div className="p-2.5 bg-gray-100 rounded dark:bg-gray-800 w-full max-w-md">
+                        <div className="p-2.5 bg-gray-100 rounded-xs dark:bg-gray-800 w-full max-w-md">
                            <h2 className="text-sm font-medium text-gray-800 dark:text-white">
                               Brains at Work!
                            </h2>
@@ -505,13 +544,13 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                               back later.
                            </p>
 
-                           <div className="mt-2 rounded overflow-hidden">
+                           <div className="mt-2 rounded-xs overflow-hidden">
                               <Image
                                  src="https://images.unsplash.com/photo-1658953229664-e8d5ebd039ba?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1374&h=1374&q=80"
                                  alt="Feature"
                                  width={128} // adjust as needed
                                  height={128} // roughly h-32
-                                 className="object-cover rounded w-full h-auto"
+                                 className="object-cover rounded-xs w-full h-auto"
                               />
                            </div>
                         </div>
