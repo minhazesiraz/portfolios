@@ -16,11 +16,7 @@ export default async function PrincipalLayout({ children }) {
             avatar={avatar}
             session={session}
          />
-         <main
-         //  className="container mx-auto"
-         >
-            {children}
-         </main>
+         <main className="container mx-auto">{children}</main>
          <FootersComps />
       </>
    );
