@@ -1,14 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 
-export default function HerosComps() {
+export default function BGComps() {
    return (
-      <>
-         <section>
-            <div className="relative isolate px-6 pt-14 lg:px-8 h-screen">
-               {/* py-32 sm:py-48 lg:py-56 */}
-               <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
-                  <div className="hidden sm:mb-8 sm:flex sm:justify-center">
-                     <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-gray-600 ring-1 ring-gray-900/10 dark:ring-gray-200/10 hover:ring-gray-900/20 dark:hover:ring-gray-200/20">
+      <div className="relative bg-cover bg-center bg-fixed bg-no-repeat min-h-[24rem] dark:min-h-[36rem] flex items-center justify-center dark:mt-24 mt-12 lg:mt-6">
+         {/* Background Image with Opacity (DARK MODE ONLY) */}
+         <div className="absolute inset-0 bg-cover bg-center bg-fixed bg-no-repeat dark:bg-[url('/heros.jpg')] dark:opacity-25"></div>
+
+         {/* Dark Overlay (DARK MODE ONLY) */}
+         <div className="absolute inset-0 dark:bg-black/50"></div>
+
+         {/* Content */}
+         <div className="relative lg:flex z-10 container mx-auto">
+            <div className="flex items-center justify-between w-full px-6 py-8 lg:h-[32rem] lg:w-1/2">
+               <div className="max-w-xl">
+                  <div className="hidden sm:mb-8 sm:flex sm:items-start sm:justify-start">
+                     <div className="relative rounded-full px-3 py-1 text-xs leading-6 text-gray-600 ring-1 ring-gray-900/10 dark:ring-gray-200/10 hover:ring-gray-900/20 dark:hover:ring-gray-200/20">
                         We&apos;re excited to announce our team&apos;s upcoming
                         inventory system initiative.{" "}
                         <Link href="#" className="font-semibold text-blue-600">
@@ -20,35 +27,58 @@ export default function HerosComps() {
                         </Link>
                      </div>
                   </div>
-                  <div className="text-center">
-                     <h1 className="text-5xl font-semibold tracking-tight text-balance text-gray-900 dark:text-gray-200 sm:text-7xl">
-                        Launch your vision.{" "}
-                        <span className="text-blue-500">Built to scale.</span>
-                     </h1>
-                     <p className="mt-8 text-lg font-medium text-pretty text-gray-500 sm:text-xl/8">
-                        Don&apos;t just dream it—build it. I specialize in
-                        turning bold visions into high-performance web
-                        applications that are both a pleasure to use and a
-                        reliable asset for businesses.
-                     </p>
-                     <div className="mt-10 flex items-center justify-center gap-x-6">
-                        <Link
-                           href="/hire-me"
-                           className="rounded-md border border-blue-500 hover:border-blue-400 dark:hover:border-blue-500 duration-300 px-3.5 py-2.5 text-sm font-semibold text-white bg-blue-500 dark:bg-transparent shadow-xs hover:bg-blue-400 dark:hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                        >
-                           Schedule a Meeting
-                        </Link>
-                        <Link
-                           href="/services"
-                           className="text-sm/6 font-semibold text-blue-500"
-                        >
-                           Learn more <span aria-hidden="true">→</span>
-                        </Link>
-                     </div>
+
+                  <h2 className="text-3xl font-semibold text-gray-800 dark:text-white lg:text-4xl">
+                     Launch your vision.{" "}
+                     <span className="text-blue-600 dark:text-blue-400">
+                        Built to scale.
+                     </span>
+                  </h2>
+
+                  <p className="mt-4 text-sm text-gray-500 dark:text-gray-400 lg:text-base">
+                     Don&apos;t just dream it—build it. I specialize in turning
+                     bold visions into high-performance web applications that
+                     are both a pleasure to use and a reliable asset for
+                     businesses.
+                  </p>
+
+                  <div className="flex flex-col mt-6 space-y-3 lg:space-y-0 lg:flex-row">
+                     <Link
+                        href="/hire-me"
+                        className="block px-5 py-2 text-sm font-medium tracking-wider text-center text-slate-900 dark:text-white transition-colors duration-300 transform rounded-xs ring ring-blue-500 ring-offset-0 hover:ring-offset-2 hover:ring-offset-white dark:hover:ring-offset-gray-950 hover:bg-gradient-to-br from-blue-600 to-blue-400 hover:shadow-lg"
+                     >
+                        Schedule a Meeting
+                     </Link>
+                     <Link
+                        href="/services"
+                        className="block px-5 py-2 text-sm font-medium tracking-wider text-center text-gray-700 transition-colors duration-300 transform bg-gray-200 rounded-xs lg:mx-4 hover:bg-gray-300"
+                     >
+                        Learn More
+                     </Link>
                   </div>
                </div>
             </div>
-         </section>
-      </>
+
+            <div className="w-full h-64 lg:w-1/2 lg:h-auto hidden lg:block">
+               <div
+                  // className="bg-[url('/concepts.png')] h-full w-full bg-cover bg-center bg-no-repeat relative"
+                  className="flex items-center justify-center h-full w-full bg-cover bg-center bg-no-repeat relative"
+                  // style={{
+                  //    backgroundImage:
+                  //       "url('https://images.unsplash.com/photo-1508394522741-82ac9c15ba69?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=748&q=80')"
+                  // }}
+               >
+                  <Image
+                     src="/concepts.png"
+                     width={500}
+                     height={500}
+                     alt="Picture of the author"
+                     className="dark:hidden h-96 w-96 object-cover object-center overflow-hidden"
+                  />
+                  {/* <div className="absolute inset-0 bg-black opacity-25"></div> */}
+               </div>
+            </div>
+         </div>
+      </div>
    );
 }

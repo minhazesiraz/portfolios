@@ -62,7 +62,7 @@ export default function SearchComps({ search }) {
                placeholder="Search articles..."
                aria-label="Search articles..."
                //  className="peer relative h-[1.75rem] w-full rounded border border-slate-200 px-4 pr-12 text-sm text-slate-500 outline-none transition-all autofill:bg-white invalid:border-pink-500 invalid:text-pink-500 focus:border-emerald-500 focus:outline-none invalid:focus:border-pink-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:autofill:bg-gray-900 dark:invalid:border-pink-500 dark:invalid:text-pink-500 dark:focus:border-blue-400 dark:focus-visible:outline-none dark:disabled:bg-gray-800 dark:disabled:text-gray-500"
-               className="peer relative h-9 w-full rounded-xs border-3 border-gray-400 bg-white px-3.5 pr-12 text-base text-gray-200 placeholder-gray-500 outline-none transition-all focus:border-gray-400 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:placeholder-gray-500 dark:focus:border-gray-700"
+               className="peer relative h-9 w-full rounded-xs border-2 border-gray-400 bg-white px-3.5 pr-12 text-base text-gray-200 placeholder-gray-500 outline-none transition-all focus:border-gray-400 focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:placeholder-gray-500 dark:focus:border-gray-700"
             />
             <button
                type="submit"

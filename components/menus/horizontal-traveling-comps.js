@@ -178,11 +178,13 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                         return (
                            <div
                               key={i}
-                              className="rounded-xs bg-gradient-to-br from-purple-500 to-blue-500 p-0.5"
+                              // className="rounded-xs bg-gradient-to-br from-blue-600 to-blue-400 p-0.5"
+                              className="border-2 border-blue-500 rounded-xs text-blue-500 dark:text-blue-400 dark:border-blue-400 hover:border-blue-400 hover:text-blue-400 dark:hover:border-blue-500 dark:hover:text-blue-500 duration-300"
                            >
                               <Link
                                  href={href}
-                                 className="flex h-full w-full items-center justify-center rounded-xs bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition-colors hover:bg-transparent hover:text-white dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-transparent"
+                                 //  className="flex h-full w-full items-center justify-center rounded-xs bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition-colors hover:bg-transparent hover:text-white dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-transparent"
+                                 className="flex h-full w-full items-center justify-center rounded-xs px-3 py-1.5 text-sm font-medium"
                               >
                                  <span>{name}</span>
                               </Link>
@@ -425,17 +427,19 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                            return (
                               <div
                                  key={i}
-                                 className="my-1 rounded-xs bg-gradient-to-r from-purple-500 to-blue-500 p-0.5"
+                                 //  className="my-1 rounded-xs bg-gradient-to-r from-purple-500 to-blue-500 p-0.5"
+                                 className="border-2 border-blue-500 rounded-xs text-blue-500 dark:text-blue-400 dark:border-blue-400 hover:border-blue-400 hover:text-blue-400 dark:hover:border-blue-500 dark:hover:text-blue-500 duration-300"
                               >
                                  <Link
                                     href={href}
                                     onClick={() => setIsOpen(false)}
-                                    className="flex h-full w-full rounded-xs bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition-colors hover:bg-transparent hover:text-white dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-transparent"
+                                    // className="flex h-full w-full rounded-xs bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition-colors hover:bg-transparent hover:text-white dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-transparent"
+                                    className="flex h-full w-full rounded-xs px-3 py-1.5 text-sm font-medium"
                                  >
                                     {/* {idol}
                                     <span>{name}</span> */}
                                     <span className="w-5 h-5">{idol}</span>
-                                    <span className="mx-2">{name}</span>
+                                    <span className="mx-1.5">{name}</span>
                                  </Link>
                               </div>
                            );
