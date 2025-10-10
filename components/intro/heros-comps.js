@@ -3,16 +3,16 @@ import Link from "next/link";
 
 export default function BGComps() {
    return (
-      <div className="relative bg-cover bg-center bg-fixed bg-no-repeat min-h-[24rem] dark:min-h-[36rem] flex items-center justify-center dark:mt-24 mt-12 lg:mt-6">
+      <div className="relative bg-cover bg-center bg-fixed bg-no-repeat min-h-[24rem] dark:min-h-[24rem] flex items-center justify-center dark:mt-12 dark:lg:mt-24 mt-12 lg:mt-6">
          {/* Background Image with Opacity (DARK MODE ONLY) */}
-         <div className="absolute inset-0 bg-cover bg-center bg-fixed bg-no-repeat dark:bg-[url('/heros.jpg')] dark:opacity-25"></div>
+         <div className="absolute inset-0 bg-cover bg-center bg-fixed bg-no-repeat dark:bg-none dark:lg:bg-[url('/heros.jpg')] dark:opacity-0 dark:lg:opacity-25"></div>
 
          {/* Dark Overlay (DARK MODE ONLY) */}
-         <div className="absolute inset-0 dark:bg-black/50"></div>
+         <div className="absolute inset-0 dark:bg-none dark:lg:bg-black/50"></div>
 
          {/* Content */}
          <div className="relative lg:flex z-10 container mx-auto">
-            <div className="flex items-center justify-between w-full px-6 py-8 lg:h-[32rem] lg:w-1/2">
+            <div className="flex items-center justify-between w-full px-6 pt-8 pb-4 lg:py-8 lg:h-[32rem] lg:w-1/2">
                <div className="max-w-xl">
                   <div className="hidden sm:mb-8 sm:flex sm:items-start sm:justify-start">
                      <div className="relative rounded-full px-3 py-1 text-xs leading-6 text-gray-600 ring-1 ring-gray-900/10 dark:ring-gray-200/10 hover:ring-gray-900/20 dark:hover:ring-gray-200/20">
@@ -28,14 +28,15 @@ export default function BGComps() {
                      </div>
                   </div>
 
-                  <h2 className="text-3xl font-semibold text-gray-800 dark:text-white lg:text-4xl">
-                     Launch your vision.{" "}
+                  <h2 className="text-3xl font-semibold text-gray-800 dark:text-white lg:text-4xl text-center lg:text-left">
+                     From idea to scale —{" "}
                      <span className="text-blue-600 dark:text-blue-400">
-                        Built to scale.
+                        effortlessly
                      </span>
+                     .
                   </h2>
 
-                  <p className="mt-4 text-sm text-gray-500 dark:text-gray-400 lg:text-base">
+                  <p className="mt-4 text-sm text-gray-500 dark:text-gray-400 lg:text-base text-center lg:text-left">
                      Don&apos;t just dream it—build it. I specialize in turning
                      bold visions into high-performance web applications that
                      are both a pleasure to use and a reliable asset for
@@ -59,7 +60,7 @@ export default function BGComps() {
                </div>
             </div>
 
-            <div className="w-full h-64 lg:w-1/2 lg:h-auto hidden lg:block">
+            <div className="w-full h-64 lg:w-1/2 lg:h-auto">
                <div
                   // className="bg-[url('/concepts.png')] h-full w-full bg-cover bg-center bg-no-repeat relative"
                   className="flex items-center justify-center h-full w-full bg-cover bg-center bg-no-repeat relative"
@@ -73,7 +74,7 @@ export default function BGComps() {
                      width={500}
                      height={500}
                      alt="Picture of the author"
-                     className="dark:hidden h-96 w-96 object-cover object-center overflow-hidden"
+                     className="h-64 w-64 lg:h-96 lg:w-96 object-cover object-center overflow-hidden"
                   />
                   {/* <div className="absolute inset-0 bg-black opacity-25"></div> */}
                </div>
