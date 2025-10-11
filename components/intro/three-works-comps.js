@@ -8,17 +8,17 @@ export default function ThreeWorksComps({ works }) {
    console.log(works);
    return (
       <section>
-         <div className="container px-6 m-auto">
+         <div className="flex flex-col items-center px-6 mx-auto">
             <div className="text-center">
                <h2 className="text-2xl font-semibold text-gray-800 dark:text-white lg:text-3xl">
                   Latest Launches
                </h2>
                <p className="my-4 text-gray-600 dark:text-gray-400">
-                  A few fresh ideas and projects I’ve launched recently — each
-                  created with passion and purpose.
+                  A few fresh ideas and projects I’ve launched recently <br /> —
+                  each created with passion and purpose.
                </p>
             </div>
-            <div className="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
+            <div className="grid grid-cols-4 gap-6 lg:gap-24 md:grid-cols-8 lg:grid-cols-12">
                {works.map((jobs) => (
                   <div key={jobs._id} className="col-span-4">
                      <div className="w-full max-w-sm overflow-hidden bg-white rounded-lg shadow-lg dark:bg-gray-800">
@@ -58,8 +58,9 @@ export default function ThreeWorksComps({ works }) {
                            </h1>
 
                            <p className="py-2 text-gray-700 dark:text-gray-400">
-                              Full Stack maker &amp; UI / UX Designer, love hip
-                              hop music. Author of Building UI.
+                              {/* Full Stack maker &amp; UI / UX Designer, love hip
+                              hop music. Author of Building UI. */}
+                              {jobs.desc}
                            </p>
 
                            <div className="flex items-center mt-4 text-gray-700 dark:text-gray-200">
@@ -113,17 +114,17 @@ export default function ThreeWorksComps({ works }) {
                                        href={jobs.visit_site}
                                        target="_blank"
                                        rel="noopener noreferrer"
-                                       className="text-blue-600 hover:text-blue-500"
+                                       className="underline"
                                     >
                                        {" "}
                                        Explore Live{" "}
                                     </Link>
                                  ) : (
                                     <Link
-                                       href="#"
+                                       href="mailto:minhazesiraz@gmail.com"
                                        target="_blank"
                                        rel="noopener noreferrer"
-                                       className="text-amber-600 hover:text-amber-500"
+                                       className="underline"
                                     >
                                        {" "}
                                        Unlock Access{" "}
@@ -155,21 +156,22 @@ export default function ThreeWorksComps({ works }) {
                                        href={jobs.source_code}
                                        target="_blank"
                                        rel="noopener noreferrer"
-                                       className="text-blue-600 hover:text-blue-500"
+                                       className="underline"
                                     >
                                        {" "}
                                        Code Files{" "}
                                     </Link>
                                  ) : (
-                                    <Link
+                                    <button
+                                       disabled
                                        href="#"
                                        target="_blank"
                                        rel="noopener noreferrer"
-                                       className="text-amber-600 hover:text-amber-500"
+                                       className="cursor-not-allowed"
                                     >
                                        {" "}
                                        Private Codebase{" "}
-                                    </Link>
+                                    </button>
                                  )}
                               </h1>
                            </div>
@@ -177,6 +179,20 @@ export default function ThreeWorksComps({ works }) {
                      </div>
                   </div>
                ))}
+            </div>
+            <div className="text-center mt-6 flex gap-6 justify-center">
+               <Link
+                  href="/blogs"
+                  className="px-6 py-2 text-sm font-medium rounded-md border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white focus:outline-none focus:ring focus:ring-blue-300 dark:border-blue-500 dark:text-blue-500 dark:hover:bg-blue-500 dark:hover:text-white dark:focus:ring-blue-300"
+               >
+                  Schedule a Meeting
+               </Link>
+               <Link
+                  href="/blogs"
+                  className="px-6 py-2 text-sm font-medium text-blue-500 hover:text-blue-600"
+               >
+                  Discover more →
+               </Link>
             </div>
          </div>
       </section>

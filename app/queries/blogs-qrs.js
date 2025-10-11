@@ -223,3 +223,15 @@ export async function getRelatedPostsByTags({
 
    return blogs;
 }
+
+export async function getLatestThreeBlogs() {
+   await dbConnect();
+
+   const blogs = await Blog.find({ published: true }) // Optional: remove if you want all blogs
+      .sort({ createdAt: -1 }) // 📅 Latest first
+      .limit(4) // 🧮 Only 4 blogs
+      .populate("author", "name email picture")
+      .lean();
+
+   return blogs;
+}

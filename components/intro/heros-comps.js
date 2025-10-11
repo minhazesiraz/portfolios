@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function BGComps() {
    return (
-      <div className="relative bg-cover bg-center bg-fixed bg-no-repeat min-h-[24rem] dark:min-h-[24rem] flex items-center justify-center dark:mt-12 dark:lg:mt-24 mt-12 lg:mt-6">
+      <div className="relative bg-cover bg-center bg-fixed bg-no-repeat min-h-[24rem] dark:min-h-[24rem] flex items-center justify-center dark:mt-1.5 dark:lg:mt-24 mt-4 lg:mt-6">
          {/* Background Image with Opacity (DARK MODE ONLY) */}
          <div className="absolute inset-0 bg-cover bg-center bg-fixed bg-no-repeat dark:bg-none dark:lg:bg-[url('/heros.jpg')] dark:opacity-0 dark:lg:opacity-25"></div>
 
@@ -12,7 +12,7 @@ export default function BGComps() {
 
          {/* Content */}
          <div className="relative lg:flex z-10 container mx-auto">
-            <div className="flex items-center justify-between w-full px-6 pt-8 pb-4 lg:py-8 lg:h-[32rem] lg:w-1/2">
+            <div className="flex items-center justify-between w-full px-6 pt-0 pb-0 lg:pt-8 lg:pb-4 lg:py-8 lg:h-[32rem] lg:w-1/2">
                <div className="max-w-xl">
                   <div className="hidden sm:mb-8 sm:flex sm:items-start sm:justify-start">
                      <div className="relative rounded-full px-3 py-1 text-xs leading-6 text-gray-600 ring-1 ring-gray-900/10 dark:ring-gray-200/10 hover:ring-gray-900/20 dark:hover:ring-gray-200/20">

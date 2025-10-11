@@ -7,6 +7,11 @@ const WorkSchema = new Schema(
          required: true,
          trim: true
       },
+      desc: {
+         type: String,
+         required: true,
+         trim: true
+      },
       categories: {
          type: String,
          enum: [
