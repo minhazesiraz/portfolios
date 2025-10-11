@@ -60,7 +60,7 @@ export default function BGComps() {
                </div>
             </div>
 
-            <div className="w-full h-64 lg:w-1/2 lg:h-auto">
+            <div className="w-full h-64 lg:w-1/2 lg:h-auto hidden lg:block">
                <div
                   // className="bg-[url('/concepts.png')] h-full w-full bg-cover bg-center bg-no-repeat relative"
                   className="flex items-center justify-center h-full w-full bg-cover bg-center bg-no-repeat relative"

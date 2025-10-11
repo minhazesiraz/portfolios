@@ -1,18 +1,29 @@
 import Image from "next/image";
 
 export default function ThreeWorksComps({ works }) {
+   console.log(works);
    return (
       <section>
          <div className="container px-6 m-auto">
+            <div className="text-center">
+               <h2 className="text-2xl font-semibold text-gray-800 dark:text-white lg:text-3xl">
+                  Latest Launches
+               </h2>
+               <p className="my-4 text-gray-600 dark:text-gray-400">
+                  A few fresh ideas and projects I’ve launched recently — each
+                  created with passion and purpose.
+               </p>
+            </div>
             <div className="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
-               {works.map((work) => (
-                  <div key={work._id} className="col-span-4">
+               {works.map((jobs) => (
+                  <div key={jobs._id} className="col-span-4">
                      <div className="w-full max-w-sm overflow-hidden bg-white rounded-lg shadow-lg dark:bg-gray-800">
                         <Image
                            width={334}
                            height={334}
                            className="object-cover object-center w-full h-56"
-                           src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=334&q=80"
+                           //  src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=334&q=80"
+                           src={jobs.images}
                            alt="avatar"
                         />
 
@@ -38,7 +49,8 @@ export default function ThreeWorksComps({ works }) {
 
                         <div className="px-6 py-4">
                            <h1 className="text-xl font-semibold text-gray-800 dark:text-white">
-                              Patterson Johnson
+                              {/* Patterson Johnson */}
+                              {jobs.heading}
                            </h1>
 
                            <p className="py-2 text-gray-700 dark:text-gray-400">
