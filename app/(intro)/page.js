@@ -6,7 +6,7 @@ import { getLatestThreeBlogs } from "../queries/blogs-qrs";
 import { getLatestThreeWorks } from "../queries/works-qrs";
 
 export const metadata = {
-   title: "Intro | Minhaz E Siraz",
+   title: "Introducing | Minhaz E Siraz",
    description:
       "Data Analyst | Transforming Data into Actionable Insights | Power BI · Excel · Python | Driving Business Growth with Analytics"
 };

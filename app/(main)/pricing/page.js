@@ -2,10 +2,10 @@ import PricingCards from "@/components/PricingCards";
 
 const pricing_plans = [
    {
-      type: "Long-Term Alliance",
-      tagline: "Long-term alliance for lasting success.",
+      type: "Ongoing",
+      tagline: "Continuous that evolves with your business.",
       fee: 735.18,
-      basis: "Monthly",
+      basis: "per month",
       features: [
          "Ongoing full-stack support covering design, frontend, backend, deployment, and maintenance every month.",
          "Unlimited design changes, feature updates, and iteration cycles tailored to evolving business needs.",
@@ -19,10 +19,10 @@ const pricing_plans = [
       cta: "Schedule a Meeting"
    },
    {
-      type: "One-Time",
+      type: "One-Off",
       tagline: "Complete websites, delivered on time.",
       fee: 1470.36,
-      basis: "One-Time",
+      basis: "forever",
       features: [
          "Includes up to 6 professionally designed, brand-consistent pages tailored to your business goals.",
          "Completely responsive layout ensures seamless experience across desktops, tablets, and mobile devices.",
@@ -36,10 +36,10 @@ const pricing_plans = [
       cta: "Schedule a Meeting"
    },
    {
-      type: "Per Hour",
+      type: "Clock In",
       tagline: "Pay as you go, no strings attached.",
       fee: 33.81,
-      basis: "Hourly",
+      basis: "per hour",
       features: [
          "Perfect for one-off tasks, design tweaks, or urgent engineering help on demand.",
          "Ideal for bug fixing, layout adjustments, or adding small new features.",
@@ -54,6 +54,11 @@ const pricing_plans = [
    }
 ];
 
+export const metadata = {
+   title: "Pricing plans | Minhaz E Siraz",
+   description: "Choose the right plan for you."
+};
+
 export default function PricingPage() {
    return (
       <>
@@ -62,11 +67,11 @@ export default function PricingPage() {
                <h2 className="text-base/7 font-semibold text-indigo-600">
                   Pricing
                </h2>
-               <p className="mt-2 text-5xl font-semibold tracking-tight text-balance text-gray-900 sm:text-6xl">
+               <p className="mt-2 text-5xl font-semibold tracking-tight text-balance text-gray-800 dark:text-white sm:text-6xl">
                   Choose the right plan for you
                </p>
             </div>
-            <p className="mx-auto my-6 max-w-2xl text-center text-lg font-medium text-pretty text-gray-600 sm:text-xl/8">
+            <p className="mx-auto my-6 max-w-2xl text-center text-lg font-medium text-pretty text-gray-500 dark:text-gray-400 sm:text-xl/8">
                Choose an affordable plan that’s packed with the best features
                for engaging your audience, creating customer loyalty, and
                driving sales.

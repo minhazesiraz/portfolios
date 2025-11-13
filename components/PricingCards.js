@@ -39,8 +39,8 @@ export default function PricingCards({
             {/* Header */}
             <header className="flex flex-col gap-6 p-6">
                <h3 className="text-xl font-semibold">
-                  <span className="uppercase">{type}</span>
-                  <span className="block text-sm font-normal opacity-80">
+                  <span className="capitalize text-2xl font-bold">{type}</span>
+                  <span className="block text-sm tracking-wider opacity-80 font-semibold my-2">
                      {tagline}
                   </span>
                </h3>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 const testimonials = [
    {
@@ -83,9 +84,9 @@ export default function TwoTestimonialsComps() {
             <button
                onClick={prevTestimonial}
                title="left arrow"
-               className="absolute bottom-24 right-20 lg:top-1/2 lg:left-4 lg:-translate-y-1/2 lg:bottom-auto lg:right-auto p-2 text-gray-800 transition-colors duration-300 border rounded-full rtl:-scale-x-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 hover:bg-gray-100 z-10 bg-blue-50/50 dark:bg-gray-800/50"
+               className="absolute bottom-24 right-20 lg:top-1/2 lg:left-4 lg:-translate-y-1/2 lg:bottom-auto lg:right-auto p-2 text-gray-800 transition-colors duration-300 border rounded-full rtl:-scale-x-100 dark:text-gray-200 dark:hover:bg-gray-800 hover:bg-gray-100 z-10 bg-blue-50/50 dark:bg-gray-800/50 cursor-pointer"
             >
-               <svg
+               {/* <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="w-6 h-6"
                   fill="none"
@@ -98,16 +99,17 @@ export default function TwoTestimonialsComps() {
                      strokeLinejoin="round"
                      d="M15 19l-7-7 7-7"
                   />
-               </svg>
+               </svg> */}
+               <FaArrowLeft />
             </button>
 
             {/* Right Arrow - Position updated */}
             <button
                onClick={nextTestimonial}
                title="right arrow"
-               className="absolute bottom-24 right-8 lg:top-1/2 lg:right-4 lg:-translate-y-1/2 lg:bottom-auto p-2 text-gray-800 transition-colors duration-300 border rounded-full rtl:-scale-x-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 hover:bg-gray-100 z-10 bg-blue-50/50 dark:bg-gray-800/50"
+               className="absolute bottom-24 right-8 lg:top-1/2 lg:right-4 lg:-translate-y-1/2 lg:bottom-auto p-2 text-gray-800 transition-colors duration-300 border rounded-full rtl:-scale-x-100 dark:text-gray-200 dark:hover:bg-gray-800 hover:bg-gray-100 z-10 bg-blue-50/50 dark:bg-gray-800/50 cursor-pointer"
             >
-               <svg
+               {/* <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="w-6 h-6"
                   fill="none"
@@ -120,7 +122,8 @@ export default function TwoTestimonialsComps() {
                      strokeLinejoin="round"
                      d="M9 5l7 7-7 7"
                   />
-               </svg>
+               </svg> */}
+               <FaArrowRight />
             </button>
          </div>
       </section>

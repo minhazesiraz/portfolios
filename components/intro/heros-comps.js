@@ -3,7 +3,10 @@ import Link from "next/link";
 
 export default function BGComps() {
    return (
-      <div className="relative bg-cover bg-center bg-fixed bg-no-repeat min-h-[24rem] dark:min-h-[24rem] flex items-center justify-center dark:mt-1.5 dark:lg:mt-24 mt-4 lg:mt-6">
+      <div
+         // className="relative bg-cover bg-center bg-fixed bg-no-repeat min-h-[24rem] dark:min-h-[24rem] flex items-center justify-center dark:mt-1.5 dark:lg:mt-24 mt-4 lg:mt-6"
+         className="relative bg-cover bg-center bg-fixed bg-no-repeat min-h-[24rem] flex items-center justify-center mt-2 dark:lg:mt-20"
+      >
          {/* Background Image with Opacity (DARK MODE ONLY) */}
          <div className="absolute inset-0 bg-cover bg-center bg-fixed bg-no-repeat dark:bg-none dark:lg:bg-[url('/heros.jpg')] dark:opacity-0 dark:lg:opacity-25"></div>
 
@@ -28,6 +31,10 @@ export default function BGComps() {
                      </div>
                   </div>
 
+                  <h2 className="text-sm font-semibold tracking-wide text-indigo-600 lg:text-base text-center block lg:hidden">
+                     Introducing
+                  </h2>
+
                   <h2 className="text-3xl font-semibold text-gray-800 dark:text-white lg:text-4xl text-center lg:text-left">
                      From idea to scale —{" "}
                      <span className="text-blue-600 dark:text-blue-400">
@@ -37,9 +44,9 @@ export default function BGComps() {
                   </h2>
 
                   <p className="mt-4 text-sm text-gray-500 dark:text-gray-400 lg:text-base text-center lg:text-left">
-                     Don&apos;t just dream it—build it. I specialize in turning
-                     bold visions into high-performance web applications that
-                     are both a pleasure to use and a reliable asset for
+                     Don&apos;t just dream it — build it. I concentrate on
+                     turning bold visions into high-performance web applications
+                     that are both a pleasure to use and a reliable asset for
                      businesses.
                   </p>
 

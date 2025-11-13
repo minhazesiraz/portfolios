@@ -14,8 +14,11 @@ export default function ThreeWorksComps({ works }) {
                   Latest Launches
                </h2>
                <p className="my-4 text-gray-600 dark:text-gray-400">
-                  A few fresh ideas and projects I’ve launched recently <br /> —
-                  each created with passion and purpose.
+                  {/* <span className="tracking-tight lg:tracking-normal"> */}
+                  {/* A few fresh ideas and projects I’ve launched recently */}A
+                  few ideas I couldn’t help but bring to life
+                  {/* </span>{" "} */}
+                  <br /> — each created with passion and purpose.
                </p>
             </div>
             <div className="grid grid-cols-4 gap-6 lg:gap-24 md:grid-cols-8 lg:grid-cols-12">
@@ -127,7 +130,7 @@ export default function ThreeWorksComps({ works }) {
                                        className="underline"
                                     >
                                        {" "}
-                                       Unlock Access{" "}
+                                       Authorize{" "}
                                     </Link>
                                  )}
                               </h1>
@@ -183,7 +186,7 @@ export default function ThreeWorksComps({ works }) {
             <div className="text-center mt-6 flex gap-6 justify-center">
                <Link
                   href="/blogs"
-                  className="px-6 py-2 text-sm font-medium rounded-md border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white focus:outline-none focus:ring focus:ring-blue-300 dark:border-blue-500 dark:text-blue-500 dark:hover:bg-blue-500 dark:hover:text-white dark:focus:ring-blue-300"
+                  className="px-6 py-2 text-sm font-medium rounded-md border border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white focus:outline-none focus:ring focus:ring-blue-300 dark:border-blue-500 dark:text-blue-500 dark:hover:bg-blue-500 dark:hover:text-white dark:focus:ring-blue-300 hidden lg:inline-block"
                >
                   Schedule a Meeting
                </Link>
