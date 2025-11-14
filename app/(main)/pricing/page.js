@@ -3,34 +3,34 @@ import PricingCards from "@/components/PricingCards";
 const pricing_plans = [
    {
       type: "Ongoing",
-      tagline: "Continuous that evolves with your business.",
-      fee: 735.18,
+      tagline: "Continuous care tailored to your business growth.",
+      fee: 632.66,
       basis: "per month",
       features: [
-         "Ongoing full-stack support covering design, frontend, backend, deployment, and maintenance every month.",
-         "Unlimited design changes, feature updates, and iteration cycles tailored to evolving business needs.",
-         "High-performance, scalable architecture with built-in SEO, speed, and security improvements.",
-         "Business-specific admin dashboards with role-based access and workflow-specific tools.",
-         "User-centered UI/UX design with wireframes, prototypes, and real-user testing for better engagement.",
+         "Ongoing full-stack services covering sketches, frontend, backend, environment setup, and monthly maintenance.",
+         "Unlimited sketch revisions, feature updates, and iteration cycles tailored to evolving business needs.",
+         "High-performance, scalable architecture with built-in SEO, runtime performance monitoring, and security improvements.",
+         "Business-specific dashboards with role-based access and workflow-specific tools.",
+         "User-centered UI/UX sketches, wireframes, prototypes, and user testing for stronger results.",
          "Weekly strategy calls to review progress, align on goals, and adapt to business shifts.",
-         "Priority bug fixing, monitoring, and performance audits for a worry-free, ongoing digital presence."
+         "Priority troubleshooting, monitoring, and performance audits for a worry-free, ongoing web presence."
       ],
       isPopular: false,
       cta: "Schedule a Meeting"
    },
    {
       type: "One-Off",
-      tagline: "Complete websites, delivered on time.",
-      fee: 1470.36,
+      tagline: "Your ideas, built into a site — start to finish.",
+      fee: 1265.31,
       basis: "forever",
       features: [
-         "Includes up to 6 professionally designed, brand-consistent pages tailored to your business goals.",
+         "Includes up to 6 professionally sketched, on-brand pages tailored to your business goals.",
          "Completely responsive layout ensures seamless experience across desktops, tablets, and mobile devices.",
-         "User-friendly interface and clean UX design for better navigation and engagement.",
-         "Integrated payment gateway to support secure and easy online transactions.",
+         "Thoughtful, user-centered sketches paired with a friendly interface for effortless browsing.",
+         "Integrated payments for secure and seamless online transactions.",
          "SEO-enhanced structure to improve search engine visibility and organic traffic.",
-         "One-month post-launch support for fixes, minor updates, and performance monitoring.",
-         "Built for speed and conversions using performance-focused code, visuals, and layout structure."
+         "Get 30 days of dedicated site care, including maintenance, updates, and performance monitoring.",
+         "Crafted for performance, growth, and conversions with code, visuals, and layouts that deliver results."
       ],
       isPopular: true,
       cta: "Schedule a Meeting"
@@ -38,16 +38,16 @@ const pricing_plans = [
    {
       type: "Clock In",
       tagline: "Pay as you go, no strings attached.",
-      fee: 33.81,
+      fee: 29.1,
       basis: "per hour",
       features: [
-         "Perfect for one-off tasks, design tweaks, or urgent engineering help on demand.",
-         "Ideal for bug fixing, layout adjustments, or adding small new features.",
+         "On-demand help for one-off projects, rapid sketch changes, and engineering needs.",
+         "Ideal for resolving issues, making sketch adjustments, or adding small enhancements.",
          "Prompt turnaround for time-sensitive updates, patches, or code improvements.",
          "One-on-one sessions available for strategy, UI feedback, or coding guidance.",
-         "Frontend or backend enhancements delivered with attention to detail and performance.",
+         "Frontend or backend enhancements delivered with expertise, ensuring detail and performance.",
          "Pay only for the exact time used—no extended agreement necessary.",
-         "Efficient support for emerging needs, whether design, code, or quick deployments."
+         "Efficient assistance for emerging needs, whether sketch, code, or environment setups."
       ],
       isPopular: false,
       cta: "Schedule a Meeting"

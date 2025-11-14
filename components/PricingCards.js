@@ -40,12 +40,12 @@ export default function PricingCards({
             <header className="flex flex-col gap-6 p-6">
                <h3 className="text-xl font-semibold">
                   <span className="capitalize text-2xl font-bold">{type}</span>
-                  <span className="block text-sm tracking-wider opacity-80 font-semibold my-2">
+                  <span className="block text-sm opacity-80 font-semibold">
                      {tagline}
                   </span>
                </h3>
                <h4>
-                  <span className="text-3xl">$</span>
+                  <span className="text-3xl">€</span>
                   <span className="text-3xl font-bold tracking-tighter transition-all duration-300 lg:text-5xl">
                      {fee}
                   </span>

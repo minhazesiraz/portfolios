@@ -31,7 +31,7 @@ export default function BGComps() {
                      </div>
                   </div>
 
-                  <h2 className="text-sm font-semibold tracking-wide text-indigo-600 lg:text-base text-center block lg:hidden">
+                  <h2 className="text-base/7 font-semibold tracking-wide text-indigo-600 text-center block lg:hidden pt-3">
                      Introducing
                   </h2>
 
