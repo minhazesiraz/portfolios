@@ -91,7 +91,7 @@ import Link from "next/link";
 
 export default function FlyoutMenusComps({ items, onClick }) {
    return (
-      <div className="container mx-auto grid grid-cols-1 gap-8 mt-4 lg:grid-cols-3 px-6 py-3">
+      <div className="container mx-auto grid grid-cols-1 gap-8 mt-8 lg:grid-cols-3 px-6 py-3">
          {items.map(({ name, href, idol, desc }, i) => (
             <div key={i} className="flex h-full">
                <Link

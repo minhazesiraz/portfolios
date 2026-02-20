@@ -13,11 +13,11 @@ export default function ServicesComps() {
                   <h2 className="text-base/7 font-semibold text-indigo-600">
                      What I Offer?
                   </h2>
-                  <p className="mt-2 text-5xl font-semibold tracking-tight text-balance text-gray-900 sm:text-6xl">
+                  <p className="mt-2 text-5xl font-semibold tracking-tight text-balance text-gray-800 dark:text-white sm:text-6xl">
                      Crafting brands. Building digital futures.
                   </p>
                </div>
-               <p className="mx-auto my-6 max-w-2xl text-center text-lg font-medium text-pretty text-gray-600 sm:text-xl/8">
+               <p className="mx-auto my-6 max-w-2xl text-center text-lg font-medium text-pretty text-gray-500 dark:text-gray-400 sm:text-xl/8">
                   I help brands and businesses stand out with purposeful design,
                   modern web experiences, and a unique identity that connects
                   with real people.
