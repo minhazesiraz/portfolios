@@ -1,6 +1,7 @@
 export default function Loading() {
    return (
-      <div className="flex items-center justify-center min-h-screen bg-white dark:bg-gray-900">
+      <div className="flex items-center justify-center min-h-screen">
+         {/* bg-white dark:bg-gray-900 */}
          <div className="flex space-x-2">
             {/*
           Using the arbitrary value syntax `[animation-delay:-0.15s]`
