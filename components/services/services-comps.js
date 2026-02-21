@@ -112,7 +112,6 @@ export default function ServicesComps() {
                         </svg>
                      </Link>
                   </div>
-
                   <div className="flex flex-col items-center p-6 space-y-3 text-center bg-gray-100 rounded-xl dark:bg-gray-800">
                      <span className="inline-block p-3 text-blue-500 bg-blue-100 rounded-full dark:text-white dark:bg-blue-500">
                         <svg

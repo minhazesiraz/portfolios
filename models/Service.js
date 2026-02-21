@@ -26,6 +26,10 @@ const ServiceSchema = new mongoose.Schema(
       picture: {
          type: String,
          default: ""
+      },
+      features: {
+         type: Array,
+         default: []
       }
    },
    { timestamps: true }
