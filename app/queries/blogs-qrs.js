@@ -195,10 +195,10 @@ export async function getPostsBySlug(slug) {
       published: posts.published,
       thumbnail: posts.thumbnail,
       author: {
-         name: posts.author.name || "Unnamed",
-         email: posts.author.email || "minhazesiraz@gmail.com",
-         role: posts.author.role || "Moderator",
-         picture: posts.author.picture || null
+         name: posts.author?.name || "Anonymous",
+         email: posts.author?.email || "minhazesiraz@gmail.com",
+         role: posts.author?.role || "Moderator",
+         picture: posts.author?.picture || null
       }
       // createdAt: posts.createdAt.toISOString(),
       // updatedAt: posts.updatedAt.toISOString()

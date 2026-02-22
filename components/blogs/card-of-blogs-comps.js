@@ -42,7 +42,7 @@ export default function CardOfBlogs({ blogs }) {
                         className="object-cover object-center w-10 h-10 rounded-full"
                         // src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
                         src={
-                           blogs.author.picture ||
+                           blogs.author?.picture ||
                            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
                         }
                         alt="Tom Hank profile picture"
@@ -51,7 +51,7 @@ export default function CardOfBlogs({ blogs }) {
                      />
                      <div className="mx-4">
                         <h1 className="text-sm text-gray-700 dark:text-gray-200">
-                           {blogs.author.name}
+                           {blogs.author?.name || "Anonymous"}
                         </h1>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
                            {/* Creative Director */}

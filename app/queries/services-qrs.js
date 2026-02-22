@@ -9,7 +9,7 @@ export async function getServicesBySlug(slug) {
       // .populate("author", "name email picture")
       .lean();
 
-   console.log(services);
+   //  console.log(services);
 
    if (!services) return null;
 

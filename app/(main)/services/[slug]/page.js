@@ -16,7 +16,7 @@ export default async function ServicesDetails({ params }) {
 
    // You should definitely use notFound() here if the service isn't found
    if (!services || !othersServices) {
-      console.log(`Service with slug: ${slug} not found.`);
+      // console.log(`Service with slug: ${slug} not found.`);
       return notFound();
    }
 

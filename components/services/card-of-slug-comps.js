@@ -53,10 +53,10 @@ export default function CardOfSlugComps({ services, othersServices = [] }) {
             </div>
          </div>
 
-         <div className="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12 mt-6">
+         <div className="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12 mt-3">
             {/* Main Content (Left Column) */}
             <div className="col-span-4 lg:col-span-9">
-               <div className="py-6">
+               <div className="py-3">
                   <div>
                      <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
                         {heading}
@@ -103,6 +103,12 @@ export default function CardOfSlugComps({ services, othersServices = [] }) {
 
             {/* Sidebar (Right Column - Other Services) */}
             <div className="col-span-4 lg:col-span-3">
+               {/* Sidebar Header - how to set border top-left corner 50% */}
+               <div className="bg-gray-100 dark:bg-gray-800 py-3 px-6 shadow-md mt-3 text-end rounded-tl-xl border-r-3 border-red-600">
+                  <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
+                     Beyond the Basics
+                  </h3>
+               </div>
                <div className="flex flex-col gap-6 py-6">
                   {othersServices.map(
                      ({ _id, heading, slug, shortDesc, icons }) => {

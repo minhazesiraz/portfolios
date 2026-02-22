@@ -114,14 +114,14 @@ const CardOfSlugComps = ({ posts, related_posts, slug }) => {
                         <div className="mx-4">
                            <h1 className="text-sm text-gray-700 dark:text-gray-200">
                               {/* Amelia. Anderson */}
-                              {posts.author.name}
+                              {posts.author?.name || "Anonymous"}
                            </h1>
                            <p className="text-sm text-gray-500 dark:text-gray-400">
                               {posts.author.role === "admin"
                                  ? "MERN Dev"
                                  : posts.author.role === "editor"
-                                 ? "Moderator"
-                                 : "Anonymous"}
+                                   ? "Moderator"
+                                   : "Anonymous"}
                            </p>
                         </div>
                      </div>
@@ -167,12 +167,12 @@ const CardOfSlugComps = ({ posts, related_posts, slug }) => {
 
                               <h1 className="text-sm text-gray-700 dark:text-gray-200">
                                  {/* Amelia. Anderson */}
-                                 By {posts.author.name} (
-                                 {posts.author.role === "admin"
+                                 By {posts.author?.name || "Anonymous"} (
+                                 {posts.author?.role === "admin"
                                     ? "MERN Dev"
-                                    : posts.author.role === "editor"
-                                    ? "Moderator"
-                                    : "Anonymous"}
+                                    : posts.author?.role === "editor"
+                                      ? "Moderator"
+                                      : "Anonymous"}
                                  )
                               </h1>
                               <span> • </span>
