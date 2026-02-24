@@ -24,10 +24,7 @@ export default async function UserDetailPage({ params }) {
          <div className="rounded-xs shadow">
             <div className="flex items-center mb-4 bg-white dark:bg-gray-800 py-1.5 rounded-xs">
                <Image
-                  src={
-                     user.picture ||
-                     "https://placehold.co/60x60/cccccc/ffffff?text=NA"
-                  }
+                  src={user.picture || "https://i.ibb.co/4pDNDk1/avatar.png"}
                   alt={`${user.name}'s avatar`}
                   width={60}
                   height={60}

@@ -27,7 +27,11 @@ const userSchema = new mongoose.Schema(
       },
       picture: {
          type: String,
-         default: "https://i.pravatar.cc/40?img=7"
+         default: "https://i.ibb.co/4pDNDk1/avatar.png"
+      },
+      avatar: {
+         type: String,
+         default: "https://i.ibb.co/4pDNDk1/avatar.png"
       },
 
       // Verification fields

@@ -73,3 +73,57 @@ export async function updateUserRole(formData) {
       };
    }
 }
+
+// export async function updateUserAvatar(userId, newAvatarUrl) {
+//    await dbConnect();
+//    try {
+//       // Update the user's avatar in MongoDB
+//       await User.findByIdAndUpdate(userId, { avatar: newAvatarUrl });
+
+//       // Tell Next.js to purge the cache for the profile page so the new image shows
+//       revalidatePath("/CMS/profile");
+
+//       return { success: true };
+//    } catch (error) {
+//       console.error("Error updating avatar:", error);
+//       return { success: false, error: "Database update failed" };
+//    }
+// }
+
+export async function updateUserAvatar(userId, newAvatarUrl) {
+   await dbConnect();
+
+   try {
+      // 1. Log the incoming data to your terminal so you can verify it
+      console.log("Attempting to update avatar for User ID:", userId);
+      console.log("New Image URL:", newAvatarUrl);
+
+      // 2. Perform the update.
+      // We update both 'avatar' and 'picture' (or 'image') depending on your schema setup.
+      const updatedUser = await User.findByIdAndUpdate(
+         userId,
+         {
+            avatar: newAvatarUrl,
+            picture: newAvatarUrl, // NextAuth usually uses 'picture' or 'image'
+            image: newAvatarUrl
+         },
+         { new: true, runValidators: true } // Ensure it returns the new document
+      ).lean();
+
+      // 3. Check if the database actually found and updated the user
+      if (!updatedUser) {
+         console.error("❌ Mongoose Error: No user found with ID:", userId);
+         return { success: false, error: "User not found in database" };
+      }
+
+      console.log("✅ Successfully updated avatar in MongoDB!");
+
+      // 4. Purge the cache so the UI refreshes
+      revalidatePath("/CMS/profile");
+
+      return { success: true };
+   } catch (error) {
+      console.error("❌ Error updating avatar in MongoDB:", error);
+      return { success: false, error: "Database update failed" };
+   }
+}
