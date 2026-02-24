@@ -166,10 +166,10 @@ export default function ChangeAvatars({
             </div>
 
             {/* Body */}
-            <div className="p-5">
-               {/* ... (Keep Guidelines JSX) ... */}
+            {/* <div className="p-5">
+               ... (Keep Guidelines JSX) ... Comments
 
-               {/* Upload & Crop Area */}
+               Upload & Crop Area - Comments
                {!selectedImage ? (
                   <div
                      className="border-2 border-dashed border-gray-400/50 dark:border-gray-600/50 rounded-md p-10 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-white/50 dark:hover:bg-black/30 transition-all bg-white/30 dark:bg-black/10"
@@ -189,7 +189,7 @@ export default function ChangeAvatars({
                   </div>
                ) : (
                   <div className="flex flex-col items-center">
-                     {/* ... (Keep your Fake Crop Container & Zoom slider JSX) ... */}
+                     ... (Keep your Fake Crop Container & Zoom slider JSX) ... Comments
 
                      <div className="relative w-64 h-64 bg-black/10 dark:bg-black/30 rounded-full border-4 border-white/80 dark:border-gray-700 shadow-inner overflow-hidden flex items-center justify-center group">
                         <Image
@@ -207,6 +207,109 @@ export default function ChangeAvatars({
                            setFileToUpload(null);
                         }}
                         className="mt-6 text-xs font-medium text-red-500 hover:text-red-600 hover:underline"
+                     >
+                        Remove and choose another
+                     </button>
+                  </div>
+               )}
+            </div> */}
+            <div className="p-5">
+               {/* Guidelines Section */}
+               <div className="mb-5 bg-blue-50/50 dark:bg-blue-900/20 border border-blue-200/50 dark:border-blue-800/30 rounded-md p-4">
+                  <h4 className="text-sm font-semibold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
+                     ℹ️ Image Guidelines
+                  </h4>
+                  <ul className="text-xs text-gray-700 dark:text-gray-300 space-y-1 list-disc pl-4">
+                     <li>
+                        <strong>Dimensions:</strong> Recommended 400x400 pixels
+                        (1:1 Ratio).
+                     </li>
+                     <li>
+                        <strong>File Size:</strong> Maximum 2MB limit.
+                     </li>
+                     <li>
+                        <strong>Formats:</strong> JPEG, PNG, or WebP.
+                     </li>
+                  </ul>
+               </div>
+
+               {/* Upload & Crop Area */}
+               {!selectedImage ? (
+                  // State 1: Before Image Selection
+                  <div
+                     className="border-2 border-dashed border-gray-400/50 dark:border-gray-600/50 rounded-md p-10 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-white/50 dark:hover:bg-black/30 transition-all bg-white/30 dark:bg-black/10"
+                     onClick={() => fileInputRef.current.click()}
+                  >
+                     <span className="text-4xl mb-3">📁</span>
+                     <p className="text-sm font-medium text-gray-800 dark:text-gray-200">
+                        {/* Click to upload image */}
+                        {/* Drag & drop your image here */}
+                        Click to upload avatar
+                     </p>
+                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        {/* or drag and drop here */}
+                        {/* or browse from your device */}
+                        or drag & drop here
+                     </p>
+                     <input
+                        type="file"
+                        accept="image/png, image/jpeg, image/webp"
+                        className="hidden"
+                        ref={fileInputRef}
+                        onChange={handleImageChange}
+                     />
+                  </div>
+               ) : (
+                  // State 2: Crop Editor UI
+                  <div className="flex flex-col items-center">
+                     <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+                        Drag to reposition, use slider to zoom.
+                     </p>
+
+                     {/* Fake Crop Container */}
+                     <div className="relative w-64 h-64 bg-black/10 dark:bg-black/30 rounded-full border-4 border-white/80 dark:border-gray-700 shadow-inner overflow-hidden flex items-center justify-center group">
+                        <Image
+                           width={400}
+                           height={400}
+                           src={selectedImage}
+                           alt="Crop preview"
+                           className="w-full h-full object-cover opacity-80 cursor-move"
+                        />
+                        {/* Grid Lines for Crop guidance */}
+                        <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none opacity-0 group-hover:opacity-40 transition-opacity">
+                           <div className="border-r border-b border-white"></div>
+                           <div className="border-r border-b border-white"></div>
+                           <div className="border-b border-white"></div>
+                           <div className="border-r border-b border-white"></div>
+                           <div className="border-r border-b border-white"></div>
+                           <div className="border-b border-white"></div>
+                           <div className="border-r border-white"></div>
+                           <div className="border-r border-white"></div>
+                           <div></div>
+                        </div>
+                     </div>
+
+                     {/* Zoom Slider */}
+                     <div className="w-full mt-6 flex items-center gap-3 px-4">
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                           ➖
+                        </span>
+                        <input
+                           type="range"
+                           min="1"
+                           max="3"
+                           step="0.1"
+                           defaultValue="1"
+                           className="w-full h-1.5 bg-gray-300 dark:bg-gray-600 rounded-md appearance-none cursor-pointer outline-none"
+                        />
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                           ➕
+                        </span>
+                     </div>
+
+                     <button
+                        onClick={() => setSelectedImage(null)}
+                        className="mt-4 text-xs font-medium text-red-500 hover:text-red-600 hover:underline"
                      >
                         Remove and choose another
                      </button>
@@ -260,7 +363,7 @@ export default function ChangeAvatars({
                         Uploading...
                      </>
                   ) : (
-                     "Save Avatar"
+                     "Save Changes"
                   )}
                </button>
             </div>

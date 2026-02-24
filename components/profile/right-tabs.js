@@ -1,4 +1,24 @@
-export default function RightTabs({ tabs, activeTab, setActiveTab }) {
+"use client";
+
+import { useState } from "react";
+
+export default function RightTabs({ user }) {
+   const [activeTab, setActiveTab] = useState("personal");
+
+   const tabs = [
+      { id: "personal", label: "Personal Info" },
+      { id: "security", label: "Security" },
+      { id: "orders", label: "Orders" },
+      { id: "posts", label: "Posts" },
+      { id: "settings", label: "Settings" }
+   ];
+
+   // Reusable input styles (Glassmorphism + rounded-md)
+   const inputStyles =
+      "w-full px-4 py-2.5 bg-white/50 dark:bg-black/30 backdrop-blur-sm border border-white/40 dark:border-gray-600/50 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400";
+   const labelStyles =
+      "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5";
+
    return (
       <div className="md:col-span-8 lg:col-span-9 bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-white/50 dark:border-gray-700/50 rounded-md shadow-xl flex flex-col">
          {/* Tabs Header */}
@@ -38,8 +58,9 @@ export default function RightTabs({ tabs, activeTab, setActiveTab }) {
                         <label className={labelStyles}>Username</label>
                         <input
                            type="text"
-                           defaultValue="minhaz_siraz"
-                           className={inputStyles}
+                           defaultValue={`${user.name?.toLowerCase().replace(/\s+/g, "") || "user"}`}
+                           className={`${inputStyles} disabled:bg-gray-200 dark:disabled:bg-gray-700/50 disabled:text-gray-500 dark:disabled:text-gray-400 cursor-not-allowed`}
+                           disabled
                         />
                      </div>
                      <div className="sm:col-span-2">
@@ -47,7 +68,8 @@ export default function RightTabs({ tabs, activeTab, setActiveTab }) {
                         <input
                            type="email"
                            defaultValue={user.email}
-                           className={inputStyles}
+                           className={`${inputStyles} disabled:bg-gray-200 dark:disabled:bg-gray-700/50 disabled:text-gray-500 dark:disabled:text-gray-400 cursor-not-allowed`}
+                           disabled
                         />
                      </div>
                      <div className="sm:col-span-2">
