@@ -22,7 +22,7 @@ export default function AvatarMenusComps({ user, logout }) {
          href: "/CMS/profile",
          idol: <CgProfile />,
          desc: "Quick overview of all basic metrics and settings",
-         roles: ["admin", "editor"]
+         roles: ["admin", "editor", "subscriber"]
       },
       {
          name: "Manage Articles",
@@ -57,6 +57,13 @@ export default function AvatarMenusComps({ user, logout }) {
          href: "/CMS/settings",
          idol: <IoSettingsOutline />,
          desc: "Configure your account settings",
+         roles: ["admin"]
+      },
+      {
+         name: "Orders",
+         href: "/CMS/orders",
+         idol: <IoSettingsOutline />,
+         desc: "Oversee orders and transactions.",
          roles: ["admin"]
       }
    ];
