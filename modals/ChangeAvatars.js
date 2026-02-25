@@ -5,6 +5,8 @@ import { updateUserAvatar } from "@/app/actions/administrator/user-acts";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { MdOutlineCloudUpload } from "react-icons/md";
+import { RiGuideFill } from "react-icons/ri";
 
 export default function ChangeAvatars({
    userId, // IMPORTANT: Pass the user._id from the parent component!
@@ -151,7 +153,8 @@ export default function ChangeAvatars({
             {/* Header */}
             <div className="flex justify-between items-center p-5 border-b border-white/40 dark:border-gray-700/50">
                <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-                  Update Profile Picture
+                  {/* Update Profile Picture */}
+                  Upload an Avatar
                </h3>
                <button
                   onClick={() => {
@@ -159,9 +162,9 @@ export default function ChangeAvatars({
                      setSelectedImage(null);
                      setFileToUpload(null);
                   }}
-                  className="text-gray-500 hover:text-red-500 transition-colors text-xl font-bold"
+                  className="text-gray-500 hover:text-red-500 transition-colors cursor-pointer font-bold"
                >
-                  &times;
+                  {/* &times; */}✗
                </button>
             </div>
 
@@ -217,15 +220,14 @@ export default function ChangeAvatars({
                {/* Guidelines Section */}
                <div className="mb-5 bg-blue-50/50 dark:bg-blue-900/20 border border-blue-200/50 dark:border-blue-800/30 rounded-md p-4">
                   <h4 className="text-sm font-semibold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
-                     ℹ️ Image Guidelines
+                     <RiGuideFill /> Upload Guidelines
                   </h4>
                   <ul className="text-xs text-gray-700 dark:text-gray-300 space-y-1 list-disc pl-4">
                      <li>
-                        <strong>Dimensions:</strong> Recommended 400x400 pixels
-                        (1:1 Ratio).
+                        <strong>Dimensions:</strong> 400x400 pixels (1:1 ratio).
                      </li>
                      <li>
-                        <strong>File Size:</strong> Maximum 2MB limit.
+                        <strong>Per-file limit:</strong> 2MB.
                      </li>
                      <li>
                         <strong>Formats:</strong> JPEG, PNG, or WebP.
@@ -240,16 +242,19 @@ export default function ChangeAvatars({
                      className="border-2 border-dashed border-gray-400/50 dark:border-gray-600/50 rounded-md p-10 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-white/50 dark:hover:bg-black/30 transition-all bg-white/30 dark:bg-black/10"
                      onClick={() => fileInputRef.current.click()}
                   >
-                     <span className="text-4xl mb-3">📁</span>
+                     <span className="text-4xl mb-3">
+                        {/* 📁 */}
+                        <MdOutlineCloudUpload className="text-blue-500 text-6xl" />
+                     </span>
                      <p className="text-sm font-medium text-gray-800 dark:text-gray-200">
                         {/* Click to upload image */}
                         {/* Drag & drop your image here */}
-                        Click to upload avatar
+                        Upload a file
                      </p>
                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                         {/* or drag and drop here */}
                         {/* or browse from your device */}
-                        or drag & drop here
+                        Drag & drop or browse from your device
                      </p>
                      <input
                         type="file"
@@ -263,7 +268,8 @@ export default function ChangeAvatars({
                   // State 2: Crop Editor UI
                   <div className="flex flex-col items-center">
                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
-                        Drag to reposition, use slider to zoom.
+                        {/* Drag to reposition, use slider to zoom. */}
+                        Drag to place, slide to enlarge.
                      </p>
 
                      {/* Fake Crop Container */}
@@ -311,7 +317,7 @@ export default function ChangeAvatars({
                         onClick={() => setSelectedImage(null)}
                         className="mt-4 text-xs font-medium text-red-500 hover:text-red-600 hover:underline"
                      >
-                        Remove and choose another
+                        Invalid file. Please upload a valid one.
                      </button>
                   </div>
                )}
@@ -326,7 +332,7 @@ export default function ChangeAvatars({
                      setFileToUpload(null);
                   }}
                   disabled={isUploading}
-                  className="px-5 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white/50 dark:bg-gray-800/50 border border-white/50 dark:border-gray-600/50 rounded-md hover:bg-white/80 dark:hover:bg-gray-700 transition-all disabled:opacity-50"
+                  className="px-5 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white/50 dark:bg-gray-800/50 border border-white/50 dark:border-gray-600/50 rounded-md hover:bg-white/80 dark:hover:bg-gray-700 transition-all disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
                >
                   Cancel
                </button>
@@ -335,7 +341,7 @@ export default function ChangeAvatars({
                   disabled={!selectedImage || isUploading}
                   className={`px-5 py-2 text-sm font-medium text-white rounded-md shadow-lg transition-all border flex items-center gap-2 ${
                      selectedImage && !isUploading
-                        ? "bg-blue-600/90 border-blue-500/50 hover:bg-blue-700 active:scale-95"
+                        ? "bg-blue-600/90 border-blue-500/50 hover:bg-blue-700 active:scale-95 cursor-pointer"
                         : "bg-blue-400/50 border-transparent cursor-not-allowed"
                   }`}
                >

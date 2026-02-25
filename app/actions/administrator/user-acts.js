@@ -127,3 +127,39 @@ export async function updateUserAvatar(userId, newAvatarUrl) {
       return { success: false, error: "Database update failed" };
    }
 }
+
+export async function updateUserPersonalsInfo(userId, formData) {
+   await dbConnect();
+
+   try {
+      // Extract the updated fields from the form data
+      const name = formData.get("name");
+      const website = formData.get("website");
+
+      if (!name) {
+         return { success: false, message: "Name is required." };
+      }
+
+      // Update the user in the database
+      const updatedUser = await User.findByIdAndUpdate(
+         userId,
+         { name, website },
+         { new: true, runValidators: true }
+      ).lean();
+
+      if (!updatedUser) {
+         return { success: false, message: "User not found." };
+      }
+
+      // Refresh the page cache to show the new data instantly
+      revalidatePath("/CMS/profile");
+
+      return {
+         success: true,
+         message: "Your profile has been updated successfully."
+      };
+   } catch (error) {
+      console.error("Error updating personal info:", error);
+      return { success: false, message: "Failed to update profile." };
+   }
+}

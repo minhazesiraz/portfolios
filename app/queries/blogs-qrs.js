@@ -235,3 +235,30 @@ export async function getLatestThreeBlogs() {
 
    return blogs;
 }
+
+export async function getPostsByUserId(userId) {
+   await dbConnect();
+
+   try {
+      // Find all posts where the author matches the userId
+      // Use .select() to grab ONLY the fields you need for better performance
+      const posts = await Blog.find({ author: userId })
+         .select("titles slug published createdAt")
+         .sort({ createdAt: -1 }) // Sort by newest first
+         .lean();
+
+      if (!posts || posts.length === 0) return [];
+
+      // Map over the results to ensure they are plain JS objects for Next.js
+      return posts.map((post) => ({
+         _id: post._id.toString(), // Convert ObjectId to string
+         titles: post.titles,
+         slug: post.slug,
+         published: post.published,
+         createdAt: post.createdAt ? post.createdAt.toISOString() : null // Convert Date to string
+      }));
+   } catch (error) {
+      console.error("Error fetching user posts:", error);
+      return []; // Return empty array on error so your UI doesn't break
+   }
+}

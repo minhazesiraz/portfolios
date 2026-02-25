@@ -29,7 +29,7 @@ export const ADMIN_ROUTES = [
 export const EDITOR_ROUTES = [
    //  "/CMS",
    "/CMS/posts",
-   "/CMS/posts/[slug],"
+   "/CMS/posts/[slug]"
    //  "/CMS/profile"
 ];
 export const SUBSCRIBER_ROUTES = ["/CMS/profile"];

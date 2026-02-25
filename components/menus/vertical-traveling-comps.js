@@ -70,6 +70,12 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
          href: "/CMS/settings",
          idol: <IoSettingsOutline />,
          roles: ["admin"]
+      },
+      {
+         name: "Orders",
+         href: "/CMS/orders",
+         idol: <FaClockRotateLeft />,
+         roles: ["admin"]
       }
    ];
 

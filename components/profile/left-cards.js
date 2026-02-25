@@ -3,6 +3,7 @@
 import ChangeAvatars from "@/modals/ChangeAvatars";
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { MdOutlineCloudUpload } from "react-icons/md";
 
 export default function LeftCards({ user }) {
    // modals states
@@ -31,7 +32,8 @@ export default function LeftCards({ user }) {
                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
                         <span className="text-white text-xs font-medium tracking-wide">
                            {/* Change Avatar */}
-                           Change Avatars
+                           {/* Change Avatars */}
+                           <MdOutlineCloudUpload className="text-3xl" />
                         </span>
                      </div>
                   </div>
