@@ -134,7 +134,7 @@ export default function RightTabs({ user, posts }) {
          </div>
 
          {/* Tab Content Area */}
-         <div className="p-6 sm:p-8 flex-grow">
+         <div className="p-6 sm:p-8 grow">
             {activeTabs === "personals" && <PersonalsInfo user={user} />}
             {activeTabs === "security" && <SecuritySettings />}
             {activeTabs === "orders" && <Orders />}

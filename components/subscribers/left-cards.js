@@ -90,12 +90,16 @@ export default function LeftCards({ user }) {
                   {/* Email Verification Status Badge */}
                   <span
                      className={`px-4 py-1.5 text-xs font-semibold border rounded-md shadow-sm ${
-                        user.isVerified
+                        user.isVerified === true
                            ? "bg-white/60 dark:bg-black/40 text-blue-700 dark:text-blue-300 border-green-200/50 dark:border-green-800/50"
                            : "bg-white/60 dark:bg-black/40 text-blue-700 dark:text-blue-300 border-amber-200/50 dark:border-amber-800/50"
                      }`}
                   >
-                     {user.isVerified ? "Ultimate access" : "Limited access"}
+                     {user.role === "admin"
+                        ? "Ultimate access"
+                        : user.role === "editor"
+                          ? "Limited access"
+                          : "Limited access"}
                   </span>
                </div>
 

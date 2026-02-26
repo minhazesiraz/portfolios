@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CgProfile } from "react-icons/cg";
 import { FaRegChartBar } from "react-icons/fa6";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdAccountTree } from "react-icons/md";
-import { RiQuillPenAiFill } from "react-icons/ri";
+import { RiQuillPenAiFill, RiUserSettingsLine } from "react-icons/ri";
 import { SiManageiq } from "react-icons/si";
+import { TbTransactionEuro } from "react-icons/tb";
 
 export default function AvatarMenusComps({ user, logout }) {
    const [isOpen, setIsOpen] = useState(false);
@@ -18,51 +18,51 @@ export default function AvatarMenusComps({ user, logout }) {
 
    const dashboardLinks = [
       {
-         name: "Profile",
-         href: "/CMS/profile",
-         idol: <CgProfile />,
+         name: "Settings",
+         href: "/workspaces/subscribers",
+         idol: <RiUserSettingsLine />,
          desc: "Quick overview of all basic metrics and settings",
          roles: ["admin", "editor", "subscriber"]
       },
       {
          name: "Manage Articles",
-         href: "/CMS/blogs",
+         href: "/workspaces/blogs",
          idol: <SiManageiq />,
          desc: "Manage your articles and blogs",
          roles: ["admin", "editor"]
       },
       {
          name: "Create Article",
-         href: "/CMS/posts",
+         href: "/workspaces/posts",
          idol: <RiQuillPenAiFill />,
          desc: "Create new articles and blogs",
          roles: ["admin", "editor"]
       },
       {
          name: "Charts",
-         href: "/CMS/charts",
+         href: "/workspaces/charts",
          idol: <FaRegChartBar />,
          desc: "Detailed analytic data reviews management",
          roles: ["admin", "editor"]
       },
       {
          name: "Manage Accounts",
-         href: "/CMS/users",
+         href: "/workspaces/users",
          idol: <MdAccountTree />,
          desc: "Manage user accounts and permissions",
          roles: ["admin"]
       },
       {
          name: "Settings",
-         href: "/CMS/settings",
+         href: "/workspaces/settings",
          idol: <IoSettingsOutline />,
          desc: "Configure your account settings",
          roles: ["admin"]
       },
       {
          name: "Orders",
-         href: "/CMS/orders",
-         idol: <IoSettingsOutline />,
+         href: "/workspaces/orders",
+         idol: <TbTransactionEuro />,
          desc: "Oversee orders and transactions.",
          roles: ["admin"]
       }

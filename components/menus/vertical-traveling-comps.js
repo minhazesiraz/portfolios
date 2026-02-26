@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AiOutlineTeam } from "react-icons/ai";
-import { CgProfile } from "react-icons/cg";
 import { FaUser } from "react-icons/fa";
 import {
    FaBangladeshiTakaSign,
@@ -14,10 +13,10 @@ import {
 } from "react-icons/fa6";
 import { GrServicePlay } from "react-icons/gr";
 import { ImParagraphCenter } from "react-icons/im";
-import { IoSettingsOutline } from "react-icons/io5";
 import { MdAccountTree } from "react-icons/md";
-import { RiQuillPenAiFill } from "react-icons/ri";
+import { RiQuillPenAiFill, RiUserSettingsLine } from "react-icons/ri";
 import { SiAutocannon, SiManageiq, SiWorkplace } from "react-icons/si";
+import { TbTransactionEuro } from "react-icons/tb";
 
 // Assuming SearchComps is still a client component and imported correctly
 // import SearchComps from "@/components/blogs/search-comps"; // Uncomment if SearchComps is a file you have
@@ -36,45 +35,45 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
 
    const dashboardLinks = [
       {
-         name: "Profile",
-         href: "/CMS/profile",
-         idol: <CgProfile />,
-         roles: ["admin", "editor"]
+         name: "Settings",
+         href: "/workspaces/subscribers",
+         idol: <RiUserSettingsLine />,
+         roles: ["admin", "editor", "subscriber"]
       },
       {
          name: "Manage Articles",
-         href: "/CMS/blogs",
+         href: "/workspaces/blogs",
          idol: <SiManageiq />,
          roles: ["admin", "editor"]
       },
       {
          name: "Create Article",
-         href: "/CMS/posts",
+         href: "/workspaces/posts",
          idol: <RiQuillPenAiFill />,
          roles: ["admin", "editor"]
       },
       {
          name: "Charts",
-         href: "/CMS/charts",
+         href: "/workspaces/charts",
          idol: <FaRegChartBar />,
          roles: ["admin", "editor"]
       },
       {
          name: "Manage Accounts",
-         href: "/CMS/users",
+         href: "/workspaces/users",
          idol: <MdAccountTree />,
          roles: ["admin"]
       },
       {
-         name: "Settings",
-         href: "/CMS/settings",
-         idol: <IoSettingsOutline />,
+         name: "Manage Orders",
+         href: "/workspaces/orders",
+         idol: <FaClockRotateLeft />,
          roles: ["admin"]
       },
       {
-         name: "Orders",
-         href: "/CMS/orders",
-         idol: <FaClockRotateLeft />,
+         name: "Orders & Billing",
+         href: "/workspaces/transactions",
+         idol: <TbTransactionEuro />,
          roles: ["admin"]
       }
    ];

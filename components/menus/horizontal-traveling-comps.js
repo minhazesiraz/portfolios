@@ -7,7 +7,6 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AiOutlineTeam } from "react-icons/ai";
-import { CgProfile } from "react-icons/cg";
 import { FaUser } from "react-icons/fa";
 import {
    FaBangladeshiTakaSign,
@@ -16,10 +15,10 @@ import {
 } from "react-icons/fa6";
 import { GrServicePlay } from "react-icons/gr";
 import { ImParagraphCenter } from "react-icons/im";
-import { IoSettingsOutline } from "react-icons/io5";
 import { MdAccountTree } from "react-icons/md";
-import { RiQuillPenAiFill } from "react-icons/ri";
+import { RiQuillPenAiFill, RiUserSettingsLine } from "react-icons/ri";
 import { SiAutocannon, SiManageiq, SiWorkplace } from "react-icons/si";
+import { TbTransactionEuro } from "react-icons/tb";
 // import SearchComps from "../blogs/search-comps";
 
 export default function HorizontalTravelingComps({ avatar, logout, session }) {
@@ -42,46 +41,46 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
    const dashboardLinks = [
       // GENERAL (non-admin)
       {
-         name: "Profile",
-         href: "/CMS/profile",
-         idol: <CgProfile />,
-         roles: ["admin", "editor"]
+         name: "Settings",
+         href: "/workspaces/subscribers",
+         idol: <RiUserSettingsLine />,
+         roles: ["admin", "editor", "subscriber"]
       },
       {
          name: "Manage Articles",
-         href: "/CMS/blogs",
+         href: "/workspaces/blogs",
          idol: <SiManageiq />,
          roles: ["admin", "editor"]
       },
       {
          name: "Create Article",
-         href: "/CMS/posts",
+         href: "/workspaces/posts",
          idol: <RiQuillPenAiFill />,
          roles: ["admin", "editor"]
       },
       // ANALYTICS (non-admin)
       {
          name: "Charts",
-         href: "/CMS/charts",
+         href: "/workspaces/charts",
          idol: <FaRegChartBar />,
          roles: ["admin", "editor"]
       },
       // ADMIN (only for admin users)
       {
          name: "Manage Accounts",
-         href: "/CMS/users",
+         href: "/workspaces/users",
          idol: <MdAccountTree />,
          roles: ["admin"]
       },
       {
          name: "Settings",
-         href: "/CMS/settings",
-         idol: <IoSettingsOutline />,
+         href: "/workspaces/settings",
+         idol: <TbTransactionEuro />,
          roles: ["admin"]
       },
       {
-         name: "Orders",
-         href: "/CMS/orders",
+         name: "Manage Orders",
+         href: "/workspaces/orders",
          idol: <FaClockRotateLeft />,
          roles: ["admin"]
       }

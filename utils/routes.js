@@ -20,19 +20,19 @@ export const PUBLIC_ROUTES = [
    "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap"
 ];
 export const ADMIN_ROUTES = [
-   //  "/CMS",
-   "/CMS/settings",
-   "/CMS/users",
-   "/CMS/users/[_id]",
-   "/CMS/charts"
+   //  "/workspaces",
+   "/workspaces/settings",
+   "/workspaces/users",
+   "/workspaces/users/[_id]",
+   "/workspaces/charts"
 ];
 export const EDITOR_ROUTES = [
-   //  "/CMS",
-   "/CMS/posts",
-   "/CMS/posts/[slug]"
-   //  "/CMS/profile"
+   //  "/workspaces",
+   "/workspaces/posts",
+   "/workspaces/posts/[slug]"
+   //  "/workspaces/profile"
 ];
-export const SUBSCRIBER_ROUTES = ["/CMS/profile"];
+export const SUBSCRIBER_ROUTES = ["/workspaces/subscribers"];
 export const VERIFIED_ROUTES = [
    //  "/accounts/awaiting-confirmation",
    //  "/api/auth/providers",
