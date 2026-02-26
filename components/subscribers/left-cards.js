@@ -14,7 +14,7 @@ export default function LeftCards({ user }) {
    return (
       <>
          <div className="md:col-span-4 lg:col-span-3">
-            <div className="bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-white/50 dark:border-gray-700/50 rounded-md shadow-xl p-6 text-center sticky top-6">
+            <div className="bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-white/50 dark:border-gray-700/50 rounded-md shadow-xl p-6 text-center sticky">
                {/* AVATAR SECTION - Redesigned for maximum effectiveness */}
                <div className="relative inline-block group mb-2">
                   {/* Image Wrapper for Hover Effect */}

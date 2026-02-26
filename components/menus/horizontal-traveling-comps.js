@@ -16,7 +16,11 @@ import {
 import { GrServicePlay } from "react-icons/gr";
 import { ImParagraphCenter } from "react-icons/im";
 import { MdAccountTree } from "react-icons/md";
-import { RiQuillPenAiFill, RiUserSettingsLine } from "react-icons/ri";
+import {
+   RiProgress2Line,
+   RiQuillPenAiFill,
+   RiUserSettingsLine
+} from "react-icons/ri";
 import { SiAutocannon, SiManageiq, SiWorkplace } from "react-icons/si";
 import { TbTransactionEuro } from "react-icons/tb";
 // import SearchComps from "../blogs/search-comps";
@@ -44,6 +48,12 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          name: "Settings",
          href: "/workspaces/subscribers",
          idol: <RiUserSettingsLine />,
+         roles: ["admin", "editor", "subscriber"]
+      },
+      {
+         name: "Milestones",
+         href: "/workspaces/milestones",
+         idol: <RiProgress2Line />,
          roles: ["admin", "editor", "subscriber"]
       },
       {

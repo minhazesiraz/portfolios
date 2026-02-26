@@ -394,7 +394,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-export default function OrdersAndBilling() {
+export default function OrdersAndBilling({ orders }) {
    // সর্টিং ট্র্যাক করার জন্য নতুন স্টেট ("default", "asc" বা "desc")
    const [sortOrder, setSortOrder] = useState("default");
 
@@ -429,32 +429,34 @@ export default function OrdersAndBilling() {
       }
    ];
 
-   const orders = [
-      {
-         _id: "ORD-798234",
-         service: {
-            heading: "UI/UX Design",
-            shortDesc:
-               "Designing intuitive, engaging interfaces that prioritize user needs and aesthetics.",
-            picture: "https://i.ibb.co.com/Dg9HzCx7/ui-ux-design.jpg"
-         },
-         billing: { amount: "$450.00", date: "2026-02-24" },
-         status: "In Progress"
-      },
-      {
-         _id: "ORD-349857",
-         service: {
-            heading: "Web Development",
-            shortDesc:
-               "Building responsive, fast, and scalable web applications from scratch.",
-            picture:
-               "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=200&q=80",
-            liveLink: "https://www.minhazesiraz.com/"
-         },
-         billing: { amount: "$850.00", date: "2026-01-15" },
-         status: "Completed"
-      }
-   ];
+   //  const orders = [
+   //     {
+   //        _id: "ORD-798234",
+   //        service: {
+   //           heading: "UI/UX Design",
+   //           shortDesc:
+   //              "Designing intuitive, engaging interfaces that prioritize user needs and aesthetics.",
+   //           picture: "https://i.ibb.co.com/Dg9HzCx7/ui-ux-design.jpg"
+   //        },
+   //        billing: { amount: "$450.00", date: "2026-02-24" },
+   //        status: "In Progress"
+   //     },
+   //     {
+   //        _id: "ORD-349857",
+   //        service: {
+   //           heading: "Web Development",
+   //           shortDesc:
+   //              "Building responsive, fast, and scalable web applications from scratch.",
+   //           picture:
+   //              "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=200&q=80",
+   //           liveLink: "https://www.minhazesiraz.com/",
+   //           filesLink: "https://drive.google.com/...",
+   //           hasReviewed: false
+   //        },
+   //        billing: { amount: "$850.00", date: "2026-01-15" },
+   //        status: "Completed"
+   //     }
+   //  ];
 
    // --- সর্টিং লজিক (Amount এর উপর ভিত্তি করে) ---
    const sortedTransactions = [...transactions].sort((a, b) => {
@@ -489,6 +491,16 @@ export default function OrdersAndBilling() {
          return "bg-blue-100/80 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-400 dark:border-blue-800/50";
       return "bg-amber-100/80 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800/50";
    };
+
+   if (!orders || orders.length === 0) {
+      return (
+         <div className="mt-10 text-center">
+            <p className="text-gray-500">
+               You haven't submitted any orders yet.
+            </p>
+         </div>
+      );
+   }
 
    return (
       <div className="animate-in fade-in duration-300 space-y-8 max-w-5xl">
@@ -711,6 +723,7 @@ export default function OrdersAndBilling() {
                      key={order._id}
                      className="bg-white/40 dark:bg-black/30 backdrop-blur-sm rounded-md border border-white/50 dark:border-gray-600/50 p-4 shadow-sm flex flex-col md:flex-row gap-5 transition-all hover:bg-white/50 dark:hover:bg-black/40"
                   >
+                     {/* 1. Service Image */}
                      <div className="flex-shrink-0 w-full md:w-32 h-24 relative rounded-md overflow-hidden border border-white/40 dark:border-gray-700/50 shadow-sm">
                         <Image
                            src={order.service.picture}
@@ -719,6 +732,8 @@ export default function OrdersAndBilling() {
                            className="object-cover"
                         />
                      </div>
+
+                     {/* 2. Service Info & Links */}
                      <div className="flex-grow flex flex-col justify-between">
                         <div>
                            <div className="flex justify-between items-start gap-2">
@@ -735,6 +750,7 @@ export default function OrdersAndBilling() {
                               {order.service.shortDesc}
                            </p>
                         </div>
+
                         <div className="flex flex-wrap items-center justify-between gap-4 mt-3">
                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-gray-500 dark:text-gray-400">
                               <p>
@@ -751,12 +767,13 @@ export default function OrdersAndBilling() {
                                  </span>
                               </p>
                            </div>
-                           {order.service.liveLink && (
+
+                           {/* 🔴 Dynamic Action Buttons Group */}
+                           <div className="flex flex-wrap gap-2">
+                              {/* NEW: Support Tickets Button (Always available for active/past orders) */}
                               <a
-                                 href={order.service.liveLink}
-                                 target="_blank"
-                                 rel="noopener noreferrer"
-                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800/50 rounded-md hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors shadow-sm"
+                                 href={`?tabs=tickets&orderId=${order._id}`}
+                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200 bg-white/50 dark:bg-black/40 border border-gray-300/50 dark:border-gray-600/50 rounded-md hover:bg-white/80 dark:hover:bg-black/60 transition-colors shadow-sm"
                               >
                                  <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -769,14 +786,117 @@ export default function OrdersAndBilling() {
                                     <path
                                        strokeLinecap="round"
                                        strokeLinejoin="round"
-                                       d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                                       d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z"
                                     />
                                  </svg>
-                                 View Live Project
+                                 Support Ticket
                               </a>
-                           )}
+
+                              {/* Live Link Button */}
+                              {order.service.liveLink && (
+                                 <a
+                                    href={order.service.liveLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800/50 rounded-md hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors shadow-sm"
+                                 >
+                                    <svg
+                                       xmlns="http://www.w3.org/2000/svg"
+                                       fill="none"
+                                       viewBox="0 0 24 24"
+                                       strokeWidth={2}
+                                       stroke="currentColor"
+                                       className="w-3.5 h-3.5"
+                                    >
+                                       <path
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                                       />
+                                    </svg>
+                                    View Project
+                                 </a>
+                              )}
+
+                              {/* Download Files Button */}
+                              {order.status === "Completed" &&
+                                 order.service.filesLink && (
+                                    <a
+                                       href={order.service.filesLink}
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-green-700 dark:text-green-300 bg-green-50/80 dark:bg-green-900/30 border border-green-200 dark:border-green-800/50 rounded-md hover:bg-green-100 dark:hover:bg-green-900/50 transition-colors shadow-sm"
+                                    >
+                                       <svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          fill="none"
+                                          viewBox="0 0 24 24"
+                                          strokeWidth={2.5}
+                                          stroke="currentColor"
+                                          className="w-3.5 h-3.5"
+                                       >
+                                          <path
+                                             strokeLinecap="round"
+                                             strokeLinejoin="round"
+                                             d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+                                          />
+                                       </svg>
+                                       Download Files
+                                    </a>
+                                 )}
+
+                              {/* 🔴 NEW: Review Logic (One review per order) */}
+                              {order.status === "Completed" &&
+                                 !order.hasReviewed && (
+                                    <button
+                                       onClick={() =>
+                                          (window.location.href = `?tabs=reviews&orderId=${order._id}`)
+                                       }
+                                       className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800/50 rounded-md hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors shadow-sm"
+                                    >
+                                       <svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          fill="none"
+                                          viewBox="0 0 24 24"
+                                          strokeWidth={2}
+                                          stroke="currentColor"
+                                          className="w-3.5 h-3.5"
+                                       >
+                                          <path
+                                             strokeLinecap="round"
+                                             strokeLinejoin="round"
+                                             d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385c.148.621-.531 1.115-1.071.8l-4.786-2.775a.562.562 0 00-.542 0l-4.786 2.775c-.54.315-1.219-.179-1.071-.8l1.285-5.385a.563.563 0 00-.182-.557l-4.204-3.602c-.38-.325-.178-.948.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
+                                          />
+                                       </svg>
+                                       Write Review
+                                    </button>
+                                 )}
+
+                              {order.status === "Completed" &&
+                                 order.hasReviewed && (
+                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/50 rounded-md cursor-not-allowed opacity-80">
+                                       <svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          fill="none"
+                                          viewBox="0 0 24 24"
+                                          strokeWidth={2.5}
+                                          stroke="currentColor"
+                                          className="w-3.5 h-3.5"
+                                       >
+                                          <path
+                                             strokeLinecap="round"
+                                             strokeLinejoin="round"
+                                             d="M4.5 12.75l6 6 9-13.5"
+                                          />
+                                       </svg>
+                                       Review Submitted
+                                    </span>
+                                 )}
+                           </div>
                         </div>
                      </div>
+
+                     {/* 3. Price & Status (Desktop) */}
                      <div className="flex-shrink-0 flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 md:border-l border-white/40 dark:border-gray-600/50 pt-3 md:pt-0 md:pl-5 mt-2 md:mt-0 min-w-[120px]">
                         <div className="text-left md:text-right">
                            <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">

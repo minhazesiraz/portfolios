@@ -21,18 +21,28 @@ export const PUBLIC_ROUTES = [
 ];
 export const ADMIN_ROUTES = [
    //  "/workspaces",
-   "/workspaces/settings",
-   "/workspaces/users",
-   "/workspaces/users/[_id]",
-   "/workspaces/charts"
+   //  "/workspaces/subscribers",
+   //  "/workspaces/blogs",
+   //  "/workspaces/posts",
+   //  "/workspaces/posts/[slug]",
+   //  "/workspaces/charts",
+   //  "/workspaces/users",
+   //  "/workspaces/users/[_id]",
+   //  "/workspaces/orders",
+   //  "/workspaces/transactions"
 ];
 export const EDITOR_ROUTES = [
    //  "/workspaces",
+   //  "/workspaces/subscribers",
+   "/workspaces/blogs",
    "/workspaces/posts",
-   "/workspaces/posts/[slug]"
-   //  "/workspaces/profile"
+   "/workspaces/posts/[slug]",
+   "/workspaces/charts"
 ];
-export const SUBSCRIBER_ROUTES = ["/workspaces/subscribers"];
+export const SUBSCRIBER_ROUTES = [
+   "/workspaces/subscribers",
+   "/workspaces/milestones"
+];
 export const VERIFIED_ROUTES = [
    //  "/accounts/awaiting-confirmation",
    //  "/api/auth/providers",

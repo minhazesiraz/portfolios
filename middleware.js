@@ -153,7 +153,7 @@ async function logToTelegram(error, requestId) {
          body: JSON.stringify({ chat_id: chatId, text: message })
       });
    } catch (err) {
-      console.error("Failed to send log to Telegram:", err);
+      // console.error("Failed to send log to Telegram:", err);
    }
 }
 
@@ -171,7 +171,7 @@ export default auth(async (req) => {
       const role = user?.role;
       const isVerified = user?.isVerified;
 
-      console.log("\n user in middleware:", user, "RequestId:", requestId);
+      // console.log("\n user in middleware:", user, "RequestId:", requestId);
 
       // custom error handling
       // if (req.nextUrl.pathname.includes("test")) {
@@ -254,7 +254,10 @@ export default auth(async (req) => {
          return NextResponse.redirect(new URL("/", nextUrl));
       }
 
-      if (isSubscriberPage && !["admin", "subscriber"].includes(role)) {
+      if (
+         isSubscriberPage &&
+         !["admin", "editor", "subscriber"].includes(role)
+      ) {
          return NextResponse.redirect(new URL("/", nextUrl));
       }
 

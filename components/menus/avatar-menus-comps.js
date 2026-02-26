@@ -6,7 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { FaRegChartBar } from "react-icons/fa6";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdAccountTree } from "react-icons/md";
-import { RiQuillPenAiFill, RiUserSettingsLine } from "react-icons/ri";
+import {
+   RiProgress2Line,
+   RiQuillPenAiFill,
+   RiUserSettingsLine
+} from "react-icons/ri";
 import { SiManageiq } from "react-icons/si";
 import { TbTransactionEuro } from "react-icons/tb";
 
@@ -22,6 +26,12 @@ export default function AvatarMenusComps({ user, logout }) {
          href: "/workspaces/subscribers",
          idol: <RiUserSettingsLine />,
          desc: "Quick overview of all basic metrics and settings",
+         roles: ["admin", "editor", "subscriber"]
+      },
+      {
+         name: "Milestones",
+         href: "/workspaces/milestones",
+         idol: <RiProgress2Line />,
          roles: ["admin", "editor", "subscriber"]
       },
       {
