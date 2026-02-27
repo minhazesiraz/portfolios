@@ -25,6 +25,7 @@ export default async function LogoutComps() {
       <form action={handleLogout}>
          <button
             type="submit"
+            suppressHydrationWarning // 🔴 FIX: এই লাইনটি যুক্ত করা হয়েছে
             className="flex w-full items-center md:px-3 my-1 text-gray-600 transition-colors duration-300 transform rounded-lg dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700 cursor-pointer"
          >
             <BiLogInCircle className="w-5 h-5" />

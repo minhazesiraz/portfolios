@@ -44,6 +44,7 @@ export default function LeftCards({ user }) {
                   {/* Floating Edit Button (Persistent for Mobile, highly clickable) */}
                   <button
                      onClick={() => setIsOpen(true)}
+                     suppressHydrationWarning // 🔴 FIX: এই লাইনটি যুক্ত করা হয়েছে
                      className="absolute bottom-0 right-0 p-2 bg-blue-600 hover:bg-blue-700 text-white rounded-full border-4 border-white dark:border-gray-800 shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer z-10"
                      //  title="Change Avatars"
                   >

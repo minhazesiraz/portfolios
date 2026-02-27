@@ -159,7 +159,7 @@ export default function RightTabs({ user, posts, orders }) {
                <div className="absolute left-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-r from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pl-2">
                   <button
                      onClick={() => scrollTabs("left")}
-                     className="flex justify-center items-center w-8 h-8 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all focus:outline-none"
+                     className="flex justify-center items-center w-8 h-8 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all focus:outline-none cursor-pointer"
                      aria-label="Scroll left"
                   >
                      <svg
@@ -181,7 +181,7 @@ export default function RightTabs({ user, posts, orders }) {
             )}
 
             {/* Tabs Container */}
-            <div
+            {/* <div
                ref={tabsContainerRef}
                onScroll={handleScroll}
                className="flex gap-2 sm:gap-3 px-4 sm:px-6 py-4 overflow-x-auto hide-scroll snap-x snap-mandatory scroll-smooth"
@@ -190,6 +190,7 @@ export default function RightTabs({ user, posts, orders }) {
                   <button
                      key={jobs.identifier}
                      onClick={(e) => handleTabSelect(jobs.identifier, e)}
+                     suppressHydrationWarning // 🔴 FIX: এই লাইনটি যুক্ত করা হয়েছে
                      className={`
                   snap-center flex items-center justify-center whitespace-nowrap px-5 py-2.5 rounded-md text-sm font-semibold transition-all duration-300 cursor-pointer shrink-0 
                   ${
@@ -202,6 +203,43 @@ export default function RightTabs({ user, posts, orders }) {
                      {jobs.labels}
                   </button>
                ))}
+            </div> */}
+
+            {/* Tabs Container (📱 Mobile: Grid | 💻 Desktop: Horizontal Scroll) */}
+            <div
+               ref={tabsContainerRef}
+               onScroll={handleScroll}
+               className={`
+      /* 📱 মোবাইলের জন্য: গ্রিড লেআউট (প্রতি লাইনে ৩টি বাটন) */
+      grid grid-cols-3 gap-2 px-3 py-4 w-full
+      /* 💻 ডেস্কটপের জন্য: ফ্লেক্স এবং হরাইজন্টাল স্ক্রল */
+      md:flex md:flex-nowrap md:gap-3 md:px-6 md:overflow-x-auto hide-scroll md:snap-x md:snap-mandatory md:scroll-smooth md:touch-pan-x
+   `}
+            >
+               {visibleTabs.map((jobs) => (
+                  <button
+                     key={jobs.identifier}
+                     onClick={(e) => handleTabSelect(jobs.identifier, e)} // ডেস্কটপের স্ক্রল লজিক কাজ করবে
+                     suppressHydrationWarning // 🔴 Hydration Warning Fix
+                     className={`
+            flex items-center justify-center text-center rounded-lg transition-all duration-300 cursor-pointer
+            
+            /* 📱 মোবাইলের স্টাইল: ফিক্সড হাইট, ছোট টেক্সট, টেক্সট র‍্যাপিং */
+            w-full h-12 px-1 text-[11px] font-semibold leading-tight whitespace-normal active:scale-95
+            
+            /* 💻 ডেস্কটপের স্টাইল: অটো উইডথ, এক লাইনে টেক্সট, স্ন্যাপ সেন্টার */
+            md:w-auto md:h-auto md:px-5 md:py-2.5 md:text-sm md:whitespace-nowrap md:shrink-0 md:snap-center
+            
+            ${
+               activeTabs === jobs.identifier
+                  ? "bg-blue-50 dark:bg-blue-900/30 border-2 md:border border-blue-600 dark:border-blue-400 text-blue-700 dark:text-blue-300 shadow-sm"
+                  : "bg-white/50 dark:bg-black/20 border border-white/60 dark:border-gray-600/50 text-gray-600 dark:text-gray-300 hover:bg-white/90 dark:hover:bg-black/40 hover:border-blue-300 dark:hover:border-blue-500/60"
+            }
+         `}
+                  >
+                     {jobs.labels}
+                  </button>
+               ))}
             </div>
 
             {/* ➡️ Right Arrow Button */}
@@ -209,7 +247,8 @@ export default function RightTabs({ user, posts, orders }) {
                <div className="absolute right-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-l from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pr-2">
                   <button
                      onClick={() => scrollTabs("right")}
-                     className="flex justify-center items-center w-8 h-8 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all focus:outline-none"
+                     suppressHydrationWarning // 🔴 FIX: এই লাইনটি যুক্ত করা হয়েছে
+                     className="flex justify-center items-center w-8 h-8 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all focus:outline-none cursor-pointer"
                      aria-label="Scroll right"
                   >
                      <svg
