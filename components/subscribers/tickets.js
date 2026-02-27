@@ -360,7 +360,7 @@ export default function Tickets({ user, orders }) {
                                  <span className="text-3xl block mb-2 opacity-50">
                                     📭
                                  </span>
-                                 You don't have any support tickets yet.
+                                 You don&apos;t have any support tickets yet.
                               </td>
                            </tr>
                         )}

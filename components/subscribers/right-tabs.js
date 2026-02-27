@@ -1,73 +1,6 @@
-// "use client";
-
-// import { useState } from "react";
-// import Orders from "./orders";
-// import PersonalsInfo from "./personals-info";
-// import Posts from "./posts";
-// import Reviews from "./Reviews";
-// import SecuritySettings from "./security-settings";
-// import Settings from "./settings";
-
-// export default function RightTabs({ user, posts }) {
-//    const [activeTabs, setActiveTabs] = useState("personals");
-
-//    // সব ট্যাবের লিস্ট তৈরি করেছি। যেগুলোতে 'roles' নেই, সেগুলো সবাই দেখতে পাবে।
-//    const allTabs = [
-//       { identifier: "personals", labels: "Personal Info" },
-//       { identifier: "security", labels: "Security" },
-//       { identifier: "orders", labels: "Orders" },
-//       { identifier: "reviews", labels: "Reviews" },
-//       // শুধুমাত্র editor এবং admin এই ট্যাবটি দেখতে পারবে
-//       { identifier: "posts", labels: "Posts", roles: ["admin", "editor"] },
-//       { identifier: "settings", labels: "Settings" }
-//    ];
-
-//    // ইউজারের রোল অনুযায়ী ট্যাবগুলো ফিল্টার করে নিচ্ছি
-//    const visibleTabs = allTabs.filter((jobs) => {
-//       // যদি ট্যাবে কোনো specific role ডিফাইন করা না থাকে, তবে সবাই দেখতে পাবে
-//       if (!jobs.roles) return true;
-//       // যদি role ডিফাইন করা থাকে, তবে ইউজারের রোলটি সেই অ্যারের মধ্যে থাকতে হবে
-//       return jobs.roles.includes(user?.role);
-//    });
-
-//    return (
-//       <div className="md:col-span-8 lg:col-span-9 bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-white/50 dark:border-gray-700/50 rounded-md shadow-xl flex flex-col">
-//          {/* Tabs Header */}
-//          <div className="flex overflow-x-auto hide-scrollbar border-b border-white/40 dark:border-gray-700/50 p-4 gap-2">
-//             {/* এখন map করার সময় visibleTabs ব্যবহার করছি */}
-//             {visibleTabs.map((jobs) => (
-//                <button
-//                   key={jobs.identifier}
-//                   onClick={() => setActiveTabs(jobs.identifier)}
-//                   className={`whitespace-nowrap px-5 py-2.5 rounded-md text-sm font-semibold transition-all duration-200 cursor-pointer ${
-//                      activeTabs === jobs.identifier
-//                         ? "bg-blue-600/90 text-white shadow-lg shadow-blue-500/30 border border-blue-500/50"
-//                         : "bg-white/30 dark:bg-black/20 text-gray-700 dark:text-gray-300 hover:bg-white/60 dark:hover:bg-black/40 border border-transparent hover:border-white/40 dark:hover:border-gray-600/50"
-//                   }`}
-//                >
-//                   {jobs.labels}
-//                </button>
-//             ))}
-//          </div>
-
-//          {/* Tab Content Area */}
-//          <div className="p-6 sm:p-8 flex-grow">
-//             {activeTabs === "personals" && <PersonalsInfo user={user} />}
-//             {activeTabs === "security" && <SecuritySettings />}
-//             {activeTabs === "orders" && <Orders />}
-//             {activeTabs === "reviews" && <Reviews user={user} />}
-
-//             {/* Posts ট্যাবটিতে ক্লিক করলে কম্পোনেন্টটি লোড হবে */}
-//             {activeTabs === "posts" && <Posts posts={posts} />}
-
-//             {activeTabs === "settings" && <Settings />}
-//          </div>
-//       </div>
-//    );
-// }
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FilesHub from "./files&assets";
 import Invoices from "./invoices";
 import Milestones from "./milestones";
@@ -82,33 +15,13 @@ import Tickets from "./tickets";
 export default function RightTabs({ user, posts, orders }) {
    const [activeTabs, setActiveTabs] = useState("personals");
 
+   const tabsContainerRef = useRef(null);
+   const [showLeftArrow, setShowLeftArrow] = useState(false);
+   const [showRightArrow, setShowRightArrow] = useState(true);
+
    const hasPendingReview = orders?.some(
       (order) => order.status === "Completed" && !order.hasReviewed
    );
-
-   //   const allTabs = [
-   //     // ১. মূল ড্যাশবোর্ড / ক্লায়েন্টের সবচেয়ে প্রয়োজনীয় জিনিস
-   //     // { identifier: "roadmap", labels: "Project Roadmap" }, // যদি আপনি Roadmap কম্পোনেন্টটি যুক্ত করে থাকেন
-   //     { identifier: "orders", labels: "Orders" },
-   //     // Invoices & Billing
-   //     { identifier: "invoices-billing", labels: "Billing" },
-   //     { identifier: "tickets", labels: "Tickets" },
-
-   //     // ২. কন্ডিশনাল অ্যাকশন
-   //     // 🔴 যদি রিভিউ বাকি থাকে, তবেই Reviews ট্যাবটি শো করবে
-   //     ...(hasPendingReview
-   //        ? [{ identifier: "reviews", labels: "Write a Reviews" }]
-   //        : []),
-
-   //     // ৩. অ্যাডমিন টুলস
-   //     { identifier: "posts", labels: "Posts", roles: ["admin", "editor"] },
-   //     { identifier: "files", labels: "Files & Assets" },
-   //     { identifier: "milestones", labels: "Milestones" },
-
-   //     // ৪. ইউজার সেটিংস (সবচেয়ে কম ব্যবহৃত, তাই শেষে রাখা ভালো)
-   //     { identifier: "personals", labels: "About You" },
-   //     { identifier: "security-settings", labels: "Security Settings" }
-   //  ];
 
    const allTabs = [
       // ১. Project Core (Highest Priority for Clients)
@@ -163,6 +76,45 @@ export default function RightTabs({ user, posts, orders }) {
       return tab.roles.includes(user?.role);
    });
 
+   // স্ক্রল পজিশন চেক করে অ্যারো বাটনগুলো হাইড/শো করার ফাংশন
+   const handleScroll = () => {
+      if (tabsContainerRef.current) {
+         const { scrollLeft, scrollWidth, clientWidth } =
+            tabsContainerRef.current;
+         setShowLeftArrow(scrollLeft > 2); // যদি একটুও ডানদিকে স্ক্রল হয়, লেফট অ্যারো দেখাবে
+         setShowRightArrow(
+            Math.ceil(scrollLeft + clientWidth) < scrollWidth - 2
+         ); // একদম শেষে পৌঁছালে রাইট অ্যারো লুকাবে
+      }
+   };
+
+   useEffect(() => {
+      handleScroll(); // প্রথমবার লোড হওয়ার সময় চেক করবে
+      window.addEventListener("resize", handleScroll); // স্ক্রিন ছোট-বড় হলে চেক করবে
+      return () => window.removeEventListener("resize", handleScroll);
+   }, [visibleTabs]);
+
+   // অ্যারো বাটনে ক্লিক করলে স্ক্রল করার ফাংশন
+   const scrollTabs = (direction) => {
+      if (tabsContainerRef.current) {
+         const scrollAmount = 200; // কতোটুকু স্ক্রল হবে (পিক্সেল)
+         tabsContainerRef.current.scrollBy({
+            left: direction === "left" ? -scrollAmount : scrollAmount,
+            behavior: "smooth"
+         });
+      }
+   };
+
+   // ট্যাবে ক্লিক করলে সেটিংস আপডেট করা এবং ট্যাবটিকে স্ক্রিনের মাঝখানে নিয়ে আসা
+   const handleTabSelect = (identifier, e) => {
+      handleTabClick(identifier); // আপনার আগের লজিক
+      e.currentTarget.scrollIntoView({
+         behavior: "smooth",
+         block: "nearest",
+         inline: "center" // ক্লিক করা ট্যাবকে মাঝখানে নিয়ে আসবে
+      });
+   };
+
    // ১. পেজ লোড হওয়ার সময় URL Query Parameter (?tabs=) চেক করা
    useEffect(() => {
       // 🔴 FIX: hash এর পরিবর্তে search ব্যবহার করা হয়েছে
@@ -190,31 +142,60 @@ export default function RightTabs({ user, posts, orders }) {
 
    return (
       <div className="md:col-span-8 lg:col-span-9 bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-white/50 dark:border-gray-700/50 rounded-md shadow-xl flex flex-col">
-         {/* --- ✅ FIX: Tabs Header - CSS Grid Layout (Equal Sizes) --- */}
-         <div className="border-b border-white/40 dark:border-gray-700/50 p-3 sm:p-5 lg:p-6">
-            {/* - grid: গ্রিড লেআউট চালু করবে
-         - grid-cols-3: মোবাইলে প্রতি লাইনে ৩টি বাটন
-         - lg:grid-cols-5: ডেস্কটপে প্রতি লাইনে ৫টি বাটন
-         - w-full: পুরো ডিসপ্লে জুড়ে সমানভাবে ছড়িয়ে পড়বে
-      */}
-            <div className="grid grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 lg:gap-4 w-full">
+         {/* --- ✅ FIX: Premium Horizontal Scroll Tabs with Arrows --- */}
+         <div className="relative border-b border-white/40 dark:border-gray-700/50">
+            {/* গ্লোবাল স্ক্রলবার হাইড করার স্টাইল */}
+            <style
+               dangerouslySetInnerHTML={{
+                  __html: `
+            .hide-scroll::-webkit-scrollbar { display: none; }
+            .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+         `
+               }}
+            />
+
+            {/* ⬅️ Left Arrow Button */}
+            {showLeftArrow && (
+               <div className="absolute left-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-r from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pl-2">
+                  <button
+                     onClick={() => scrollTabs("left")}
+                     className="flex justify-center items-center w-8 h-8 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all focus:outline-none"
+                     aria-label="Scroll left"
+                  >
+                     <svg
+                        className="w-4 h-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                     >
+                        <path
+                           strokeLinecap="round"
+                           strokeLinejoin="round"
+                           d="M15 19l-7-7 7-7"
+                        />
+                     </svg>
+                  </button>
+               </div>
+            )}
+
+            {/* Tabs Container */}
+            <div
+               ref={tabsContainerRef}
+               onScroll={handleScroll}
+               className="flex gap-2 sm:gap-3 px-4 sm:px-6 py-4 overflow-x-auto hide-scroll snap-x snap-mandatory scroll-smooth"
+            >
                {visibleTabs.map((jobs) => (
                   <button
                      key={jobs.identifier}
-                     onClick={() => handleTabClick(jobs.identifier)}
+                     onClick={(e) => handleTabSelect(jobs.identifier, e)}
                      className={`
-                  flex items-center justify-center text-center w-full
-                  /* বাটনের হাইট ফিক্স করে দেওয়া হয়েছে যাতে টেক্সট বড়-ছোট হলেও বাটন সমান থাকে */
-                  h-12 sm:h-14 
-                  px-1 sm:px-3 rounded-lg transition-all duration-200 
-                  /* মোবাইলে টেক্সট ছোট থাকবে এবং ২ লাইনে র‍্যাপ করার পারমিশন দেওয়া হয়েছে */
-                  text-[11px] sm:text-sm font-semibold leading-tight whitespace-normal
-                  /* ক্লিক করলে সুন্দর একটি বাউন্স ইফেক্ট হবে */
-                  active:scale-95
+                  snap-center flex items-center justify-center whitespace-nowrap px-5 py-2.5 rounded-md text-sm font-semibold transition-all duration-300 cursor-pointer shrink-0 
                   ${
                      activeTabs === jobs.identifier
-                        ? "bg-blue-50/90 dark:bg-blue-900/40 border-2 border-blue-600 dark:border-blue-400 text-blue-700 dark:text-blue-300 shadow-md"
-                        : "bg-white/50 dark:bg-black/20 border border-white/60 dark:border-gray-600/50 text-gray-700 dark:text-gray-300 hover:bg-white/90 dark:hover:bg-black/40 hover:border-blue-300 dark:hover:border-blue-500/60"
+                        ? "bg-blue-50 dark:bg-blue-900/30 border border-blue-600 dark:border-blue-400 text-blue-700 dark:text-blue-300 shadow-sm"
+                        : "bg-white/50 dark:bg-black/20 border border-white/60 dark:border-gray-600/50 text-gray-600 dark:text-gray-300 hover:bg-white/90 dark:hover:bg-black/40 hover:border-blue-300 dark:hover:border-blue-500/60"
                   }
                `}
                   >
@@ -222,6 +203,32 @@ export default function RightTabs({ user, posts, orders }) {
                   </button>
                ))}
             </div>
+
+            {/* ➡️ Right Arrow Button */}
+            {showRightArrow && (
+               <div className="absolute right-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-l from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pr-2">
+                  <button
+                     onClick={() => scrollTabs("right")}
+                     className="flex justify-center items-center w-8 h-8 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all focus:outline-none"
+                     aria-label="Scroll right"
+                  >
+                     <svg
+                        className="w-4 h-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                     >
+                        <path
+                           strokeLinecap="round"
+                           strokeLinejoin="round"
+                           d="M9 5l7 7-7 7"
+                        />
+                     </svg>
+                  </button>
+               </div>
+            )}
          </div>
 
          {/* Tab Content Area */}

@@ -156,8 +156,8 @@ export default function Milestones({ orders }) {
                No Active Projects
             </h3>
             <p className="text-gray-500 dark:text-gray-400 max-w-sm">
-               You don't have any ongoing projects at the moment. Need a new
-               service? Explore our catalog!
+               You don&apos;t have any ongoing projects at the moment. Need a
+               new service? Explore our catalog!
             </p>
          </div>
       );
@@ -234,7 +234,7 @@ export default function Milestones({ orders }) {
                      </div>
                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden shadow-inner">
                         <div
-                           className="bg-gradient-to-r from-blue-500 to-purple-500 h-2.5 rounded-full transition-all duration-1000 ease-out"
+                           className="bg-linear-to-r from-blue-500 to-purple-500 h-2.5 rounded-full transition-all duration-1000 ease-out"
                            style={{
                               width: `${calculateProgress(activeProject.milestones)}%`
                            }}
@@ -249,7 +249,7 @@ export default function Milestones({ orders }) {
                      Project Milestones
                   </h4>
 
-                  <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 dark:before:via-slate-700 before:to-transparent">
+                  <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-slate-300 dark:before:via-slate-700 before:to-transparent">
                      {activeProject.milestones?.map((milestone, idx) => {
                         const style = getMilestoneStyle(milestone.status);
 

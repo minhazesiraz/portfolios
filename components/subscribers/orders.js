@@ -496,7 +496,7 @@ export default function OrdersAndBilling({ orders }) {
       return (
          <div className="mt-10 text-center">
             <p className="text-gray-500">
-               You haven't submitted any orders yet.
+               You haven&apos;t submitted any orders yet.
             </p>
          </div>
       );

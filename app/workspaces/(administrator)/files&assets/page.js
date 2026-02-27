@@ -5,23 +5,45 @@ import { useEffect, useState } from "react";
 
 export default function AdminFileManager({ orders }) {
    // --- ডামি ডেটা (প্রপস থেকে রিয়েল ডেটা আসবে) ---
-   const activeOrders = orders || [
-      {
-         _id: "ORD-798234",
-         clientName: "John Doe",
-         service: { heading: "Full-Stack Web Development" }
-      },
-      {
-         _id: "ORD-349857",
-         clientName: "Sarah Smith",
-         service: { heading: "UI/UX Design for E-commerce" }
-      },
-      {
-         _id: "ORD-112233",
-         clientName: "Michael Johnson",
-         service: { heading: "Brand Identity Design" }
-      }
-   ];
+   //  const activeOrders = orders || [
+   //     {
+   //        _id: "ORD-798234",
+   //        clientName: "John Doe",
+   //        service: { heading: "Full-Stack Web Development" }
+   //     },
+   //     {
+   //        _id: "ORD-349857",
+   //        clientName: "Sarah Smith",
+   //        service: { heading: "UI/UX Design for E-commerce" }
+   //     },
+   //     {
+   //        _id: "ORD-112233",
+   //        clientName: "Michael Johnson",
+   //        service: { heading: "Brand Identity Design" }
+   //     }
+   //  ];
+
+   const activeOrders = useMemo(() => {
+      return (
+         orders || [
+            {
+               _id: "ORD-798234",
+               clientName: "John Doe",
+               service: { heading: "Full-Stack Web Development" }
+            },
+            {
+               _id: "ORD-349857",
+               clientName: "Sarah Smith",
+               service: { heading: "UI/UX Design for E-commerce" }
+            },
+            {
+               _id: "ORD-112233",
+               clientName: "Michael Johnson",
+               service: { heading: "Brand Identity Design" }
+            }
+         ]
+      );
+   }, [orders]); // 🔴 React will only recalculate this if 'orders' changes
 
    const [selectedOrderId, setSelectedOrderId] = useState("");
    const [isUploading, setIsUploading] = useState(false);

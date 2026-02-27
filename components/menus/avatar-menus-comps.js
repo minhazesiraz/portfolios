@@ -161,7 +161,7 @@ export default function AvatarMenusComps({ user, logout }) {
          </button>
 
          {isOpen && (
-            <div className="absolute right-0 z-50 w-64 mt-[0.875rem] bg-white dark:bg-gray-800 shadow rounded-xs py-2">
+            <div className="absolute right-0 z-50 w-64 mt-3.5 bg-white dark:bg-gray-800 shadow rounded-xs py-2">
                <div className="px-4 py-2 text-gray-700 dark:text-gray-300">
                   <p className="font-semibold truncate">{user.name}</p>
                   <p className="text-xs truncate">{user.email}</p>

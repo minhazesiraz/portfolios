@@ -2,14 +2,30 @@
 
 import { saveFileToDatabase } from "@/app/actions/files&assets/files-acts"; // 🔴 FIX: getOrderFiles import করা হয়েছে
 import { getOrderFiles } from "@/app/queries/orders-qrs";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export default function FilesHub({ user, orders }) {
    // --- রিয়েল/ডামি অর্ডার ডেটা ---
-   const activeOrders = orders?.filter((o) => o.status !== "Pending") || [
-      { _id: "ORD-798234", service: { heading: "Full-Stack Web Development" } },
-      { _id: "ORD-349857", service: { heading: "UI/UX Design for E-commerce" } }
-   ];
+   //  const activeOrders = orders?.filter((o) => o.status !== "Pending") || [
+   //     { _id: "ORD-798234", service: { heading: "Full-Stack Web Development" } },
+   //     { _id: "ORD-349857", service: { heading: "UI/UX Design for E-commerce" } }
+   //  ];
+
+   // --- রিয়েল/ডামি অর্ডার ডেটা ---
+   const activeOrders = useMemo(() => {
+      return (
+         orders?.filter((o) => o.status !== "Pending") || [
+            {
+               _id: "ORD-798234",
+               service: { heading: "Full-Stack Web Development" }
+            },
+            {
+               _id: "ORD-349857",
+               service: { heading: "UI/UX Design for E-commerce" }
+            }
+         ]
+      );
+   }, [orders]); // 🔴 Only recalculate when 'orders' prop changes
 
    const [selectedOrderId, setSelectedOrderId] = useState("");
    const [isUploading, setIsUploading] = useState(false); // 🔴 FIX: এটি আনকমেন্ট করা হয়েছে
@@ -398,7 +414,7 @@ export default function FilesHub({ user, orders }) {
                               ))
                            ) : (
                               <p className="text-sm text-gray-500 italic p-4 bg-white/30 dark:bg-black/20 rounded-md border border-dashed border-gray-300 dark:border-gray-700">
-                                 You haven't uploaded any assets yet.
+                                 You haven&apos;t uploaded any assets yet.
                               </p>
                            )}
                         </div>
