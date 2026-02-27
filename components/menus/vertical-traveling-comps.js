@@ -5,22 +5,23 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AiOutlineTeam } from "react-icons/ai";
+import { BsFillSignpostSplitFill } from "react-icons/bs";
+import { CgProfile } from "react-icons/cg";
 import { FaUser } from "react-icons/fa";
 import {
    FaBangladeshiTakaSign,
    FaClockRotateLeft,
    FaRegChartBar
 } from "react-icons/fa6";
+import { GoFileSymlinkFile } from "react-icons/go";
 import { GrServicePlay } from "react-icons/gr";
+import { HiOutlineCurrencyBangladeshi } from "react-icons/hi";
 import { ImParagraphCenter } from "react-icons/im";
-import { MdAccountTree } from "react-icons/md";
-import {
-   RiProgress2Line,
-   RiQuillPenAiFill,
-   RiUserSettingsLine
-} from "react-icons/ri";
+import { LuSettings2 } from "react-icons/lu";
+import { MdAccountTree, MdContactSupport } from "react-icons/md";
+import { RiProgress3Line, RiQuillPenAiFill } from "react-icons/ri";
 import { SiAutocannon, SiManageiq, SiWorkplace } from "react-icons/si";
-import { TbTransactionEuro } from "react-icons/tb";
+import { TbShoppingCartMinus, TbTransactionEuro } from "react-icons/tb";
 
 // Assuming SearchComps is still a client component and imported correctly
 // import SearchComps from "@/components/blogs/search-comps"; // Uncomment if SearchComps is a file you have
@@ -37,17 +38,79 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
    const isBlogsPage = pathname === "/blogs";
    const currentSearchQuery = searchParams.get("search") || "";
 
+   // Active link চেক করার লজিক
+   const isLinksActive = (href) => {
+      const [linkPath, linkQuery] = href.split("?");
+
+      // ১. যদি মূল পাথ না মিলে, তাহলে লিংকটি Active নয়
+      if (pathname !== linkPath) return false;
+
+      // ২. যদি লিংকে কোনো Query Parameter থাকে (যেমন: tabs=files)
+      if (linkQuery) {
+         const params = new URLSearchParams(linkQuery);
+         // লিংকের প্যারামিটারগুলোর সাথে বর্তমান URL-এর প্যারামিটারগুলো হুবহু মিলে কিনা চেক করা
+         for (const [key, value] of params.entries()) {
+            if (searchParams.get(key) !== value) {
+               return false;
+            }
+         }
+      }
+      return true;
+   };
+
    const dashboardLinks = [
       {
-         name: "Overviews & Settings",
-         href: "/workspaces/subscribers",
-         idol: <RiUserSettingsLine />,
-         roles: ["admin", "editor", "subscriber"]
+         name: "Orders",
+         href: "/workspaces/subscribers?tabs=orders",
+         idol: <TbShoppingCartMinus />,
+         roles: ["subscriber"]
       },
       {
          name: "Milestones",
-         href: "/workspaces/milestones",
-         idol: <RiProgress2Line />,
+         href: "/workspaces/subscribers?tabs=milestones",
+         idol: <RiProgress3Line />,
+         roles: ["subscriber"]
+      },
+      {
+         name: "Files & Assets",
+         href: "/workspaces/subscribers?tabs=files",
+         idol: <GoFileSymlinkFile />,
+         roles: ["subscriber"]
+      },
+      {
+         name: "Invoices & Billing",
+         href: "/workspaces/subscribers?tabs=invoices-billing",
+         idol: <HiOutlineCurrencyBangladeshi />,
+         roles: ["subscriber"]
+      },
+      {
+         name: "Tickets",
+         href: "/workspaces/subscribers?tabs=tickets",
+         idol: <MdContactSupport />,
+         roles: ["subscriber"]
+      },
+      // {
+      //    name: "Write a Reviews",
+      //    href: "/workspaces/subscribers?tabs=reviews",
+      //    idol: <MdFeedback />,
+      //    roles: ["subscriber"]
+      // },
+      {
+         name: "Your Posts",
+         href: "/workspaces/subscribers?tabs=posts",
+         idol: <BsFillSignpostSplitFill />,
+         roles: ["editor"]
+      },
+      {
+         name: "About You",
+         href: "/workspaces/subscribers?tabs=personals",
+         idol: <CgProfile />,
+         roles: ["admin", "editor", "subscriber"]
+      },
+      {
+         name: "Security Settings",
+         href: "/workspaces/subscribers?tabs=security-settings",
+         idol: <LuSettings2 />,
          roles: ["admin", "editor", "subscriber"]
       },
       {
@@ -63,10 +126,10 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
          roles: ["admin", "editor"]
       },
       {
-         name: "Charts",
+         name: "Usage Stats",
          href: "/workspaces/charts",
          idol: <FaRegChartBar />,
-         roles: ["admin", "editor"]
+         roles: ["admin"]
       },
       {
          name: "Manage Accounts",
@@ -312,7 +375,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                            CMS Tools
                         </h3> */}
                         <hr className="mt-1 border-gray-200 dark:border-gray-600" />
-                        {dashboardLinks
+                        {/* {dashboardLinks
                            .filter(({ roles }) =>
                               roles.includes(session.user.role)
                            )
@@ -331,7 +394,37 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                                     {name}
                                  </span>
                               </Link>
-                           ))}
+                           ))} */}
+                        {dashboardLinks
+                           .filter(({ roles }) =>
+                              roles.includes(session.user.role)
+                           )
+                           .map(({ href, idol, name }, i) => {
+                              const isReloadLink = href.startsWith(
+                                 "/workspaces/subscribers"
+                              );
+                              const CustomLink = isReloadLink ? "a" : Link;
+
+                              // আমাদের বানানো ফাংশন দিয়ে চেক করছি লিংকটি Active কিনা
+                              const active = isLinksActive(href);
+
+                              return (
+                                 <CustomLink
+                                    key={i}
+                                    href={href}
+                                    className={`flex items-center px-4 py-2 transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 my-1 ${
+                                       active // 👈 এখানে Active লজিক বসানো হয়েছে
+                                          ? "bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-blue-400"
+                                          : "text-gray-600 dark:text-gray-200"
+                                    }`}
+                                 >
+                                    <span className="w-5 h-5">{idol}</span>
+                                    <span className="mx-4 font-medium">
+                                       {name}
+                                    </span>
+                                 </CustomLink>
+                              );
+                           })}
                         {/* <hr className="my-6 border-gray-200 dark:border-gray-600" /> */}
                      </>
                   )}
@@ -491,9 +584,9 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                   {session && (
                      <>
                         <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider mt-4">
-                           CMS Tools
+                           Workplaces
                         </h3>
-                        {dashboardLinks
+                        {/* {dashboardLinks
                            .filter(({ roles }) =>
                               roles.includes(session.user.role)
                            )
@@ -513,7 +606,38 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                                     {name}
                                  </span>
                               </Link>
-                           ))}
+                           ))} */}
+                        {dashboardLinks
+                           .filter(({ roles }) =>
+                              roles.includes(session.user.role)
+                           )
+                           .map(({ href, idol, name }, i) => {
+                              const isReloadLink = href.startsWith(
+                                 "/workspaces/subscribers"
+                              );
+                              const CustomLink = isReloadLink ? "a" : Link;
+
+                              // আমাদের বানানো ফাংশন দিয়ে চেক করছি
+                              const active = isLinksActive(href);
+
+                              return (
+                                 <CustomLink
+                                    key={i}
+                                    href={href}
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className={`flex items-center px-3 transition-colors duration-300 transform rounded-lg hover:text-blue-500 dark:hover:text-blue-400 ${
+                                       active // 👈 এখানে Active লজিক বসানো হয়েছে
+                                          ? "text-blue-500 dark:text-blue-400"
+                                          : "text-gray-600 dark:text-gray-200"
+                                    }`}
+                                 >
+                                    <span className="w-5 h-5">{idol}</span>
+                                    <span className="mx-2 font-medium capitalize">
+                                       {name}
+                                    </span>
+                                 </CustomLink>
+                              );
+                           })}
                      </>
                   )}
                </nav>

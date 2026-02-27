@@ -7,22 +7,23 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AiOutlineTeam } from "react-icons/ai";
+import { BsFillSignpostSplitFill } from "react-icons/bs";
+import { CgProfile } from "react-icons/cg";
 import { FaUser } from "react-icons/fa";
 import {
    FaBangladeshiTakaSign,
    FaClockRotateLeft,
    FaRegChartBar
 } from "react-icons/fa6";
+import { GoFileSymlinkFile } from "react-icons/go";
 import { GrServicePlay } from "react-icons/gr";
+import { HiOutlineCurrencyBangladeshi } from "react-icons/hi";
 import { ImParagraphCenter } from "react-icons/im";
-import { MdAccountTree } from "react-icons/md";
-import {
-   RiProgress2Line,
-   RiQuillPenAiFill,
-   RiUserSettingsLine
-} from "react-icons/ri";
+import { LuSettings2 } from "react-icons/lu";
+import { MdAccountTree, MdContactSupport } from "react-icons/md";
+import { RiProgress3Line, RiQuillPenAiFill } from "react-icons/ri";
 import { SiAutocannon, SiManageiq, SiWorkplace } from "react-icons/si";
-import { TbTransactionEuro } from "react-icons/tb";
+import { TbShoppingCartMinus } from "react-icons/tb";
 // import SearchComps from "../blogs/search-comps";
 
 export default function HorizontalTravelingComps({ avatar, logout, session }) {
@@ -45,15 +46,57 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
    const dashboardLinks = [
       // GENERAL (non-admin)
       {
-         name: "Settings",
-         href: "/workspaces/subscribers",
-         idol: <RiUserSettingsLine />,
-         roles: ["admin", "editor", "subscriber"]
+         name: "Orders",
+         href: "/workspaces/subscribers?tabs=orders",
+         idol: <TbShoppingCartMinus />,
+         roles: ["subscriber"]
       },
       {
          name: "Milestones",
-         href: "/workspaces/milestones",
-         idol: <RiProgress2Line />,
+         href: "/workspaces/subscribers?tabs=milestones",
+         idol: <RiProgress3Line />,
+         roles: ["subscriber"]
+      },
+      {
+         name: "Files & Assets",
+         href: "/workspaces/subscribers?tabs=files",
+         idol: <GoFileSymlinkFile />,
+         roles: ["subscriber"]
+      },
+      {
+         name: "Invoices & Billing",
+         href: "/workspaces/subscribers?tabs=invoices-billing",
+         idol: <HiOutlineCurrencyBangladeshi />,
+         roles: ["subscriber"]
+      },
+      {
+         name: "Tickets",
+         href: "/workspaces/subscribers?tabs=tickets",
+         idol: <MdContactSupport />,
+         roles: ["subscriber"]
+      },
+      // {
+      //    name: "Write a Reviews",
+      //    href: "/workspaces/subscribers?tabs=reviews",
+      //    idol: <MdFeedback />,
+      //    roles: ["subscriber"]
+      // },
+      {
+         name: "Your Posts",
+         href: "/workspaces/subscribers?tabs=posts",
+         idol: <BsFillSignpostSplitFill />,
+         roles: ["admin", "editor"]
+      },
+      {
+         name: "About You",
+         href: "/workspaces/subscribers?tabs=personals",
+         idol: <CgProfile />,
+         roles: ["admin", "editor", "subscriber"]
+      },
+      {
+         name: "Security Settings",
+         href: "/workspaces/subscribers?tabs=security-settings",
+         idol: <LuSettings2 />,
          roles: ["admin", "editor", "subscriber"]
       },
       {
@@ -70,7 +113,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
       },
       // ANALYTICS (non-admin)
       {
-         name: "Charts",
+         name: "Usage Stats",
          href: "/workspaces/charts",
          idol: <FaRegChartBar />,
          roles: ["admin", "editor"]
@@ -82,12 +125,12 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          idol: <MdAccountTree />,
          roles: ["admin"]
       },
-      {
-         name: "Settings",
-         href: "/workspaces/settings",
-         idol: <TbTransactionEuro />,
-         roles: ["admin"]
-      },
+      // {
+      //    name: "Settings",
+      //    href: "/workspaces/settings",
+      //    idol: <TbTransactionEuro />,
+      //    roles: ["admin"]
+      // },
       {
          name: "Manage Orders",
          href: "/workspaces/orders",

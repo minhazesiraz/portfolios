@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export default function Roadmap({ orders }) {
+export default function Milestones({ orders }) {
    // --- ডামি ডেটা (যদি orders প্রপস না থাকে তবে এটি ব্যবহার করবে) ---
    const dummyOrders = [
       {
@@ -94,7 +94,8 @@ export default function Roadmap({ orders }) {
    ];
 
    // রিয়েল ডেটা বা ডামি ডেটা ব্যবহার
-   const activeOrdersList = orders || dummyOrders;
+   //  const activeOrdersList = orders || dummyOrders;
+   const activeOrdersList = dummyOrders;
 
    // 🔴 শুধুমাত্র "In Progress" এবং "Pending" অর্ডারগুলো ফিল্টার করা
    const runningOrders = activeOrdersList.filter(
@@ -163,7 +164,7 @@ export default function Roadmap({ orders }) {
    }
 
    return (
-      <div className="animate-in fade-in duration-300 max-w-4xl space-y-8 mx-auto px-6 sm:px-8 lg:px-10 pt-12 pb-6">
+      <div className="animate-in fade-in duration-300 max-w-4xl space-y-8">
          {/* --- Header --- */}
          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>

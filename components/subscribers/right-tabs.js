@@ -68,7 +68,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import FilesHub from "./files&assets";
 import Invoices from "./invoices";
+import Milestones from "./milestones";
 import Orders from "./orders";
 import PersonalsInfo from "./personals-info";
 import Posts from "./posts";
@@ -84,41 +86,76 @@ export default function RightTabs({ user, posts, orders }) {
       (order) => order.status === "Completed" && !order.hasReviewed
    );
 
-   //  const allTabs = [
-   //     { identifier: "personals", labels: "Personals Info" },
-   //     // { identifier: "security", labels: "Security" },
+   //   const allTabs = [
+   //     // ১. মূল ড্যাশবোর্ড / ক্লায়েন্টের সবচেয়ে প্রয়োজনীয় জিনিস
+   //     // { identifier: "roadmap", labels: "Project Roadmap" }, // যদি আপনি Roadmap কম্পোনেন্টটি যুক্ত করে থাকেন
    //     { identifier: "orders", labels: "Orders" },
-   //     { identifier: "invoices", labels: "Invoices" },
+   //     // Invoices & Billing
+   //     { identifier: "invoices-billing", labels: "Billing" },
+   //     { identifier: "tickets", labels: "Tickets" },
 
-   //     // 🔴 কন্ডিশনাল: যদি রিভিউ বাকি থাকে, তবেই Reviews ট্যাবটি শো করবে
+   //     // ২. কন্ডিশনাল অ্যাকশন
+   //     // 🔴 যদি রিভিউ বাকি থাকে, তবেই Reviews ট্যাবটি শো করবে
    //     ...(hasPendingReview
-   //        ? [{ identifier: "reviews", labels: "Reviews" }]
+   //        ? [{ identifier: "reviews", labels: "Write a Reviews" }]
    //        : []),
 
+   //     // ৩. অ্যাডমিন টুলস
    //     { identifier: "posts", labels: "Posts", roles: ["admin", "editor"] },
-   //     { identifier: "security-settings", labels: "Security Settings" }, // 👈 এখানে identifier হলো 'settings'
-   //     { identifier: "tickets", labels: "Support Tickets" }
-   //  ];
-   const allTabs = [
-      // ১. মূল ড্যাশবোর্ড / ক্লায়েন্টের সবচেয়ে প্রয়োজনীয় জিনিস
-      // { identifier: "roadmap", labels: "Project Roadmap" }, // যদি আপনি Roadmap কম্পোনেন্টটি যুক্ত করে থাকেন
-      { identifier: "orders", labels: "Orders" },
-      // Invoices & Billing
-      { identifier: "invoices", labels: "Billing" },
-      { identifier: "tickets", labels: "Tickets" },
+   //     { identifier: "files", labels: "Files & Assets" },
+   //     { identifier: "milestones", labels: "Milestones" },
 
-      // ২. কন্ডিশনাল অ্যাকশন
-      // 🔴 যদি রিভিউ বাকি থাকে, তবেই Reviews ট্যাবটি শো করবে
+   //     // ৪. ইউজার সেটিংস (সবচেয়ে কম ব্যবহৃত, তাই শেষে রাখা ভালো)
+   //     { identifier: "personals", labels: "About You" },
+   //     { identifier: "security-settings", labels: "Security Settings" }
+   //  ];
+
+   const allTabs = [
+      // ১. Project Core (Highest Priority for Clients)
+      // Clients log in primarily to check what they bought and its progress.
+      { identifier: "orders", labels: "Orders", roles: ["subscriber"] },
+      { identifier: "milestones", labels: "Milestones", roles: ["subscriber"] },
+      { identifier: "files", labels: "Files & Assets", roles: ["subscriber"] },
+
+      // ২. Financials
+      // Once they see the progress, the next logical step is payments/invoices.
+      {
+         identifier: "invoices-billing",
+         labels: "Billing",
+         roles: ["subscriber"]
+      },
+
+      // ৩. Support & Communication
+      // If they have issues with the files or billing, they need support.
+      { identifier: "tickets", labels: "Tickets", roles: ["subscriber"] },
+
+      // ৪. Conditional Actions (Feedback)
+      // Reviews should come after they have seen their files and milestones.
       ...(hasPendingReview
-         ? [{ identifier: "reviews", labels: "Write a Reviews" }]
+         ? [
+              {
+                 identifier: "reviews",
+                 labels: "Write a Reviews",
+                 roles: ["subscriber"]
+              }
+           ]
          : []),
 
-      // ৩. অ্যাডমিন টুলস
-      { identifier: "posts", labels: "Posts", roles: ["admin", "editor"] },
+      // ৫. Admin Tools (Internal use only, doesn't affect client flow)
+      { identifier: "posts", labels: "Your Posts", roles: ["editor"] },
 
-      // ৪. ইউজার সেটিংস (সবচেয়ে কম ব্যবহৃত, তাই শেষে রাখা ভালো)
-      { identifier: "personals", labels: "About You" },
-      { identifier: "security-settings", labels: "Security Settings" }
+      // ৬. User Settings (Lowest daily usage)
+      // Profile and security are rarely visited, so they belong at the bottom.
+      {
+         identifier: "personals",
+         labels: "About You",
+         roles: ["admin", "editor", "subscriber"]
+      },
+      {
+         identifier: "security-settings",
+         labels: "Security Settings",
+         roles: ["admin", "editor", "subscriber"]
+      }
    ];
 
    const visibleTabs = allTabs.filter((tab) => {
@@ -153,33 +190,33 @@ export default function RightTabs({ user, posts, orders }) {
 
    return (
       <div className="md:col-span-8 lg:col-span-9 bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-white/50 dark:border-gray-700/50 rounded-md shadow-xl flex flex-col">
-         {/* --- 🔴 FIX: Tabs Header - Fully Responsive and Scrollbar Hidden --- */}
-         <div className="border-b border-white/40 dark:border-gray-700/50">
-            {/* overflow-x-auto: স্ক্রল করার সুযোগ দেয়।
-               scrollbar-width: none (Firefox), ::-webkit-scrollbar { display: none; } (Chrome/Safari) - স্ক্রলবার গায়েব করে।
-            */}
-            <div
-               className="flex overflow-x-auto px-6 lg:px-8 py-2 gap-2 scroll-smooth"
-               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-               {/* Webkit ব্রাউজারের (Chrome/Safari/Edge) জন্য ইনলাইন স্টাইল (বা আপনার global.css এ .hide-scrollbar ক্লাসটি অ্যাড করতে পারেন) */}
-               <style
-                  dangerouslySetInnerHTML={{
-                     __html: `
-                  div::-webkit-scrollbar { display: none; }
-               `
-                  }}
-               />
-
+         {/* --- ✅ FIX: Tabs Header - CSS Grid Layout (Equal Sizes) --- */}
+         <div className="border-b border-white/40 dark:border-gray-700/50 p-3 sm:p-5 lg:p-6">
+            {/* - grid: গ্রিড লেআউট চালু করবে
+         - grid-cols-3: মোবাইলে প্রতি লাইনে ৩টি বাটন
+         - lg:grid-cols-5: ডেস্কটপে প্রতি লাইনে ৫টি বাটন
+         - w-full: পুরো ডিসপ্লে জুড়ে সমানভাবে ছড়িয়ে পড়বে
+      */}
+            <div className="grid grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 lg:gap-4 w-full">
                {visibleTabs.map((jobs) => (
                   <button
                      key={jobs.identifier}
                      onClick={() => handleTabClick(jobs.identifier)}
-                     className={`whitespace-nowrap px-5 py-2.5 rounded-md text-sm font-semibold transition-all duration-200 cursor-pointer flex-shrink-0 ${
-                        activeTabs === jobs.identifier
-                           ? "border border-blue-600/90 dark:border-blue-400/90 text-blue-600/90 dark:text-blue-400/90"
-                           : "bg-white/30 dark:bg-black/20 text-gray-700 dark:text-gray-300 hover:bg-white/60 dark:hover:bg-black/40 border border-white/40 dark:border-gray-600/50 hover:border-blue-600/90 dark:hover:border-blue-400/90"
-                     }`}
+                     className={`
+                  flex items-center justify-center text-center w-full
+                  /* বাটনের হাইট ফিক্স করে দেওয়া হয়েছে যাতে টেক্সট বড়-ছোট হলেও বাটন সমান থাকে */
+                  h-12 sm:h-14 
+                  px-1 sm:px-3 rounded-lg transition-all duration-200 
+                  /* মোবাইলে টেক্সট ছোট থাকবে এবং ২ লাইনে র‍্যাপ করার পারমিশন দেওয়া হয়েছে */
+                  text-[11px] sm:text-sm font-semibold leading-tight whitespace-normal
+                  /* ক্লিক করলে সুন্দর একটি বাউন্স ইফেক্ট হবে */
+                  active:scale-95
+                  ${
+                     activeTabs === jobs.identifier
+                        ? "bg-blue-50/90 dark:bg-blue-900/40 border-2 border-blue-600 dark:border-blue-400 text-blue-700 dark:text-blue-300 shadow-md"
+                        : "bg-white/50 dark:bg-black/20 border border-white/60 dark:border-gray-600/50 text-gray-700 dark:text-gray-300 hover:bg-white/90 dark:hover:bg-black/40 hover:border-blue-300 dark:hover:border-blue-500/60"
+                  }
+               `}
                   >
                      {jobs.labels}
                   </button>
@@ -189,15 +226,16 @@ export default function RightTabs({ user, posts, orders }) {
 
          {/* Tab Content Area */}
          <div className="p-4 sm:p-6 lg:p-8 grow">
-            {/* ... আপনার বর্তমান কন্ডিশনাল কম্পোনেন্টগুলো (Orders, Invoices ইত্যাদি) ... */}
             {activeTabs === "personals" && <PersonalsInfo user={user} />}
             {activeTabs === "security" && <SecuritySettings />}
             {activeTabs === "orders" && <Orders orders={orders} />}
-            {activeTabs === "invoices" && <Invoices />}
+            {activeTabs === "invoices-billing" && <Invoices />}
             {activeTabs === "reviews" && (
                <Reviews user={user} orders={orders} />
             )}
             {activeTabs === "posts" && <Posts posts={posts} />}
+            {activeTabs === "milestones" && <Milestones orders={orders} />}
+            {activeTabs === "files" && <FilesHub user={user} orders={orders} />}
             {activeTabs === "security-settings" && <Settings />}
             {activeTabs === "tickets" && (
                <Tickets user={user} orders={orders} />

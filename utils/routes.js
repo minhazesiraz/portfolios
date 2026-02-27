@@ -29,7 +29,8 @@ export const ADMIN_ROUTES = [
    //  "/workspaces/users",
    //  "/workspaces/users/[_id]",
    //  "/workspaces/orders",
-   //  "/workspaces/transactions"
+   //  "/workspaces/transactions",
+   "/workspaces/files&assets"
 ];
 export const EDITOR_ROUTES = [
    //  "/workspaces",

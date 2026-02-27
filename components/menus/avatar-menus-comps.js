@@ -3,16 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { BsFillSignpostSplitFill } from "react-icons/bs";
+import { CgProfile } from "react-icons/cg";
 import { FaRegChartBar } from "react-icons/fa6";
-import { IoSettingsOutline } from "react-icons/io5";
-import { MdAccountTree } from "react-icons/md";
-import {
-   RiProgress2Line,
-   RiQuillPenAiFill,
-   RiUserSettingsLine
-} from "react-icons/ri";
+import { GoFileSymlinkFile } from "react-icons/go";
+import { HiOutlineCurrencyBangladeshi } from "react-icons/hi";
+import { LuSettings2 } from "react-icons/lu";
+import { MdAccountTree, MdContactSupport } from "react-icons/md";
+import { RiProgress3Line, RiQuillPenAiFill } from "react-icons/ri";
 import { SiManageiq } from "react-icons/si";
-import { TbTransactionEuro } from "react-icons/tb";
+import { TbShoppingCartMinus, TbTransactionEuro } from "react-icons/tb";
 
 export default function AvatarMenusComps({ user, logout }) {
    const [isOpen, setIsOpen] = useState(false);
@@ -22,16 +22,66 @@ export default function AvatarMenusComps({ user, logout }) {
 
    const dashboardLinks = [
       {
-         name: "Settings",
-         href: "/workspaces/subscribers",
-         idol: <RiUserSettingsLine />,
-         desc: "Quick overview of all basic metrics and settings",
-         roles: ["admin", "editor", "subscriber"]
+         name: "Orders",
+         href: "/workspaces/subscribers?tabs=orders",
+         idol: <TbShoppingCartMinus />,
+         desc: "Manage your orders",
+         roles: ["subscriber"]
       },
       {
          name: "Milestones",
-         href: "/workspaces/milestones",
-         idol: <RiProgress2Line />,
+         href: "/workspaces/subscribers?tabs=milestones",
+         idol: <RiProgress3Line />,
+         desc: "Follow each stage of your service process",
+         roles: ["subscriber"]
+      },
+      {
+         name: "Files & Assets",
+         href: "/workspaces/subscribers?tabs=files",
+         idol: <GoFileSymlinkFile />,
+         desc: "Access and manage shared resources",
+         roles: ["subscriber"]
+      },
+      {
+         name: "Invoices & Billing",
+         href: "/workspaces/subscribers?tabs=invoices-billing",
+         idol: <HiOutlineCurrencyBangladeshi />,
+         desc: "Access invoices and billing details",
+         roles: ["subscriber"]
+      },
+      {
+         name: "Tickets",
+         href: "/workspaces/subscribers?tabs=tickets",
+         idol: <MdContactSupport />,
+         desc: "Get help through service tickets",
+         roles: ["subscriber"]
+      },
+      // {
+      //    name: "Write a Reviews",
+      //    href: "/workspaces/subscribers?tabs=reviews",
+      //    idol: <MdFeedback />,
+      //    desc: "Share your feedback and reviews",
+      //    roles: ["subscriber"]
+      // },
+      {
+         name: "Your Posts",
+         href: "/workspaces/subscribers?tabs=posts",
+         idol: <BsFillSignpostSplitFill />,
+         desc: "Manage your articles and posts",
+         roles: ["admin", "editor"]
+      },
+      {
+         name: "About You",
+         href: "/workspaces/subscribers?tabs=personals",
+         idol: <CgProfile />,
+         desc: "Edit your profile details",
+         roles: ["admin", "editor", "subscriber"]
+      },
+      {
+         name: "Security Settings",
+         href: "/workspaces/subscribers?tabs=security-settings",
+         idol: <LuSettings2 />,
+         desc: "Update security preferences",
          roles: ["admin", "editor", "subscriber"]
       },
       {
@@ -49,11 +99,11 @@ export default function AvatarMenusComps({ user, logout }) {
          roles: ["admin", "editor"]
       },
       {
-         name: "Charts",
+         name: "Usage Stats",
          href: "/workspaces/charts",
          idol: <FaRegChartBar />,
          desc: "Detailed analytic data reviews management",
-         roles: ["admin", "editor"]
+         roles: ["admin"]
       },
       {
          name: "Manage Accounts",
@@ -62,15 +112,15 @@ export default function AvatarMenusComps({ user, logout }) {
          desc: "Manage user accounts and permissions",
          roles: ["admin"]
       },
+      // {
+      //    name: "Settings",
+      //    href: "/workspaces/settings",
+      //    idol: <IoSettingsOutline />,
+      //    desc: "Configure your account settings",
+      //    roles: ["admin"]
+      // },
       {
-         name: "Settings",
-         href: "/workspaces/settings",
-         idol: <IoSettingsOutline />,
-         desc: "Configure your account settings",
-         roles: ["admin"]
-      },
-      {
-         name: "Orders",
+         name: "Manage Orders",
          href: "/workspaces/orders",
          idol: <TbTransactionEuro />,
          desc: "Oversee orders and transactions.",
