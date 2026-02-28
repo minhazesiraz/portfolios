@@ -134,7 +134,7 @@ export default async function UserDetailPage({ params }) {
                </p>
             </div>
             <Link
-               href="/CMS/users"
+               href="/workspaces/users"
                className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
             >
                &larr; Back to all users
@@ -283,7 +283,7 @@ export default async function UserDetailPage({ params }) {
                   </p>
 
                   <Link
-                     href="/CMS/admin/orders"
+                     href="/workspaces/admin/orders"
                      className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-2.5 px-4 rounded-md font-medium transition-all shadow-md active:scale-95"
                   >
                      <svg

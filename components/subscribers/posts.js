@@ -55,7 +55,7 @@ export default function Posts({ posts }) {
                         href={
                            post.published
                               ? `/blogs/${post.slug}`
-                              : `/CMS/posts/${post.slug}`
+                              : `/workspaces/posts/${post.slug}`
                         }
                         // কন্ডিশনাল কালার: Published হলে নীল, না হলে লাল
                         className={`text-lg font-semibold hover:underline transition-colors ${

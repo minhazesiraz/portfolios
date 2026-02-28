@@ -289,7 +289,7 @@ export default function AllOrdersTracking() {
                            <td className="block lg:table-cell px-2 pb-2 pt-1 lg:px-5 lg:py-4 text-right align-middle">
                               {/* এই লিংকটি আপনার অর্ডার ডিটেইলস পেজে নিয়ে যাবে */}
                               <Link
-                                 href={`/CMS/admin/orders/${order._id}`}
+                                 href={`/workspaces/admin/orders/${order._id}`}
                                  className="w-full lg:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-white/60 dark:bg-gray-800/80 hover:bg-white dark:hover:bg-gray-700 text-blue-600 dark:text-blue-400 text-sm font-semibold rounded-md border border-gray-200 dark:border-gray-600 transition-all shadow-sm active:scale-95"
                               >
                                  <span>Manage</span>

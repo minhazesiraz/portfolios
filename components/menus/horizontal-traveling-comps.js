@@ -457,11 +457,12 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                                  src={
                                     session.user.picture
                                        ? session.user.picture
-                                       : `https://placehold.co/40x40/cccccc/ffffff?text=${
-                                            session.user.name
-                                               ?.charAt(0)
-                                               .toUpperCase() || "U"
-                                         }`
+                                       : "https://i.ibb.co/4pDNDk1/avatar.png"
+                                    //  : `https://placehold.co/40x40/cccccc/ffffff?text=${
+                                    //       session.user.name
+                                    //          ?.charAt(0)
+                                    //          .toUpperCase() || "U"
+                                    //    }`
                                  }
                                  alt="Avatar"
                                  width={40}
@@ -539,7 +540,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                            <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider">
                               {/* CMS Tools */}
                            </h3>
-                           <hr className="border-blue-500 dark:border-blue-400 mx-1.5 w-1/3" />
+                           {/* <hr className="border-blue-500 dark:border-blue-400 mx-1.5 w-1/3" /> */}
                            {dashboardLinks
                               .filter(({ roles }) =>
                                  roles.includes(session.user.role)
@@ -588,7 +589,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                {/* <hr className="border-gray-200 dark:border-gray-600" /> */}
                {session ? (
                   <>
-                     <hr className="border-gray-200 dark:border-gray-600" />
+                     <hr className="border border-gray-200 dark:border-gray-600" />
 
                      {logout}
                   </>

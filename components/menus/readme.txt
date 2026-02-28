@@ -1,4 +1,4 @@
-@CMS **lg & mobile**
+@Workplaces **lg & mobile**
   1. Vertical Traveling Comps
 
 @main **lg & mobile**

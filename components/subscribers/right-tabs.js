@@ -156,7 +156,7 @@ export default function RightTabs({ user, posts, orders }) {
 
             {/* ⬅️ Left Arrow Button */}
             {showLeftArrow && (
-               <div className="absolute left-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-r from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pl-2">
+               <div className="absolute left-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-r from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pl-2 border-s border-blue-600 dark:border-blue-400">
                   <button
                      onClick={() => scrollTabs("left")}
                      className="flex justify-center items-center w-8 h-8 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all focus:outline-none cursor-pointer"
@@ -206,45 +206,62 @@ export default function RightTabs({ user, posts, orders }) {
             </div> */}
 
             {/* Tabs Container (📱 Mobile: Grid | 💻 Desktop: Horizontal Scroll) */}
+            {/* Tabs Container (📱 Mobile: 4-3-2 Grid | 💻 Desktop: Horizontal Scroll) */}
             <div
                ref={tabsContainerRef}
                onScroll={handleScroll}
                className={`
-      /* 📱 মোবাইলের জন্য: গ্রিড লেআউট (প্রতি লাইনে ৩টি বাটন) */
-      grid grid-cols-3 gap-2 px-3 py-4 w-full
-      /* 💻 ডেস্কটপের জন্য: ফ্লেক্স এবং হরাইজন্টাল স্ক্রল */
+      /* 📱 মোবাইলের জন্য: ১২-কলামের গ্রিড লেআউট */
+      grid grid-cols-12 gap-2 px-3 py-4 w-full
+      
+      /* 💻 ডেস্কটপের জন্য: আগের মতোই ফ্লেক্স এবং হরাইজন্টাল স্ক্রল */
       md:flex md:flex-nowrap md:gap-3 md:px-6 md:overflow-x-auto hide-scroll md:snap-x md:snap-mandatory md:scroll-smooth md:touch-pan-x
    `}
             >
-               {visibleTabs.map((jobs) => (
-                  <button
-                     key={jobs.identifier}
-                     onClick={(e) => handleTabSelect(jobs.identifier, e)} // ডেস্কটপের স্ক্রল লজিক কাজ করবে
-                     suppressHydrationWarning // 🔴 Hydration Warning Fix
-                     className={`
-            flex items-center justify-center text-center rounded-lg transition-all duration-300 cursor-pointer
-            
-            /* 📱 মোবাইলের স্টাইল: ফিক্সড হাইট, ছোট টেক্সট, টেক্সট র‍্যাপিং */
-            w-full h-12 px-1 text-[11px] font-semibold leading-tight whitespace-normal active:scale-95
-            
-            /* 💻 ডেস্কটপের স্টাইল: অটো উইডথ, এক লাইনে টেক্সট, স্ন্যাপ সেন্টার */
-            md:w-auto md:h-auto md:px-5 md:py-2.5 md:text-sm md:whitespace-nowrap md:shrink-0 md:snap-center
-            
-            ${
-               activeTabs === jobs.identifier
-                  ? "bg-blue-50 dark:bg-blue-900/30 border-2 md:border border-blue-600 dark:border-blue-400 text-blue-700 dark:text-blue-300 shadow-sm"
-                  : "bg-white/50 dark:bg-black/20 border border-white/60 dark:border-gray-600/50 text-gray-600 dark:text-gray-300 hover:bg-white/90 dark:hover:bg-black/40 hover:border-blue-300 dark:hover:border-blue-500/60"
-            }
-         `}
-                  >
-                     {jobs.labels}
-                  </button>
-               ))}
+               {visibleTabs.map((jobs, index) => {
+                  // 🔴 4-3-2 Layout Logic (Based on Index)
+                  let mobileGridClass = "";
+                  if (index < 4) {
+                     mobileGridClass = "col-span-3"; // ১ম ৪টি বাটন (৪ লাইনে বসবে)
+                  } else if (index >= 4 && index < 7) {
+                     mobileGridClass = "col-span-4"; // পরের ৩টি বাটন (৩ লাইনে বসবে)
+                  } else {
+                     mobileGridClass = "col-span-6"; // শেষের বাটনগুলো (২ লাইনে বসবে)
+                  }
+
+                  return (
+                     <button
+                        key={jobs.identifier}
+                        onClick={(e) => handleTabSelect(jobs.identifier, e)} // ডেস্কটপের স্ক্রল লজিক
+                        suppressHydrationWarning
+                        className={`
+               /* 📱 ডাইনামিক গ্রিড ক্লাসটি এখানে বসানো হলো */
+               ${mobileGridClass} 
+               
+               flex items-center justify-center text-center rounded-md transition-all duration-300 cursor-pointer
+               
+               /* 📱 মোবাইলের স্টাইল: ফিক্সড হাইট, ছোট টেক্সট, টেক্সট র‍্যাপিং */
+               h-11 sm:h-12 px-1 text-[10px] sm:text-[11px] font-bold leading-tight whitespace-normal active:scale-95
+               
+               /* 💻 ডেস্কটপের স্টাইল: অটো উইডথ, এক লাইনে টেক্সট */
+               md:w-auto md:col-span-full md:h-auto md:px-5 md:py-2.5 md:text-sm md:whitespace-nowrap md:shrink-0 md:snap-center
+               
+               ${
+                  activeTabs === jobs.identifier
+                     ? "bg-blue-50 dark:bg-blue-900/30 border-2 md:border border-blue-600 dark:border-blue-400 text-blue-700 dark:text-blue-300 shadow-sm"
+                     : "bg-white/50 dark:bg-black/20 border border-white/60 dark:border-gray-600/50 text-gray-600 dark:text-gray-300 hover:bg-white/90 dark:hover:bg-black/40 hover:border-blue-300 dark:hover:border-blue-500/60"
+               }
+            `}
+                     >
+                        {jobs.labels}
+                     </button>
+                  );
+               })}
             </div>
 
             {/* ➡️ Right Arrow Button */}
             {showRightArrow && (
-               <div className="absolute right-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-l from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pr-2">
+               <div className="absolute right-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-l from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pr-2 border-r border-blue-600 dark:border-blue-400">
                   <button
                      onClick={() => scrollTabs("right")}
                      suppressHydrationWarning // 🔴 FIX: এই লাইনটি যুক্ত করা হয়েছে

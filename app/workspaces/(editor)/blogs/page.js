@@ -96,7 +96,7 @@ const BlogManagementTable = async ({ searchParams }) => {
 
                {/* New Post Button */}
                <Link
-                  href="/CMS/posts"
+                  href="/workspaces/posts"
                   className="flex items-center justify-center w-1/2 px-5 py-2 text-sm tracking-wide text-white transition-colors duration-200 bg-blue-500 rounded-lg shrink-0 sm:w-auto gap-x-2 hover:bg-blue-600 dark:hover:bg-blue-500 dark:bg-blue-600"
                >
                   <svg
@@ -123,7 +123,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                {/* All Posts Filter Button */}
                <Link
                   href={{
-                     pathname: "/CMS/blogs",
+                     pathname: "/workspaces/blogs",
                      query: { page: 1, search: searchQuery, status: "all" }
                   }}
                   className={`px-5 py-2 text-xs font-medium text-gray-600 transition-colors duration-200 sm:text-sm dark:text-gray-300 cursor-pointer ${
@@ -137,7 +137,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                {/* Published Filter Button */}
                <Link
                   href={{
-                     pathname: "/CMS/blogs",
+                     pathname: "/workspaces/blogs",
                      query: {
                         page: 1,
                         search: searchQuery,
@@ -155,7 +155,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                {/* Drafts Filter Button */}
                <Link
                   href={{
-                     pathname: "/CMS/blogs",
+                     pathname: "/workspaces/blogs",
                      query: { page: 1, search: searchQuery, status: "draft" } // Changed 'drafts' to 'draft' to match query function
                   }}
                   className={`px-5 py-2 text-xs font-medium text-gray-600 transition-colors duration-200 sm:text-sm dark:text-gray-300 cursor-pointer ${
@@ -187,7 +187,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                   </svg>
                </span>
                {/* Form for server-side search. Submitting this form will reload the page with new searchParams. */}
-               <form action="/CMS/blogs" method="GET" className="w-full">
+               <form action="/workspaces/blogs" method="GET" className="w-full">
                   <input
                      type="text"
                      name="search" // Important: name attribute for searchParams
@@ -337,7 +337,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                            >
                               <span className="flex flex-col gap-x-2">
                                  <Link
-                                    href={`/CMS/users/${author._id}`}
+                                    href={`/workspaces/users/${author._id}`}
                                     className="text-blue-600 hover:underline dark:text-blue-400"
                                  >
                                     {author.name}
@@ -392,7 +392,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                            >
                               <div className="inline-flex divide-x divide-emerald-100 overflow-hidden rounded">
                                  <Link
-                                    href={`/CMS/posts/${slug}`}
+                                    href={`/workspaces/posts/${slug}`}
                                     className="inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap bg-blue-500 px-4 text-xs font-medium tracking-wide text-white transition duration-300 hover:bg-blue-600 focus:bg-blue-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-blue-300 disabled:bg-blue-300 disabled:shadow-none"
                                  >
                                     <span className="relative only:-mx-6">
@@ -486,7 +486,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                {/* Previous Page Button */}
                <Link
                   href={{
-                     pathname: "/CMS/blogs",
+                     pathname: "/workspaces/blogs",
                      query: {
                         page: Math.max(1, currentPage - 1),
                         search: searchQuery,
@@ -519,7 +519,7 @@ const BlogManagementTable = async ({ searchParams }) => {
                {/* Next Page Button */}
                <Link
                   href={{
-                     pathname: "/CMS/blogs",
+                     pathname: "/workspaces/blogs",
                      query: {
                         page: Math.min(pages, currentPage + 1), // Use 'pages' for total pages
                         search: searchQuery,

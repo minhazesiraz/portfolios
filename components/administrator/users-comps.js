@@ -259,8 +259,8 @@ const UsersComps = async () => {
                                     {role === "admin"
                                        ? "Exec"
                                        : role === "editor"
-                                       ? "Editor"
-                                       : "Subscriber"}
+                                         ? "Editor"
+                                         : "Subscriber"}
                                  </h4>
                                  <p>
                                     {role === "admin"
@@ -304,7 +304,7 @@ const UsersComps = async () => {
                            >
                               <div className="inline-flex divide-x divide-emerald-100 overflow-hidden rounded">
                                  <Link
-                                    href={`/CMS/users/${_id}`}
+                                    href={`/workspaces/users/${_id}`}
                                     className="inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap bg-blue-500 px-4 text-xs font-medium tracking-wide text-white transition duration-300 hover:bg-blue-600 focus:bg-blue-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-blue-300 disabled:bg-blue-300 disabled:shadow-none"
                                  >
                                     <span className="relative only:-mx-6">

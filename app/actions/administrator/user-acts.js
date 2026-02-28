@@ -81,7 +81,7 @@ export async function updateUserRole(formData) {
 //       await User.findByIdAndUpdate(userId, { avatar: newAvatarUrl });
 
 //       // Tell Next.js to purge the cache for the profile page so the new image shows
-//       revalidatePath("/CMS/profile");
+//       revalidatePath("/workspaces/profile");
 
 //       return { success: true };
 //    } catch (error) {
@@ -119,7 +119,7 @@ export async function updateUserAvatar(userId, newAvatarUrl) {
       console.log("✅ Successfully updated avatar in MongoDB!");
 
       // 4. Purge the cache so the UI refreshes
-      revalidatePath("/CMS/profile");
+      revalidatePath("/workspaces/profile");
 
       return { success: true };
    } catch (error) {
@@ -152,7 +152,7 @@ export async function updateUserPersonalsInfo(userId, formData) {
       }
 
       // Refresh the page cache to show the new data instantly
-      revalidatePath("/CMS/profile");
+      revalidatePath("/workspaces/profile");
 
       return {
          success: true,

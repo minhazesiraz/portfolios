@@ -23,5 +23,5 @@ export const onlinePlatformsLogin = async (formData) => {
 
    if (!actions) return;
 
-   await signIn(actions, { redirectTo: "/CMS/posts" });
+   await signIn(actions, { redirectTo: "/workspaces/posts" });
 };

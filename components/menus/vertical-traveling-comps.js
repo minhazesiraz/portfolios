@@ -9,6 +9,8 @@ import { BsFillSignpostSplitFill } from "react-icons/bs";
 import { CgProfile } from "react-icons/cg";
 import { FaUser } from "react-icons/fa";
 import {
+   FaArrowTurnDown,
+   FaArrowTurnUp,
    FaBangladeshiTakaSign,
    FaClockRotateLeft,
    FaRegChartBar
@@ -429,8 +431,8 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                      </>
                   )}
 
-                  <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider mb-2">
-                     Explore
+                  <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider mb-2 flex items-center gap-1">
+                     Workplaces <FaArrowTurnUp />
                   </h3>
                   {mainNavigationLinks.map((link, i) => (
                      <div key={i}>
@@ -583,8 +585,8 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
 
                   {session && (
                      <>
-                        <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider mt-4">
-                           Workplaces
+                        <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider mt-4 flex items-center gap-1">
+                           Workplaces <FaArrowTurnDown />
                         </h3>
                         {/* {dashboardLinks
                            .filter(({ roles }) =>

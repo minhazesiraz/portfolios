@@ -415,9 +415,9 @@ export async function updatePosts(_id, prevState, formData) {
       console.log("Posts updated successfully:", updatedPosts);
 
       revalidatePath(`/blogs/${updatedPosts.slug}`);
-      // revalidatePath(`/CMS/posts/${updatedPosts.slug}`);
+      // revalidatePath(`/workspaces/posts/${updatedPosts.slug}`);
       revalidatePath("/blogs");
-      // redirect(`/CMS/posts/${updatePosts.slug}`);
+      // redirect(`/workspaces/posts/${updatePosts.slug}`);
 
       return {
          success: true,

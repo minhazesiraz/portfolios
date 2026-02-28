@@ -27,7 +27,7 @@ export default async function sitemap() {
       "/services",
       "/teams",
       "/works",
-      "/CMS/profile",
+      "/workspaces/profile",
       "/login",
       "/register",
       "/accounts/forgot-password"
