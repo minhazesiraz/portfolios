@@ -443,12 +443,14 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          {/* Mobile Menu */}
 
          <aside
-            className={`fixed top-0 left-0 z-40 h-full w-64 px-5 pt-16 md:pt-18 lg:pt-20 overflow-y-hidden bg-white/30 dark:bg-gray-900/30 backdrop-blur-md shadow transform transition-transform duration-300 ease-in-out lg:hidden ${
+            //  overflow-y-auto
+            className={`fixed top-0 left-0 z-40 h-full w-64 px-5 pt-16 md:pt-18 lg:pt-20 overflow-hidden bg-white/30 dark:bg-gray-900/30 backdrop-blur-md shadow transform transition-transform duration-300 ease-in-out lg:hidden ${
                isOpen ? "translate-x-0" : "-translate-x-full"
             }`}
          >
             <div className="flex flex-col h-full">
-               <nav className="-mx-3 space-y-3 flex-1 overflow-y-hidden px-1">
+               {/* overflow-y-auto */}
+               <nav className="-mx-3 space-y-3 overflow-hidden flex-1 px-1">
                   <div className="space-y-3">
                      {session && (
                         <>
@@ -538,7 +540,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                      {session && (
                         <>
                            <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider">
-                              {/* CMS Tools */}
+                              {/* Workplaces Tools */}
                            </h3>
                            {/* <hr className="border-blue-500 dark:border-blue-400 mx-1.5 w-1/3" /> */}
                            {dashboardLinks
