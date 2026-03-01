@@ -5,7 +5,7 @@ import CustomSelect from "./dropdowns-options";
 
 // 🔴 Order ID Generate Function
 const generateOrderId = () => {
-   return `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+   return `PO-${Math.floor(100000 + Math.random() * 900000)}`;
 };
 
 export default function AllocateOrders({ users, services }) {
@@ -144,7 +144,63 @@ export default function AllocateOrders({ users, services }) {
    };
 
    // হ্যান্ডলার: Assign Order Submit
-   const handleAssignOrder = (e) => {
+   //  const handleAssignOrder = (e) => {
+   //     e.preventDefault();
+
+   //     if (!selectedCustomer) {
+   //        return alert("Please select a customer from the dropdown!");
+   //     }
+
+   //     setIsAssigningOrder(true);
+   //     const formData = new FormData(e.target);
+
+   //     // Schema অনুযায়ী ডাটা সাজানো
+   //     const newOrderData = {
+   //        orderRef: orderId,
+   //        clientId: selectedCustomer.uid,
+   //        service: {
+   //           heading: formData.get("serviceHeading"),
+   //           shortDesc: formData.get("shortDesc"), // ইউজার চাইলে এডিট করা টেক্সট যাবে
+   //           picture: formData.get("pictureUrl") || "",
+   //           liveLink: formData.get("liveLink") || ""
+   //        },
+   //        //  status: formData.get("status"),
+   //        status: selectedStatus || "Pending", // ড্রপডাউন থেকে সিলেক্ট করা স্ট্যাটাস
+   //        estimatedDelivery: formData.get("estimatedDelivery"),
+   //        billing: {
+   //           totalAmount: Number(formData.get("totalAmount")),
+   //           paidAmount: Number(formData.get("paidAmount") || 0),
+   //           dueAmount:
+   //              Number(formData.get("totalAmount")) -
+   //              Number(formData.get("paidAmount") || 0),
+   //           status:
+   //              Number(formData.get("totalAmount")) ===
+   //              Number(formData.get("paidAmount") || 0)
+   //                 ? "Paid"
+   //                 : Number(formData.get("paidAmount")) > 0
+   //                   ? "Partial"
+   //                   : "Unpaid"
+   //        }
+   //     };
+
+   //     console.log("Submitting Order Data:", newOrderData);
+
+   //     setTimeout(() => {
+   //        setIsAssigningOrder(false);
+   //        alert("Order assigned successfully! Check console.");
+   //        e.target.reset();
+   //        setSearchQuery("");
+   //        setSelectedCustomer(null);
+   //        setSelectedServiceHeading("");
+   //        setShortDesc("");
+   //        setPictureUrl("");
+   //        setOrderId(generateOrderId());
+   //     }, 1500);
+   //  };
+
+   // হ্যান্ডলার: Assign Order Submit
+   const handleAssignOrder = async (e) => {
+      // 🔴 async অ্যাড করা হয়েছে
       e.preventDefault();
 
       if (!selectedCustomer) {
@@ -154,18 +210,17 @@ export default function AllocateOrders({ users, services }) {
       setIsAssigningOrder(true);
       const formData = new FormData(e.target);
 
-      // Schema অনুযায়ী ডাটা সাজানো
+      // Schema অনুযায়ী ডাটা সাজানো
       const newOrderData = {
          orderRef: orderId,
-         clientId: selectedCustomer.uid,
+         clientId: selectedCustomer.id || selectedCustomer._id, // ইউজারের আইডি
          service: {
             heading: formData.get("serviceHeading"),
-            shortDesc: formData.get("shortDesc"), // ইউজার চাইলে এডিট করা টেক্সট যাবে
+            shortDesc: formData.get("shortDesc"),
             picture: formData.get("pictureUrl") || "",
             liveLink: formData.get("liveLink") || ""
          },
-         //  status: formData.get("status"),
-         status: selectedStatus || "Pending", // ড্রপডাউন থেকে সিলেক্ট করা স্ট্যাটাস
+         status: formData.get("status"),
          estimatedDelivery: formData.get("estimatedDelivery"),
          billing: {
             totalAmount: Number(formData.get("totalAmount")),
@@ -183,19 +238,30 @@ export default function AllocateOrders({ users, services }) {
          }
       };
 
-      console.log("Submitting Order Data:", newOrderData);
+      try {
+         // 🔴 Server Action কল করা হচ্ছে
+         const response = await createOrder(newOrderData);
 
-      setTimeout(() => {
-         setIsAssigningOrder(false);
-         alert("Order assigned successfully! Check console.");
-         e.target.reset();
-         setSearchQuery("");
-         setSelectedCustomer(null);
-         setSelectedServiceHeading("");
-         setShortDesc("");
-         setPictureUrl("");
-         setOrderId(generateOrderId());
-      }, 1500);
+         if (response.success) {
+            alert("✅ " + response.message);
+
+            // ফর্ম রিফ্রেশ করা
+            e.target.reset();
+            setSearchQuery("");
+            setSelectedCustomer(null);
+            setSelectedServiceHeading("");
+            setShortDesc("");
+            setPictureUrl("");
+            setOrderId(generateOrderId()); // নতুন আইডি
+         } else {
+            alert("❌ Error: " + response.error);
+         }
+      } catch (error) {
+         console.error("Action Error:", error);
+         alert("❌ Something went wrong while assigning the order.");
+      } finally {
+         setIsAssigningOrder(false); // লোডিং বন্ধ করা
+      }
    };
 
    return (

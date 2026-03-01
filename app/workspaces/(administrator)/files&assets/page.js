@@ -1,6 +1,6 @@
 "use client";
 
-import { saveFileToDatabase } from "@/app/actions/files&assets/files-acts";
+import { saveFileToDatabase } from "@/app/actions/subscribers/files&assets-tabs-acts";
 import { useEffect, useState } from "react";
 
 export default function AdminFileManager({ orders }) {
