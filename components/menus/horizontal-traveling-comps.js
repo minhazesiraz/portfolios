@@ -136,6 +136,12 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
          href: "/workspaces/orders",
          idol: <FaClockRotateLeft />,
          roles: ["admin"]
+      },
+      {
+         name: "Allocate Orders",
+         href: "/workspaces/allocate-orders",
+         idol: <FaClockRotateLeft />,
+         roles: ["admin"]
       }
    ];
 

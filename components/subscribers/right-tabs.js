@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import BillingTabs from "./billing";
 import FilesHub from "./files&assets";
-import Invoices from "./invoices";
 import Milestones from "./milestones";
 import Orders from "./orders";
 import PersonalsInfo from "./personals-info";
@@ -292,7 +292,7 @@ export default function RightTabs({ user, posts, orders }) {
             {activeTabs === "personals" && <PersonalsInfo user={user} />}
             {activeTabs === "security" && <SecuritySettings />}
             {activeTabs === "orders" && <Orders orders={orders} />}
-            {activeTabs === "invoices-billing" && <Invoices />}
+            {activeTabs === "invoices-billing" && <BillingTabs />}
             {activeTabs === "reviews" && (
                <Reviews user={user} orders={orders} />
             )}

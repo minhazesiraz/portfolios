@@ -146,8 +146,8 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
          roles: ["admin"]
       },
       {
-         name: "Orders & Billing",
-         href: "/workspaces/transactions",
+         name: "Allocate Orders",
+         href: "/workspaces/allocate-orders",
          idol: <TbTransactionEuro />,
          roles: ["admin"]
       }

@@ -125,6 +125,13 @@ export default function AvatarMenusComps({ user, logout }) {
          idol: <TbTransactionEuro />,
          desc: "Oversee orders and transactions.",
          roles: ["admin"]
+      },
+      {
+         name: "Allocate Orders",
+         href: "/workspaces/allocate-orders",
+         idol: <TbTransactionEuro />,
+         desc: "Allocate orders to subscribers.",
+         roles: ["admin"]
       }
    ];
 

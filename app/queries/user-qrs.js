@@ -23,6 +23,25 @@ export async function getSpecificUser(_id) {
    }
 }
 
+export async function getSubscribers() {
+   await dbConnect(); // Connects to your MongoDB database
+
+   // Fetches only subscribers and selects specific fields
+   const users = await User.find({ role: "subscriber", isVerified: true })
+      .select("name email") // _id is included by default
+      .sort({ createdAt: -1 })
+      .lean();
+
+   // Format the data to rename _id to id and ensure it's a plain string
+   const formattedUsers = users.map((user) => ({
+      uid: user._id.toString(),
+      name: user.name,
+      email: user.email
+   }));
+
+   return formattedUsers; // Returns only the array of users
+}
+
 // import mongoose from "mongoose";
 
 // export async function getSpecificUser(id) {

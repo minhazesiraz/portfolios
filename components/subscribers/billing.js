@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function Invoices() {
+export default function BillingTabs() {
    // --- ডামি ডেটা ---
    const summary = {
       totalPaid: 1350.0,
