@@ -1,5 +1,6 @@
 "use client";
 
+import { createOrder } from "@/app/actions/administrator/allocate-orders-acts";
 import { useEffect, useRef, useState } from "react";
 import CustomSelect from "./dropdowns-options";
 
@@ -213,7 +214,7 @@ export default function AllocateOrders({ users, services }) {
       // Schema অনুযায়ী ডাটা সাজানো
       const newOrderData = {
          orderRef: orderId,
-         clientId: selectedCustomer.id || selectedCustomer._id, // ইউজারের আইডি
+         clientId: selectedCustomer.uid || selectedCustomer._id, // ইউজারের আইডি
          service: {
             heading: formData.get("serviceHeading"),
             shortDesc: formData.get("shortDesc"),
