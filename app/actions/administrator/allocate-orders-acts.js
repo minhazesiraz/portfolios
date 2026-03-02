@@ -74,3 +74,448 @@ export async function createOrder(orderData) {
       };
    }
 }
+
+export async function updateOrderOverview(orderId, formData) {
+   try {
+      await dbConnect();
+
+      // ফর্ম থেকে ডাটাগুলো এক্সট্রাক্ট করা
+      const heading = formData.get("heading");
+      const shortDesc = formData.get("shortDesc");
+      const liveLink = formData.get("liveLink");
+      const status = formData.get("status");
+
+      // ডাটাবেসে অর্ডার আপডেট করা
+      const updatedOrder = await Order.findOneAndUpdate(
+         { orderRef: orderId },
+         {
+            $set: {
+               "service.heading": heading,
+               "service.shortDesc": shortDesc,
+               "service.liveLink": liveLink,
+               status: status
+            }
+         },
+         { new: true }
+      );
+
+      if (!updatedOrder) {
+         return { success: false, error: "Order not found in database." };
+      }
+
+      // ক্যাশ ক্লিয়ার করা যাতে ফ্রন্টএন্ডে সাথে সাথে আপডেট ডাটা দেখায়
+      revalidatePath(`/workspaces/orders/${orderId}`);
+      revalidatePath(`/workspaces/orders`);
+
+      return {
+         success: true,
+         message: "Project Overview updated successfully!"
+      };
+   } catch (error) {
+      console.error("Error updating order overview:", error);
+      return { success: false, error: "Failed to update order details." };
+   }
+}
+
+// app/actions/orderActions.js
+
+// ১. নতুন মাইলস্টোন অ্যাড করার ফাংশন
+export async function addMilestone(orderId, formData) {
+   try {
+      await dbConnect();
+
+      const newMilestone = {
+         title: formData.get("title"),
+         date: formData.get("date") || "TBD",
+         status: formData.get("status") || "Pending"
+      };
+
+      await Order.findOneAndUpdate(
+         { orderRef: orderId },
+         { $push: { milestones: newMilestone } }, // অ্যারেতে নতুন ডাটা পুশ করা হচ্ছে
+         { new: true }
+      );
+
+      revalidatePath(`/workspaces//orders/${orderId}`);
+      return { success: true, message: "Milestone added successfully!" };
+   } catch (error) {
+      console.error("Error adding milestone:", error);
+      return { success: false, error: "Failed to add milestone." };
+   }
+}
+
+// ২. মাইলস্টোন ডিলিট করার ফাংশন
+export async function deleteMilestone(orderId, milestoneId) {
+   try {
+      await dbConnect();
+
+      await Order.findOneAndUpdate(
+         { orderRef: orderId },
+         { $pull: { milestones: { _id: milestoneId } } }, // অ্যারে থেকে নির্দিষ্ট আইডি রিমুভ করা
+         { new: true }
+      );
+
+      revalidatePath(`/workspaces/orders/${orderId}`);
+      return { success: true, message: "Milestone deleted!" };
+   } catch (error) {
+      console.error("Error deleting milestone:", error);
+      return { success: false, error: "Failed to delete milestone." };
+   }
+}
+
+// ৩. মাইলস্টোন এডিট/আপডেট করার ফাংশন
+export async function updateMilestone(orderId, milestoneId, formData) {
+   try {
+      await dbConnect();
+
+      const title = formData.get("title");
+      const date = formData.get("date");
+      const status = formData.get("status");
+
+      // ডাটাবেসে নির্দিষ্ট মাইলস্টোনটি খুঁজে আপডেট করা
+      const updatedOrder = await Order.findOneAndUpdate(
+         { orderRef: orderId, "milestones._id": milestoneId },
+         {
+            $set: {
+               "milestones.$.title": title,
+               "milestones.$.date": date,
+               "milestones.$.status": status
+            }
+         },
+         { new: true }
+      );
+
+      if (!updatedOrder) {
+         return { success: false, error: "Milestone not found." };
+      }
+
+      revalidatePath(`/workspaces/orders/${orderId}`);
+      return { success: true, message: "Milestone updated successfully!" };
+   } catch (error) {
+      console.error("Error updating milestone:", error);
+      return { success: false, error: "Failed to update milestone." };
+   }
+}
+
+// app/actions/orderActions.js
+
+// ৪. নতুন টিকেট অ্যাড করার ফাংশন
+export async function addTicket(orderId, formData) {
+   try {
+      await dbConnect();
+
+      // অটোমেটিক একটি টিকেট আইডি জেনারেট করা (যেমন: CASE-5829)
+      const generatedTicketId = `CASE-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const newTicket = {
+         ticketId: generatedTicketId,
+         subject: formData.get("subject"),
+         description: formData.get("description") || "",
+         priority: formData.get("priority") || "Medium",
+         status: "Open" // ডিফল্ট স্ট্যাটাস
+      };
+
+      await Order.findOneAndUpdate(
+         { orderRef: orderId },
+         { $push: { tickets: newTicket } },
+         { new: true }
+      );
+
+      return { success: true, message: "Ticket created successfully!" };
+   } catch (error) {
+      console.error("Error creating ticket:", error);
+      return { success: false, error: "Failed to create ticket." };
+   }
+}
+
+// ৫. টিকেট আপডেট/এডিট করার ফাংশন
+export async function updateTicket(orderId, ticketId, formData) {
+   try {
+      await dbConnect();
+
+      const subject = formData.get("subject");
+      const priority = formData.get("priority");
+      const status = formData.get("status");
+
+      await Order.findOneAndUpdate(
+         { orderRef: orderId, "tickets.ticketId": ticketId }, // ticketId দিয়ে ফাইন্ড করা
+         {
+            $set: {
+               "tickets.$.subject": subject,
+               "tickets.$.priority": priority,
+               "tickets.$.status": status
+            }
+         },
+         { new: true }
+      );
+
+      return { success: true, message: "Ticket updated successfully!" };
+   } catch (error) {
+      console.error("Error updating ticket:", error);
+      return { success: false, error: "Failed to update ticket." };
+   }
+}
+
+// ৬. টিকেট ডিলিট করার ফাংশন
+export async function deleteTicket(orderId, ticketId) {
+   try {
+      await dbConnect();
+
+      await Order.findOneAndUpdate(
+         { orderRef: orderId },
+         { $pull: { tickets: { ticketId: ticketId } } },
+         { new: true }
+      );
+
+      return { success: true, message: "Ticket deleted successfully!" };
+   } catch (error) {
+      console.error("Error deleting ticket:", error);
+      return { success: false, error: "Failed to delete ticket." };
+   }
+}
+
+// app/actions/orderActions.js
+
+export async function saveUploadedFile(orderId, fileData) {
+   try {
+      await dbConnect();
+
+      // অর্ডারের files অ্যারেতে ফাইল পুশ করা
+      await Order.findOneAndUpdate(
+         { orderRef: orderId },
+         { $push: { files: fileData } },
+         { new: true }
+      );
+
+      // ক্যাশ ক্লিয়ার করা
+      revalidatePath(`/workspaces/admin/orders/${orderId}`);
+
+      return { success: true, message: "File saved successfully!" };
+   } catch (error) {
+      console.error("DB Save Error:", error);
+      return { success: false, error: "Failed to save file to DB." };
+   }
+}
+
+// ফাইল ডিলিট করার অ্যাকশন (আগেরটি থাকলে স্কিপ করতে পারেন)
+export async function deleteFileRecord(orderId, fileId) {
+   try {
+      await dbConnect();
+      await Order.findOneAndUpdate(
+         { orderRef: orderId },
+         { $pull: { files: { _id: fileId } } },
+         { new: true }
+      );
+      revalidatePath(`/workspaces/admin/orders/${orderId}`);
+      return { success: true };
+   } catch (error) {
+      return { success: false, error: "Failed to delete file." };
+   }
+}
+
+// app/actions/orderActions.js
+// ১০. সরাসরি পেমেন্ট যুক্ত করা (অ্যাডমিন দ্বারা)
+export async function addDirectPayment(orderId, formData) {
+   try {
+      await dbConnect();
+
+      const amount = Number(formData.get("amount"));
+      const newPayment = {
+         transactionId:
+            formData.get("transactionId") ||
+            `MANUAL-${Math.floor(Math.random() * 10000)}`,
+         amount: amount,
+         method: formData.get("method"),
+         status: "Approved",
+         submittedBy: "Admin",
+         note: formData.get("note") || "Direct payment logged by admin"
+      };
+
+      // 🔴 ডাটাবেস থেকে অর্ডার নিয়ে এসে লজিক অ্যাপ্লাই করা
+      const order = await Order.findOne({ orderRef: orderId });
+      if (!order) return { success: false, error: "Order not found" };
+
+      order.billing.paidAmount += amount;
+      order.billing.dueAmount -= amount;
+      order.billing.lastPaymentDate = new Date();
+
+      // 🔴 Auto Status Check
+      if (order.billing.dueAmount <= 0) {
+         order.billing.dueAmount = 0; // মাইনাস ফিগার এড়াতে
+         order.billing.status = "Paid";
+      } else {
+         order.billing.status = "Partial";
+      }
+
+      order.billing.transactions.push(newPayment);
+      await order.save();
+
+      revalidatePath(`/workspaces/orders/${orderId}`);
+      return { success: true, message: "Payment added successfully!" };
+   } catch (error) {
+      console.error("Error adding direct payment:", error);
+      return { success: false, error: "Failed to add payment." };
+   }
+}
+
+// ১১. ক্লায়েন্টের পেমেন্ট Approve বা Reject করা
+export async function updatePaymentStatus(
+   orderId,
+   paymentId,
+   actionType,
+   amount
+) {
+   try {
+      await dbConnect();
+      const order = await Order.findOne({ orderRef: orderId });
+      if (!order) return { success: false, error: "Order not found" };
+
+      const transaction = order.billing.transactions.id(paymentId);
+      if (!transaction)
+         return { success: false, error: "Transaction not found" };
+
+      if (actionType === "Approve") {
+         transaction.status = "Approved";
+         order.billing.paidAmount += amount;
+         order.billing.dueAmount -= amount;
+         order.billing.lastPaymentDate = new Date();
+
+         // 🔴 Auto Status Check
+         if (order.billing.dueAmount <= 0) {
+            order.billing.dueAmount = 0;
+            order.billing.status = "Paid";
+         } else {
+            order.billing.status = "Partial";
+         }
+      } else if (actionType === "Reject") {
+         transaction.status = "Rejected";
+      }
+
+      await order.save();
+      revalidatePath(`/workspaces/admin/orders/${orderId}`);
+      return { success: true, message: `Payment ${actionType}d successfully!` };
+   } catch (error) {
+      console.error(`Error updating payment status:`, error);
+      return { success: false, error: "Failed to update payment status." };
+   }
+}
+
+// ১০. সরাসরি পেমেন্ট যুক্ত করা (অ্যাডমিন দ্বারা)
+// export async function addDirectPayment(orderId, formData) {
+//    try {
+//       await dbConnect();
+
+//       const amount = Number(formData.get("amount"));
+//       const newPayment = {
+//          transactionId:
+//             formData.get("transactionId") ||
+//             `MANUAL-${Math.floor(Math.random() * 10000)}`,
+//          amount: amount,
+//          method: formData.get("method"),
+//          status: "Approved", // অ্যাডমিন দিচ্ছে তাই সরাসরি Approved
+//          submittedBy: "Admin",
+//          note: formData.get("note") || "Direct payment logged by admin"
+//       };
+
+//       // 🔴 বিলিং ট্রানজেকশন অ্যারেতে পুশ করা এবং মেইন বিলিং আপডেট করা
+//       await Order.findOneAndUpdate(
+//          { orderRef: orderId },
+//          {
+//             $push: { "billing.transactions": newPayment },
+//             $inc: {
+//                "billing.paidAmount": amount,
+//                "billing.dueAmount": -amount
+//             },
+//             $set: { "billing.lastPaymentDate": new Date() } // অপশনাল
+//          },
+//          { new: true }
+//       );
+
+//       revalidatePath(`/workspaces/admin/orders/${orderId}`);
+//       return { success: true, message: "Payment added successfully!" };
+//    } catch (error) {
+//       console.error("Error adding direct payment:", error);
+//       return { success: false, error: "Failed to add payment." };
+//    }
+// }
+
+// // ১১. ক্লায়েন্টের পেমেন্ট Approve বা Reject করা
+// export async function updatePaymentStatus(
+//    orderId,
+//    paymentId,
+//    actionType,
+//    amount
+// ) {
+//    try {
+//       await dbConnect();
+
+//       if (actionType === "Approve") {
+//          // স্ট্যাটাস Approved করা এবং বিলিং আপডেট করা
+//          await Order.findOneAndUpdate(
+//             { orderRef: orderId, "billing.transactions._id": paymentId }, // 🔴 Updated path
+//             {
+//                $set: {
+//                   "billing.transactions.$.status": "Approved",
+//                   "billing.lastPaymentDate": new Date()
+//                }, // 🔴 Updated path
+//                $inc: {
+//                   "billing.paidAmount": amount,
+//                   "billing.dueAmount": -amount
+//                }
+//             }
+//          );
+//       } else if (actionType === "Reject") {
+//          // শুধু স্ট্যাটাস Rejected করা, বিলিং চেঞ্জ হবে না
+//          await Order.findOneAndUpdate(
+//             { orderRef: orderId, "billing.transactions._id": paymentId }, // 🔴 Updated path
+//             { $set: { "billing.transactions.$.status": "Rejected" } } // 🔴 Updated path
+//          );
+//       }
+
+//       revalidatePath(`/workspaces/admin/orders/${orderId}`);
+//       return { success: true, message: `Payment ${actionType}d successfully!` };
+//    } catch (error) {
+//       console.error(`Error updating payment status to ${actionType}:`, error);
+//       return { success: false, error: "Failed to update payment status." };
+//    }
+// }
+
+// app/actions/orderActions.js
+
+// ১২. অর্ডারের Meta Info (Priority, Delivery, Revisions) আপডেট করা
+export async function updateOrderMeta(orderId, formData) {
+   try {
+      await dbConnect();
+
+      const priority = formData.get("priority");
+      const estimatedDelivery = formData.get("estimatedDelivery");
+      const revisionsAllowed = Number(formData.get("revisionsAllowed"));
+      const revisionsUsed = Number(formData.get("revisionsUsed"));
+
+      // 🔴 ডাটাবেসে আপডেট করা
+      await Order.findOneAndUpdate(
+         { orderRef: orderId },
+         {
+            $set: {
+               priority: priority,
+               // যদি ডেট ফাঁকা থাকে, তাহলে null বসাবে, নাহলে Date অবজেক্ট তৈরি করবে
+               estimatedDelivery: estimatedDelivery
+                  ? new Date(estimatedDelivery)
+                  : null,
+               "revisions.allowed": revisionsAllowed,
+               "revisions.used": revisionsUsed
+            }
+         },
+         { new: true }
+      );
+
+      revalidatePath(`/workspaces/admin/orders/${orderId}`);
+      return {
+         success: true,
+         message: "Order meta info updated successfully!"
+      };
+   } catch (error) {
+      console.error("Error updating order meta:", error);
+      return { success: false, error: "Failed to update meta info." };
+   }
+}
