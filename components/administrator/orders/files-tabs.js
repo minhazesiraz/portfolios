@@ -276,7 +276,7 @@ export default function FilesTabs({ order }) {
                </div>
             ) : (
                <p className="text-sm text-gray-500 text-center py-6 border border-dashed border-gray-200 dark:border-gray-700 rounded-lg">
-                  Client hasn't uploaded any resources yet.
+                  Client hasn&apos;t uploaded any resources yet.
                </p>
             )}
          </div>

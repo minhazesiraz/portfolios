@@ -320,8 +320,8 @@ export default function MilestonesTabs({ order }) {
             ) : (
                !isAdding && (
                   <div className="text-center py-8 text-gray-500 dark:text-gray-400 text-sm border border-dashed border-gray-200 dark:border-gray-700 rounded-lg">
-                     No milestones added yet. Click "+ Add Milestone" to create
-                     one.
+                     No milestones added yet. Click &quot;+ Add Milestone&quot;
+                     to create one.
                   </div>
                )
             )}

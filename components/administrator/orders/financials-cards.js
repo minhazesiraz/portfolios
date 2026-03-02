@@ -228,7 +228,7 @@ export default function FinancialsCard({ order }) {
 
                               {payment.note && (
                                  <p className="text-[11px] text-gray-600 dark:text-gray-400 mt-1 italic border-l-2 border-gray-300 dark:border-gray-600 pl-2">
-                                    "{payment.note}"
+                                    {payment.note}
                                  </p>
                               )}
 
