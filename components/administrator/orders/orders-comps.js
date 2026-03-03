@@ -6,123 +6,60 @@ import { useState } from "react";
 
 export default function AllOrdersTracking({ orders: initialOrders }) {
    const [orders, setOrders] = useState(initialOrders || []);
-   // --- ডামি ডেটা ---
-   //  const initialOrders = [
-   //     {
-   //        _id: "ORD-798234",
-   //        date: "2026-02-24T10:30:00Z",
-   //        dueDate: "2026-03-15T00:00:00Z",
-   //        customer: {
-   //           name: "Alice Johnson",
-   //           email: "alice@example.com",
-   //           avatar: "https://i.pravatar.cc/150?u=alice"
-   //        },
-   //        service: "UI/UX Design",
-   //        billing: { total: 450.0, paid: 200.0, due: 250.0 },
-   //        status: "In Progress",
-   //        progress: 65,
-   //        activeTickets: 1,
-   //        hasReviewed: false
-   //     },
-   //     {
-   //        _id: "ORD-349857",
-   //        date: "2026-01-15T14:20:00Z",
-   //        dueDate: "2026-02-10T00:00:00Z",
-   //        customer: {
-   //           name: "John Doe",
-   //           email: "john@example.com",
-   //           avatar: "https://i.pravatar.cc/150?u=john"
-   //        },
-   //        service: "Web Development",
-   //        billing: { total: 850.0, paid: 850.0, due: 0.0 },
-   //        status: "Completed",
-   //        progress: 100,
-   //        activeTickets: 0,
-   //        hasReviewed: true
-   //     },
-   //     {
-   //        _id: "ORD-992102",
-   //        date: "2026-02-25T09:15:00Z",
-   //        dueDate: "2026-03-25T00:00:00Z",
-   //        customer: {
-   //           name: "Sarah Smith",
-   //           email: "sarah@example.com",
-   //           avatar: "https://i.pravatar.cc/150?u=sarah"
-   //        },
-   //        service: "SEO Optimization",
-   //        billing: { total: 300.0, paid: 0.0, due: 300.0 },
-   //        status: "Pending",
-   //        // progress ও activeTickets ইচ্ছে করে দেওয়া হয়নি যাতে fallback লজিক টেস্ট করা যায়
-   //        hasReviewed: false
-   //     },
-   //     {
-   //        _id: "ORD-112233",
-   //        date: "2025-11-10T09:15:00Z",
-   //        dueDate: "2025-12-05T00:00:00Z",
-   //        customer: {
-   //           name: "Michael J",
-   //           email: "michael@example.com",
-   //           avatar: "https://i.pravatar.cc/150?u=michael"
-   //        },
-   //        service: "Brand Identity",
-   //        billing: { total: 500.0, paid: 500.0, due: 0.0 },
-   //        status: "Completed",
-   //        progress: 100,
-   //        activeTickets: 0,
-   //        hasReviewed: false
-   //     }
-   //  ];
-
-   //  const [orders, setOrders] = useState(initialOrders);
    const [searchTerm, setSearchTerm] = useState("");
    const [statusFilter, setStatusFilter] = useState("All");
 
-   // --- ফিল্টারিং লজিক ---
-   //  const filteredOrders = orders.filter((order) => {
-   //     const matchesSearch =
-   //        order.orderRef.toLowerCase().includes(searchTerm.toLowerCase()) ||
-   //        order.customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-   //        order.customer.email
-   //           .toLowerCase()
-   //           .includes(searchTerm.toLowerCase()) ||
-   //        order.service.toLowerCase().includes(searchTerm.toLowerCase());
-   //     const matchesStatus =
-   //        statusFilter === "All" || order.status === statusFilter;
-   //     return matchesSearch && matchesStatus;
-   //  });
+   // --- 🔴 FIX: সেফ ফিল্টারিং এবং সর্টিং লজিক ---
+   const filteredAndSortedOrders = orders
+      .filter((order) => {
+         // ফিল্টারিং লজিক
+         const orderId = order._id || "";
+         const customerName = order.customer?.name || "";
+         const customerEmail = order.customer?.email || "";
+         const serviceName = order.service || "";
+         const searchLower = searchTerm.toLowerCase();
 
-   // --- 🔴 FIX: সেফ ফিল্টারিং লজিক ---
-   const filteredOrders = orders.filter((order) => {
-      // যদি ডাটা undefined হয়, তাহলে সেটিকে খালি স্ট্রিং ("") হিসেবে ধরে নিবে
-      const orderId = order._id || "";
-      const customerName = order.customer?.name || "";
-      const customerEmail = order.customer?.email || "";
-      const serviceName = order.service || "";
-      const searchLower = searchTerm.toLowerCase();
+         const matchesSearch =
+            orderId.toLowerCase().includes(searchLower) ||
+            customerName.toLowerCase().includes(searchLower) ||
+            customerEmail.toLowerCase().includes(searchLower) ||
+            serviceName.toLowerCase().includes(searchLower);
 
-      const matchesSearch =
-         orderId.toLowerCase().includes(searchLower) ||
-         customerName.toLowerCase().includes(searchLower) ||
-         customerEmail.toLowerCase().includes(searchLower) ||
-         serviceName.toLowerCase().includes(searchLower);
+         const matchesStatus =
+            statusFilter === "All" || order.status === statusFilter;
 
-      const matchesStatus =
-         statusFilter === "All" || order.status === statusFilter;
+         // 🔴 ১. চেক করুন ডাটা ঠিকমতো আসছে কি না
+         console.log("Full Order Data:", order);
+         //  console.log("Milestones Array:", order.milestones);
 
-      return matchesSearch && matchesStatus;
-   });
+         return matchesSearch && matchesStatus;
+      })
+      .sort((a, b) => {
+         // 🔴 সর্টিং লজিক: Pending (1) -> In Progress (2) -> Completed (3)
+         const statusOrder = {
+            Pending: 1,
+            "In Progress": 2,
+            Completed: 3,
+            Cancelled: 4 // যদি Cancelled থাকে
+         };
+         return (statusOrder[a.status] || 5) - (statusOrder[b.status] || 5);
+      });
 
    // --- সামারি ক্যালকুলেশন ---
    const totalRevenue = orders.reduce(
-      (acc, order) => acc + order.billing.paid,
+      (acc, order) =>
+         acc + (order.billing?.paidAmount || order.billing?.paid || 0),
       0
    );
-   const totalDue = orders.reduce((acc, order) => acc + order.billing.due, 0);
+   const totalDue = orders.reduce(
+      (acc, order) =>
+         acc + (order.billing?.dueAmount || order.billing?.due || 0),
+      0
+   );
    const activeOrdersCount = orders.filter(
       (o) => o.status === "In Progress" || o.status === "Pending"
    ).length;
 
-   // 🔴 FIX: NaN Error সল্ভ করার জন্য (order.activeTickets || 0) দেওয়া হয়েছে
    const totalOpenTickets = orders.reduce(
       (acc, order) => acc + (Number(order.activeTickets) || 0),
       0
@@ -146,6 +83,18 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
       return "bg-amber-100/80 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800/50";
    };
 
+   // --- প্রায়োরিটি অনুযায়ী Row এর ব্যাকগ্রাউন্ড কালার ---
+   const getRowStyles = (priority) => {
+      if (priority === "Urgent") {
+         return "bg-red-50/60 dark:bg-red-900/20 hover:bg-red-100/80 dark:hover:bg-red-900/40 border-l-4 border-l-red-500";
+      }
+      if (priority === "High") {
+         return "bg-orange-50/40 dark:bg-orange-900/20 hover:bg-orange-100/60 dark:hover:bg-orange-900/40 border-l-4 border-l-orange-500";
+      }
+      // Normal বা Low এর জন্য ডিফল্ট স্টাইল
+      return "hover:bg-white/50 dark:hover:bg-black/40 border-l-4 border-l-transparent";
+   };
+
    return (
       <div className="animate-in fade-in duration-300 max-w-7xl mx-auto space-y-6 sm:space-y-8 p-4 sm:p-6 lg:p-8">
          {/* --- 1. Header & Summary Stats --- */}
@@ -159,10 +108,10 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                </p>
             </div>
             <Link
-               href="/workspaces/admin/orders/new"
+               href="/workspaces/allocate-orders"
                className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-md text-sm font-medium transition-colors shadow-sm active:scale-95 flex items-center gap-2"
             >
-               <span>+</span> New Order
+               <span>+</span> Allocate Orders
             </Link>
          </div>
 
@@ -193,7 +142,7 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                   Total Revenue
                </p>
                <h4 className="text-2xl font-bold text-green-700 dark:text-green-400 mt-1">
-                  ${totalRevenue.toFixed(2)}
+                  €{totalRevenue.toFixed(2)}
                </h4>
             </div>
             <div className="bg-amber-50/50 dark:bg-amber-900/10 backdrop-blur-md border border-amber-200/50 dark:border-amber-800/30 rounded-md p-5 shadow-sm">
@@ -201,7 +150,7 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                   Pending Dues
                </p>
                <h4 className="text-2xl font-bold text-amber-700 dark:text-amber-400 mt-1">
-                  ${totalDue.toFixed(2)}
+                  €{totalDue.toFixed(2)}
                </h4>
             </div>
          </div>
@@ -240,6 +189,7 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                <option value="Pending">Pending</option>
                <option value="In Progress">In Progress</option>
                <option value="Completed">Completed</option>
+               <option value="Cancelled">Cancelled</option>
             </select>
          </div>
 
@@ -266,22 +216,58 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                </thead>
 
                {/* Table Body */}
-               <tbody className="block lg:table-row-group divide-y divide-white/30 dark:divide-gray-700/30">
-                  {filteredOrders.length > 0 ? (
-                     filteredOrders.map((order) => {
-                        // 🔴 FIX: Progress Bar Calculation
-                        const progressVal =
-                           order.progress !== undefined
-                              ? order.progress
-                              : order.status === "Completed"
-                                ? 100
-                                : 0;
+               <tbody
+                  // className="block lg:table-row-group divide-y divide-white/30 dark:divide-gray-700/30"
+                  className="block lg:table-row-group divide-y divide-white/30 dark:divide-gray-700/30"
+               >
+                  {filteredAndSortedOrders.length > 0 ? (
+                     filteredAndSortedOrders.map((order) => {
+                        // 🔴 FIX: Weighted Progress Bar Calculation
+                        const totalMilestones = order.milestones?.length || 0;
+                        // console.log(totalMilestones);
+                        const completedMilestones =
+                           order.milestones?.filter(
+                              (m) => m.status === "Completed"
+                           ).length || 0;
+
+                        // যদি কোনো মাইলস্টোন না থাকে, তবে প্রগ্রেস ০%, নাহলে ক্যালকুলেট করবে
+                        const calculatedProgress =
+                           totalMilestones === 0
+                              ? 0
+                              : Math.round(
+                                   (completedMilestones / totalMilestones) * 100
+                                );
+                        // console.log(completedMilestones);
+                        // console.log(calculatedProgress);
+                        // let progressScore = 0;
+
+                        // order.milestones?.forEach((m) => {
+                        //    if (m.status === "Completed") {
+                        //       progressScore += 1;
+                        //    } else if (
+                        //       m.status === "Pending" ||
+                        //       m.status === "In Progress"
+                        //    ) {
+                        //       progressScore += 0.5;
+                        //    }
+                        // });
+
+                        // const calculatedProgress =
+                        //    totalMilestones === 0
+                        //       ? order.status === "Completed"
+                        //          ? 100
+                        //          : 0
+                        //       : Math.round(
+                        //            (progressScore / totalMilestones) * 100
+                        //         );
+
                         const openTickets = Number(order.activeTickets) || 0;
 
                         return (
                            <tr
                               key={order.databaseId || order._id}
-                              className="block lg:table-row hover:bg-white/50 dark:hover:bg-black/40 transition-colors p-4 lg:p-0"
+                              // className="block lg:table-row hover:bg-white/50 dark:hover:bg-black/40 transition-colors p-4 lg:p-0"
+                              className={`block lg:table-row transition-colors p-4 lg:p-0 ${getRowStyles(order.priority)}`}
                            >
                               {/* 1. Project & Client Info */}
                               <td className="block lg:table-cell px-2 py-3 lg:px-6 lg:py-5 align-top">
@@ -319,14 +305,15 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                                           Progress
                                        </span>
                                        <span className="font-bold text-blue-600 dark:text-blue-400">
-                                          {progressVal}%
+                                          {calculatedProgress}%
                                        </span>
                                     </div>
                                     <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
-                                       {/* 🔴 FIX: Progress Bar width dynamically calculated */}
                                        <div
                                           className="bg-blue-500 h-1.5 rounded-full transition-all duration-500"
-                                          style={{ width: `${progressVal}%` }}
+                                          style={{
+                                             width: `${calculatedProgress}%`
+                                          }}
                                        ></div>
                                     </div>
                                  </div>
@@ -342,15 +329,28 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                               <td className="block lg:table-cell px-2 py-2 lg:px-6 lg:py-5 align-top">
                                  <div className="space-y-1">
                                     <p className="text-sm text-gray-800 dark:text-gray-200 font-medium">
-                                       Total: ${order.billing.total.toFixed(2)}
+                                       Charges: €
+                                       {(
+                                          order.billing?.total ||
+                                          order.billing?.totalAmount ||
+                                          0
+                                       ).toFixed(2)}
                                     </p>
-                                    {order.billing.due > 0 ? (
+                                    {(order.billing?.due ||
+                                       order.billing?.dueAmount ||
+                                       0) > 0 ? (
                                        <p className="text-xs font-bold text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-900/20 px-2 py-0.5 rounded inline-block border border-red-100 dark:border-red-800/30">
-                                          Due: ${order.billing.due.toFixed(2)}
+                                          Due: €
+                                          {(
+                                             order.billing?.due ||
+                                             order.billing?.dueAmount ||
+                                             0
+                                          ).toFixed(2)}
                                        </p>
                                     ) : (
                                        <p className="text-xs font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2 py-0.5 rounded inline-block border border-green-100 dark:border-green-800/30">
-                                          Fully Paid
+                                          {/* Nothing Outstanding */}
+                                          Paid
                                        </p>
                                     )}
                                  </div>
@@ -366,7 +366,7 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                                        {order.status}
                                     </span>
 
-                                    {/* 🔴 FIX: Ticket Alert (Always show something) */}
+                                    {/* Ticket Alert */}
                                     {openTickets > 0 ? (
                                        <span className="flex items-center gap-1 text-[11px] font-bold text-red-600 dark:text-red-400 bg-red-100/80 dark:bg-red-900/30 px-2 py-1 rounded-md border border-red-200 dark:border-red-800/50 animate-pulse">
                                           🎫 {openTickets} Open Ticket(s)
@@ -377,7 +377,7 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                                        </span>
                                     )}
 
-                                    {/* ⭐ FIX: Review Indicator (Never Empty) */}
+                                    {/* Review Indicator */}
                                     {order.hasReviewed ? (
                                        <span className="flex items-center gap-1 text-[11px] font-bold text-yellow-600 dark:text-yellow-500 bg-yellow-50 dark:bg-yellow-900/20 px-2 py-1 rounded-md border border-yellow-200 dark:border-yellow-800/30">
                                           ⭐ Client Reviewed
@@ -397,7 +397,7 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                               {/* 5. Actions */}
                               <td className="block lg:table-cell px-2 pt-3 pb-2 lg:px-6 lg:py-5 text-right align-middle mt-2 lg:mt-0 border-t border-white/20 dark:border-gray-700/30 lg:border-none">
                                  <Link
-                                    href={`/workspaces/orders/${order._id}`}
+                                    href={`/workspaces/admin/orders/${order._id}`}
                                     className="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white/80 dark:bg-gray-800 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-700 text-gray-700 dark:text-gray-200 text-sm font-semibold rounded-md border border-gray-200 dark:border-gray-600 transition-all shadow-sm active:scale-95"
                                  >
                                     Manage

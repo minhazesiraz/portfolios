@@ -52,6 +52,20 @@ export async function getAllOrders() {
               ).length
             : 0;
 
+         //  const totalMilestones = order.milestones?.length || 0;
+         //  // console.log(totalMilestones);
+         //  const completedMilestones =
+         //     order.milestones?.filter((m) => m.status === "Completed").length ||
+         //     0;
+
+         //  // যদি কোনো মাইলস্টোন না থাকে, তবে প্রগ্রেস ০%, নাহলে ক্যালকুলেট করবে
+         //  const calculatedProgress =
+         //     totalMilestones === 0
+         //        ? 0
+         //        : Math.round((completedMilestones / totalMilestones) * 100);
+         //  // console.log(completedMilestones);
+         //  // console.log(calculatedProgress);
+
          return {
             _id: order.orderRef, // ফ্রন্টএন্ডে আমরা _id হিসেবে ORD-XXXXXX দেখাচ্ছি
             databaseId: order._id.toString(), // আসল MongoDB ObjectId (যদি পরে লাগে)
@@ -75,6 +89,9 @@ export async function getAllOrders() {
 
             service: order.service?.heading || "Custom Service",
 
+            milestones: order.milestones || [],
+            priority: order.priority || "Normal",
+
             // বিলিং ইনফরমেশন
             billing: {
                total: order.billing?.totalAmount || 0,
@@ -83,12 +100,13 @@ export async function getAllOrders() {
             },
 
             status: order.status || "Pending",
-            progress:
-               order.progress !== undefined
-                  ? order.progress
-                  : order.status === "Completed"
-                    ? 100
-                    : 0,
+            // progress:
+            //    order.progress !== undefined
+            //       ? order.progress
+            //       : order.status === "Completed"
+            //         ? 100
+            //         : 0,
+            // progress: calculatedProgress, // অটোমেটিক প্রগ্রেস ক্যালকুলেশন
             activeTickets: activeTicketsCount,
             hasReviewed: order.hasReviewed || false
          };
