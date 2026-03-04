@@ -109,7 +109,7 @@ export default function AllocateOrders({ users, services }) {
 
    // স্টাইল ভেরিয়েবল
    const inputClasses =
-      "w-full px-4 py-2.5 bg-white/50 dark:bg-black/30 backdrop-blur-sm border border-white/40 dark:border-gray-600/50 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 truncate";
+      "w-full px-4 py-2.5 bg-white/50 dark:bg-black/30 backdrop-blur-sm border border-white/40 dark:border-gray-600/50 rounded-xs focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 truncate";
    const labelClasses =
       "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5";
 
@@ -273,12 +273,12 @@ export default function AllocateOrders({ users, services }) {
                Allocate Orders
             </h2>
             <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
-               Create an orders and attach it to an existing subscribers.
+               Create an orders and allocate it to an existing accounts.
             </p>
          </div>
 
          {/* ASSIGN NEW ORDER FORM */}
-         <div className="bg-white/40 dark:bg-black/30 backdrop-blur-md border border-white/50 dark:border-gray-600/50 rounded-md shadow-lg p-5 sm:p-8 flex flex-col">
+         <div className="bg-white/40 dark:bg-black/30 backdrop-blur-md border border-white/50 dark:border-gray-600/50 rounded-xs shadow-lg p-5 sm:p-8 flex flex-col">
             <div className="mb-6 border-b border-white/40 dark:border-gray-700/50 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                <div>
                   <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -291,7 +291,7 @@ export default function AllocateOrders({ users, services }) {
                </div>
                {/* Order ID Display */}
                {orderId && (
-                  <div className="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1.5 rounded-md text-sm font-mono border border-blue-200 dark:border-blue-700/50 flex items-center gap-3 shadow-sm w-full sm:w-auto justify-between sm:justify-start">
+                  <div className="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1.5 rounded-xs text-sm font-mono border border-blue-200 dark:border-blue-700/50 flex items-center gap-3 shadow-sm w-full sm:w-auto justify-between sm:justify-start">
                      <span className="font-semibold">{orderId}</span>
                      <button
                         type="button"
@@ -310,7 +310,7 @@ export default function AllocateOrders({ users, services }) {
                   {/* Searchable Customer Dropdown */}
                   <div className="sm:col-span-2 relative" ref={dropdownRef}>
                      <label className={labelClasses}>
-                        Search Subscribers{" "}
+                        Allocate to Accounts{" "}
                         <span className="text-red-500">*</span>
                      </label>
                      <input
@@ -323,11 +323,11 @@ export default function AllocateOrders({ users, services }) {
                            setSelectedCustomer(null);
                         }}
                         onFocus={() => setIsDropdownOpen(true)}
-                        placeholder="Type name or email..."
+                        placeholder="Enter name or business email…"
                         className={`${inputClasses} ${selectedCustomer ? "border-green-500 ring-1 ring-green-500 bg-green-50/30 dark:bg-green-900/20" : ""}`}
                      />
                      {isDropdownOpen && (
-                        <ul className="absolute z-20 w-full mt-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md shadow-xl max-h-48 overflow-y-auto">
+                        <ul className="absolute z-20 w-full mt-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xs shadow-xl max-h-48 overflow-y-auto">
                            {filteredUsers.length > 0 ? (
                               filteredUsers.map((jobs) => (
                                  <li
@@ -351,7 +351,7 @@ export default function AllocateOrders({ users, services }) {
                               ))
                            ) : (
                               <li className="px-4 py-3 text-sm text-gray-500 text-center">
-                                 No matching customers.
+                                 No subscribers found.
                               </li>
                            )}
                         </ul>
@@ -397,8 +397,7 @@ export default function AllocateOrders({ users, services }) {
                   {/* // UI তে কল করুন */}
                   <div className="sm:col-span-2">
                      <label className={labelClasses}>
-                        Choose Primary Service{" "}
-                        <span className="text-red-500">*</span>
+                        Available Plans <span className="text-red-500">*</span>
                      </label>
                      <CustomSelect
                         name="serviceHeading"
@@ -409,6 +408,7 @@ export default function AllocateOrders({ users, services }) {
                         options={serviceOptions}
                         placeholder="–– Choose from the options below"
                         required={true}
+                        className="rounded-xs"
                      />
                   </div>
                   {/* Auto-filled but Editable Short Description */}
@@ -440,7 +440,7 @@ export default function AllocateOrders({ users, services }) {
                   </div>
                   {/* Live Link */}
                   <div className="sm:col-span-1">
-                     <label className={labelClasses}>Live Preview</label>
+                     <label className={labelClasses}>Preview</label>
                      <input
                         type="url"
                         name="liveLink"
@@ -520,6 +520,7 @@ export default function AllocateOrders({ users, services }) {
                         onChange={(val) => setSelectedStatus(val)}
                         options={statusOptions}
                         placeholder="––  Progress Flow"
+                        className="rounded-xs"
                      />
                   </div>
                </div>
@@ -529,7 +530,7 @@ export default function AllocateOrders({ users, services }) {
                   <button
                      type="submit"
                      disabled={isAssigningOrder}
-                     className="w-full sm:w-auto justify-center bg-blue-600/90 hover:bg-blue-700 text-white px-8 py-3 rounded-md font-medium shadow-md transition-all active:scale-95 disabled:opacity-70 flex items-center gap-2 border border-blue-500/50"
+                     className="w-full sm:w-auto justify-center bg-blue-600/90 hover:bg-blue-700 text-white px-8 py-3 rounded-xs font-medium shadow-md transition-all active:scale-95 disabled:opacity-70 flex items-center gap-2 border border-blue-500/50"
                   >
                      {isAssigningOrder ? (
                         <span className="flex items-center gap-2">
@@ -556,7 +557,7 @@ export default function AllocateOrders({ users, services }) {
                            Allocating...
                         </span>
                      ) : (
-                        "Allocate to Subscribers"
+                        "Allocate to Accounts"
                      )}
                   </button>
                </div>

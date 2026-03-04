@@ -1,9 +1,11 @@
 // app/actions/orderActions.js
 "use server";
 
+import { htmlTemplatesWithPaymentReminder } from "@/components/html-templates/payment-reminder-mail-template";
 import dbConnect from "@/config/db"; // আপনার ডাটাবেস কানেকশনের পাথ দিন
 import Order from "@/models/Order"; // মাস্টার Order স্কিমার পাথ দিন
 import { revalidatePath } from "next/cache";
+import nodemailer from "nodemailer";
 
 export async function createOrder(orderData) {
    try {
@@ -517,5 +519,63 @@ export async function updateOrderMeta(orderId, formData) {
    } catch (error) {
       console.error("Error updating order meta:", error);
       return { success: false, error: "Failed to update meta info." };
+   }
+}
+
+export async function sendPaymentReminder(orderId, email) {
+   try {
+      await dbConnect();
+
+      // 1. Fetch the necessary order details from the database
+      // const order = await Order.findOne({ _id: orderId }); // Or use orderRef depending on your schema
+      const order = await Order.findOne({ orderRef: orderId });
+
+      if (!order) {
+         return { success: false, error: "Order not found" };
+      }
+
+      // Extract required data
+      const name = order.customer?.name || "Valued Client";
+      const serviceName = order.service || "Custom Service";
+      // Ensure dueAmount is a number. Adjust path based on your schema (billing.due vs billing.dueAmount)
+      const dueAmount = Number(
+         order.billing?.due || order.billing?.dueAmount || 0
+      );
+
+      // Generate the payment link where the client should go
+      // Example: https://yourwebsite.com/client-portal/orders/ORD-123/pay
+      const paymentLink = `${process.env.NEXT_PUBLIC_BASE_URL}/client-portal/orders/${order._id}/pay`;
+
+      // 2. Set up Nodemailer
+      const transporter = nodemailer.createTransport({
+         service: "gmail",
+         auth: {
+            user: process.env.EMAIL_USER,
+            pass: process.env.EMAIL_PASS
+         }
+      });
+
+      // 3. Generate HTML body
+      const htmlBody = htmlTemplatesWithPaymentReminder({
+         name,
+         orderId: order._id,
+         serviceName,
+         dueAmount,
+         paymentLink
+      });
+
+      // 4. Send the email
+      await transporter.sendMail({
+         from: `"Minhaz E Siraz" <${process.env.EMAIL_USER}>`,
+         to: email,
+         subject: `Action Required: Pending Payment for ${order._id}`,
+         html: htmlBody
+      });
+
+      console.log(`Payment reminder sent to ${email} for order ${order._id}`);
+      return { success: true, message: "Reminder sent successfully" };
+   } catch (error) {
+      console.error("Error sending payment reminder:", error);
+      return { success: false, error: "Failed to send reminder email" };
    }
 }
