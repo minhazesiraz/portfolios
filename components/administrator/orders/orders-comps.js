@@ -1,6 +1,9 @@
 "use client";
 
-import { sendPaymentReminder } from "@/app/actions/administrator/allocate-orders-acts";
+import {
+   sendPaymentReminder,
+   sendReviewReminder
+} from "@/app/actions/administrator/allocate-orders-acts";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -106,7 +109,6 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
       });
    };
 
-   // --- ইমেইল রিমাইন্ডার পাঠানোর লজিক ---
    //  const handleSendReminder = async (orderId, customerEmail, type) => {
    //     const msgType =
    //        type === "payment"
@@ -116,15 +118,26 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
    //     if (!confirm(`Send ${msgType} email to ${customerEmail}?`)) return;
 
    //     try {
-   //        // এখানে আপনার Server Action বা API কল হবে
-   //        // await sendReminderEmail(orderId, type);
+   //        if (type === "payment") {
+   //           // Call the Server Action
+   //           const res = await sendPaymentReminder(orderId, customerEmail);
 
-   //        alert(`✅ ${msgType} successfully sent to ${customerEmail}`);
+   //           if (res.success) {
+   //              alert(`✅ ${msgType} successfully sent to ${customerEmail}`);
+   //           } else {
+   //              alert(`❌ ${res.error}`);
+   //           }
+   //        } else if (type === "review") {
+   //           // We will add the review logic here next!
+   //           alert("Review logic coming soon!");
+   //        }
    //     } catch (error) {
+   //        console.error("Reminder Error:", error);
    //        alert(`❌ Failed to send ${type} reminder.`);
    //     }
    //  };
 
+   // --- ইমেইল রিমাইন্ডার পাঠানোর লজিক ---
    const handleSendReminder = async (orderId, customerEmail, type) => {
       const msgType =
          type === "payment"
@@ -134,18 +147,21 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
       if (!confirm(`Send ${msgType} email to ${customerEmail}?`)) return;
 
       try {
-         if (type === "payment") {
-            // Call the Server Action
-            const res = await sendPaymentReminder(orderId, customerEmail);
+         let res;
 
-            if (res.success) {
-               alert(`✅ ${msgType} successfully sent to ${customerEmail}`);
-            } else {
-               alert(`❌ ${res.error}`);
-            }
+         if (type === "payment") {
+            // পেমেন্ট সার্ভার অ্যাকশন কল
+            res = await sendPaymentReminder(orderId, customerEmail);
          } else if (type === "review") {
-            // We will add the review logic here next!
-            alert("Review logic coming soon!");
+            // 🔴 নতুন রিভিউ সার্ভার অ্যাকশন কল
+            res = await sendReviewReminder(orderId, customerEmail);
+         }
+
+         // রেসপন্স চেক করা
+         if (res && res.success) {
+            alert(`✅ ${msgType} successfully sent to ${customerEmail}`);
+         } else {
+            alert(`❌ ${res?.error || "Unknown error occurred"}`);
          }
       } catch (error) {
          console.error("Reminder Error:", error);

@@ -579,3 +579,62 @@ export async function sendPaymentReminder(orderId, email) {
       return { success: false, error: "Failed to send reminder email" };
    }
 }
+
+// 🔴 ফাইলের একদম উপরে এই ইম্পোর্টটি যুক্ত করতে ভুলবেন না:
+import { htmlTemplatesWithReviewReminder } from "@/components/html-templates/review-reminder-mail-template";
+
+// ... আপনার আগের sendPaymentReminder ফাংশন ...
+
+// --- রিভিউ রিমাইন্ডার পাঠানোর ফাংশন ---
+export async function sendReviewReminder(orderId, email) {
+   try {
+      await dbConnect();
+
+      // 🔴 আপনার ডাটাবেস স্কিমা অনুযায়ী orderRef দিয়ে খুঁজছি
+      const order = await Order.findOne({ orderRef: orderId });
+
+      if (!order) {
+         return { success: false, error: "Order not found in database" };
+      }
+
+      // ডাটা এক্সট্র্যাক্ট করা
+      const name = order.customer?.name || "Valued Client";
+      const serviceName = order.service || "Custom Service";
+
+      // ক্লায়েন্ট পোর্টালে রিভিউ দেওয়ার লিংক তৈরি
+      const reviewLink = `${process.env.NEXT_PUBLIC_BASE_URL}/client-portal/orders/${order.orderRef}`;
+
+      // Nodemailer সেটআপ
+      const transporter = nodemailer.createTransport({
+         service: "gmail",
+         auth: {
+            user: process.env.EMAIL_USER,
+            pass: process.env.EMAIL_PASS
+         }
+      });
+
+      // HTML বডি জেনারেট করা
+      const htmlBody = htmlTemplatesWithReviewReminder({
+         name,
+         orderId: order.orderRef,
+         serviceName,
+         reviewLink
+      });
+
+      // ইমেইল সেন্ড করা
+      await transporter.sendMail({
+         from: `"Minhaz E Siraz" <${process.env.EMAIL_USER}>`,
+         to: email,
+         subject: "We'd love your feedback on your recent project! ⭐",
+         html: htmlBody
+      });
+
+      console.log(
+         `Review reminder sent to ${email} for order ${order.orderRef}`
+      );
+      return { success: true, message: "Review reminder sent successfully" };
+   } catch (error) {
+      console.error("Error sending review reminder:", error);
+      return { success: false, error: "Failed to send review email" };
+   }
+}
