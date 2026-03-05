@@ -31,61 +31,65 @@
 
 import dbConnect from "@/config/db";
 import ChatSession from "@/models/ChatSession";
-// import ChatSession from "@/models/ChatSession";
 import { NextResponse } from "next/server";
+
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const ADMIN_CHAT_ID = process.env.TELEGRAM_ADMIN_CHAT_ID;
 
 export async function POST(req) {
    try {
       const body = await req.json();
 
-      // 🔴 Vercel Log এ দেখার জন্য প্রিন্ট করা
-      console.log("Webhook Hit! Payload:", JSON.stringify(body, null, 2));
+      // 🔴 DEBUG STEP 1: টেলিগ্রাম রিকোয়েস্ট করলেই সার্ভার আপনাকে একটি মেসেজ পাঠাবে
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json" },
+         body: JSON.stringify({
+            chat_id: ADMIN_CHAT_ID,
+            text: `🔥 Webhook Hit Successfully!\nMessage received: ${body.message?.text || "No Text"}`
+         })
+      });
 
       // চেক করুন মেসেজটি অ্যাডমিনের রিপ্লাই কি না
       if (body.message && body.message.reply_to_message) {
          const adminText = body.message.text;
          const originalMessage = body.message.reply_to_message.text;
 
-         console.log("Original Msg:", originalMessage);
-         console.log("Admin Reply:", adminText);
-
-         // অরিজিনাল মেসেজ থেকে Session ID খুঁজে বের করা (একটু রিলাক্সড রেজেক্স)
+         // অরিজিনাল মেসেজ থেকে Session ID খুঁজে বের করা
          const sessionMatch = originalMessage?.match(
             /Session:\s*([a-zA-Z0-9-]+)/
          );
 
          if (sessionMatch && sessionMatch[1]) {
             const sessionId = sessionMatch[1].trim();
-            console.log("Extracted Session ID:", sessionId);
 
             // ডাটাবেসে অ্যাডমিনের রিপ্লাই সেভ করা
             await dbConnect();
             const updateResult = await ChatSession.findOneAndUpdate(
                { sessionId },
                { $push: { messages: { sender: "admin", text: adminText } } },
-               { new: true } // আপডেট হওয়া ডাটা রিটার্ন করবে
+               { new: true }
             );
 
             if (updateResult) {
-               console.log("✅ Successfully updated MongoDB!");
-            } else {
-               console.log(
-                  "❌ Error: Session ID found but no matching chat in DB."
+               // 🔴 DEBUG STEP 2: ডাটাবেস আপডেট হলে সার্ভার আবার মেসেজ পাঠাবে
+               await fetch(
+                  `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
+                  {
+                     method: "POST",
+                     headers: { "Content-Type": "application/json" },
+                     body: JSON.stringify({
+                        chat_id: ADMIN_CHAT_ID,
+                        text: `✅ Database Updated Successfully for session: ${sessionId}`
+                     })
+                  }
                );
             }
-         } else {
-            console.log(
-               "⚠️ Error: Could not extract Session ID from original message."
-            );
          }
-      } else {
-         console.log("ℹ️ Ignored: Not a reply to a bot message.");
       }
 
       return NextResponse.json({ success: true });
    } catch (error) {
-      console.error("🔥 Webhook Crash Error:", error);
-      // টেলিগ্রামকে 200 পাঠাতেই হবে, নাহলে সে বারবার রিকোয়েস্ট পাঠাতে থাকবে
       return NextResponse.json({ success: true, error: error.message });
    }
 }
