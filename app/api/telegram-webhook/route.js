@@ -1,8 +1,8 @@
+export const dynamic = "force-dynamic"; // 🔴 এই লাইনটি অবশ্যই দিবেন
+
 import dbConnect from "@/config/db";
 import ChatSession from "@/models/ChatSession";
 import { NextResponse } from "next/server";
-
-export const dynamic = "force-dynamic"; // 🔴 এই লাইনটি অবশ্যই দিবেন
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const ADMIN_CHAT_ID = process.env.TELEGRAM_ADMIN_CHAT_ID;
