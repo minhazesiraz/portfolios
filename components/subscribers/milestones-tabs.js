@@ -1,5 +1,6 @@
 "use client";
 
+import formatsDate from "@/utils/formats-date";
 import { useEffect, useState } from "react";
 
 export default function Milestones({ orders }) {
@@ -94,8 +95,8 @@ export default function Milestones({ orders }) {
    ];
 
    // রিয়েল ডেটা বা ডামি ডেটা ব্যবহার
-   //  const activeOrdersList = orders || dummyOrders;
-   const activeOrdersList = dummyOrders;
+   const activeOrdersList = orders || dummyOrders;
+   //  const activeOrdersList = dummyOrders;
 
    // 🔴 শুধুমাত্র "In Progress" এবং "Pending" অর্ডারগুলো ফিল্টার করা
    const runningOrders = activeOrdersList.filter(
@@ -132,7 +133,7 @@ export default function Milestones({ orders }) {
             border: "border-green-500 dark:border-green-400",
             icon: "✓"
          };
-      if (status === "Active")
+      if (status === "In Progress")
          return {
             color: "text-blue-500 dark:text-blue-400",
             bg: "bg-blue-500 animate-pulse",
@@ -187,7 +188,7 @@ export default function Milestones({ orders }) {
                      className="w-full px-4 py-2 bg-white/50 dark:bg-black/40 backdrop-blur-sm border border-blue-200/50 dark:border-blue-700/50 rounded-md focus:ring-2 focus:ring-blue-500 outline-none text-gray-900 dark:text-gray-100 font-medium cursor-pointer shadow-sm text-sm"
                   >
                      {runningOrders.map((order) => (
-                        <option key={order._id} value={order._id}>
+                        <option key={order.orderRef} value={order._id}>
                            {order.service.heading}
                         </option>
                      ))}
@@ -217,7 +218,10 @@ export default function Milestones({ orders }) {
                            Estimated Delivery
                         </p>
                         <p className="text-lg font-bold text-gray-800 dark:text-gray-200">
-                           {activeProject.estimatedDelivery}
+                           {formatsDate(
+                              activeProject.estimatedDelivery ||
+                                 activeProject.dueDate
+                           )}
                         </p>
                      </div>
                   </div>
