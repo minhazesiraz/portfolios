@@ -9,6 +9,7 @@ export default async function PrincipalLayout({ children }) {
    const logout = await LogoutComps();
    const avatar = await AvatarComps();
    const session = await auth();
+   //  console.log("intro:", session.user);
 
    return (
       <>
