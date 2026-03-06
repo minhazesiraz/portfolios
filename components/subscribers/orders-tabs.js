@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { FaTerminal } from "react-icons/fa";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
+import { MdOutlineAddTask } from "react-icons/md";
 
 export default function OrdersAndBilling({ orders }) {
-   // সর্টিং ট্র্যাক করার জন্য নতুন স্টেট ("default", "asc" বা "desc")
-   const [sortOrder, setSortOrder] = useState("default");
+   // সর্টিং ট্র্যাক করার জন্য নতুন স্টেট ("defaults", "asc" বা "desc")
+   const [sortOrder, setSortOrder] = useState("defaults");
 
    // --- ডামি ডেটা (ব্যাকএন্ড থেকে আসবে) ---
    const financialSummary = {
@@ -69,7 +72,7 @@ export default function OrdersAndBilling({ orders }) {
 
    // --- সর্টিং লজিক (Amount এর উপর ভিত্তি করে) ---
    const sortedTransactions = [...transactions].sort((a, b) => {
-      if (sortOrder === "default") return 0; // কোনো সর্ট না থাকলে অরিজিনাল সিরিয়াল
+      if (sortOrder === "defaults") return 0; // কোনো সর্ট না থাকলে অরিজিনাল সিরিয়াল
 
       // "$850.00" থেকে ডলার সাইন রিমুভ করে নাম্বারে কনভার্ট করা
       const valA = parseFloat(a.amount.replace(/[^0-9.-]+/g, ""));
@@ -81,7 +84,7 @@ export default function OrdersAndBilling({ orders }) {
    // সর্টিং টগল ফাংশন
    const handleSortToggle = () => {
       setSortOrder((prev) =>
-         prev === "default" ? "asc" : prev === "asc" ? "desc" : "default"
+         prev === "defaults" ? "asc" : prev === "asc" ? "desc" : "defaults"
       );
    };
 
@@ -333,7 +336,7 @@ export default function OrdersAndBilling({ orders }) {
                      className="bg-white/40 dark:bg-black/30 backdrop-blur-sm rounded-md border border-white/50 dark:border-gray-600/50 p-4 shadow-sm flex flex-col md:flex-row gap-5 transition-all hover:bg-white/50 dark:hover:bg-black/40"
                   >
                      {/* 1. Service Image */}
-                     <div className="flex-shrink-0 w-full md:w-32 h-24 relative rounded-md overflow-hidden border border-white/40 dark:border-gray-700/50 shadow-sm">
+                     <div className="shrink-0 w-full md:w-32 h-24 relative rounded-md overflow-hidden border border-white/40 dark:border-gray-700/50 shadow-sm">
                         <Image
                            src={order.service.picture}
                            alt={order.service.heading}
@@ -343,12 +346,50 @@ export default function OrdersAndBilling({ orders }) {
                      </div>
 
                      {/* 2. Service Info & Links */}
-                     <div className="flex-grow flex flex-col justify-between">
+                     <div className="grow flex flex-col justify-between">
                         <div>
                            <div className="flex justify-between items-start gap-2">
-                              <h4 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">
-                                 {order.service.heading}
-                              </h4>
+                              <div className="flex flex-row items-center gap-2">
+                                 <h4 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">
+                                    {order.service.heading}
+                                 </h4>
+                                 <span className="hidden md:inline-block">
+                                    {/* 🔴 NEW: Review Logic (One review per order) */}
+                                    {order.status === "Completed" &&
+                                       !order.hasReviewed && (
+                                          <button
+                                             onClick={() =>
+                                                (window.location.href = `?tabs=reviews&orderId=${order._id}`)
+                                             }
+                                             className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800/50 rounded-xs hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors shadow-sm"
+                                          >
+                                             <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                strokeWidth={2}
+                                                stroke="currentColor"
+                                                className="w-3.5 h-3.5"
+                                             >
+                                                <path
+                                                   strokeLinecap="round"
+                                                   strokeLinejoin="round"
+                                                   d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385c.148.621-.531 1.115-1.071.8l-4.786-2.775a.562.562 0 00-.542 0l-4.786 2.775c-.54.315-1.219-.179-1.071-.8l1.285-5.385a.563.563 0 00-.182-.557l-4.204-3.602c-.38-.325-.178-.948.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
+                                                />
+                                             </svg>
+                                             Rate Experience
+                                          </button>
+                                       )}
+
+                                    {order.status === "Completed" &&
+                                       order.hasReviewed && (
+                                          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/50 rounded-xs cursor-not-allowed opacity-80 tracking-tight">
+                                             <IoMdCheckmarkCircleOutline className="w-3.5 h-3.5" />
+                                             Thanks for the Rating
+                                          </span>
+                                       )}
+                                 </span>
+                              </div>
                               <span
                                  className={`md:hidden px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded border ${getStatusStyles(order.status)}`}
                               >
@@ -363,84 +404,58 @@ export default function OrdersAndBilling({ orders }) {
                         <div className="flex flex-wrap items-center justify-between gap-4 mt-3">
                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-gray-500 dark:text-gray-400">
                               <p>
-                                 Order ID:{" "}
+                                 {/* Order ID:{" "} */}
                                  <span className="text-gray-800 dark:text-gray-200">
                                     {order._id}
                                  </span>
                               </p>
                               <span className="hidden sm:inline">•</span>
                               <p>
-                                 Date:{" "}
+                                 Created On —{" "}
                                  <span className="text-gray-800 dark:text-gray-200">
-                                    {formatDate(order.billing.date)}
+                                    {formatDate(order.date)}
                                  </span>
                               </p>
                            </div>
 
                            {/* 🔴 Dynamic Action Buttons Group */}
-                           <div className="flex flex-wrap gap-2">
-                              {/* NEW: Support Tickets Button (Always available for active/past orders) */}
+                           <div className="grid grid-cols-2 lg:flex lg:flex-row justify-end w-full lg:w-auto border border-gray-300 dark:border-gray-700 rounded-xs overflow-hidden lg:divide-x divide-gray-300 dark:divide-gray-700">
+                              {/* 1. Support Tickets Button (Neutral Action) */}
                               <a
-                                 href={`?tabs=tickets&orderId=${order._id}`}
-                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200 bg-white/50 dark:bg-black/40 border border-gray-300/50 dark:border-gray-600/50 rounded-md hover:bg-white/80 dark:hover:bg-black/60 transition-colors shadow-sm"
+                                 href={`?tabs=tickets&ref=${order._id}`}
+                                 className="inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                               >
-                                 <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    strokeWidth={2}
-                                    stroke="currentColor"
-                                    className="w-3.5 h-3.5"
-                                 >
-                                    <path
-                                       strokeLinecap="round"
-                                       strokeLinejoin="round"
-                                       d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z"
-                                    />
-                                 </svg>
-                                 Support Ticket
+                                 <MdOutlineAddTask className="w-3.5 h-3.5" />
+                                 Oops?
                               </a>
 
-                              {/* Live Link Button */}
+                              {/* 2. Live Link Button (Primary Action - Soft Blue) */}
                               {order.service.liveLink && (
                                  <a
                                     href={order.service.liveLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800/50 rounded-md hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors shadow-sm"
+                                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20 hover:bg-blue-100/60 dark:hover:bg-blue-900/40 transition-colors"
                                  >
-                                    <svg
-                                       xmlns="http://www.w3.org/2000/svg"
-                                       fill="none"
-                                       viewBox="0 0 24 24"
-                                       strokeWidth={2}
-                                       stroke="currentColor"
-                                       className="w-3.5 h-3.5"
-                                    >
-                                       <path
-                                          strokeLinecap="round"
-                                          strokeLinejoin="round"
-                                          d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                                       />
-                                    </svg>
-                                    View Project
+                                    <FaTerminal className="w-3.5 h-3.5" />
+                                    Try It
                                  </a>
                               )}
 
-                              {/* Download Files Button */}
+                              {/* 3. Download Files Button (Success Action - Soft Emerald) */}
                               {order.status === "Completed" &&
                                  order.service.filesLink && (
                                     <a
                                        href={order.service.filesLink}
                                        target="_blank"
                                        rel="noopener noreferrer"
-                                       className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-green-700 dark:text-green-300 bg-green-50/80 dark:bg-green-900/30 border border-green-200 dark:border-green-800/50 rounded-md hover:bg-green-100 dark:hover:bg-green-900/50 transition-colors shadow-sm"
+                                       className="inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-900/20 hover:bg-emerald-100/60 dark:hover:bg-emerald-900/40 transition-colors"
                                     >
                                        <svg
                                           xmlns="http://www.w3.org/2000/svg"
                                           fill="none"
                                           viewBox="0 0 24 24"
-                                          strokeWidth={2.5}
+                                          strokeWidth={2}
                                           stroke="currentColor"
                                           className="w-3.5 h-3.5"
                                        >
@@ -450,18 +465,18 @@ export default function OrdersAndBilling({ orders }) {
                                              d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
                                           />
                                        </svg>
-                                       Download Files
+                                       Deliverables Bundle
                                     </a>
                                  )}
 
-                              {/* 🔴 NEW: Review Logic (One review per order) */}
+                              {/* 4. Write Review Logic (Attention Action - Soft Amber) */}
                               {order.status === "Completed" &&
                                  !order.hasReviewed && (
                                     <button
                                        onClick={() =>
                                           (window.location.href = `?tabs=reviews&orderId=${order._id}`)
                                        }
-                                       className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800/50 rounded-md hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors shadow-sm"
+                                       className="md:hidden inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-50/50 dark:bg-amber-900/20 hover:bg-amber-100/60 dark:hover:bg-amber-900/40 transition-colors cursor-pointer"
                                     >
                                        <svg
                                           xmlns="http://www.w3.org/2000/svg"
@@ -477,28 +492,16 @@ export default function OrdersAndBilling({ orders }) {
                                              d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385c.148.621-.531 1.115-1.071.8l-4.786-2.775a.562.562 0 00-.542 0l-4.786 2.775c-.54.315-1.219-.179-1.071-.8l1.285-5.385a.563.563 0 00-.182-.557l-4.204-3.602c-.38-.325-.178-.948.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
                                           />
                                        </svg>
-                                       Write Review
+                                       Rate Experience
                                     </button>
                                  )}
 
+                              {/* 5. Review Submitted (Disabled/Muted Action) */}
                               {order.status === "Completed" &&
                                  order.hasReviewed && (
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/50 rounded-md cursor-not-allowed opacity-80">
-                                       <svg
-                                          xmlns="http://www.w3.org/2000/svg"
-                                          fill="none"
-                                          viewBox="0 0 24 24"
-                                          strokeWidth={2.5}
-                                          stroke="currentColor"
-                                          className="w-3.5 h-3.5"
-                                       >
-                                          <path
-                                             strokeLinecap="round"
-                                             strokeLinejoin="round"
-                                             d="M4.5 12.75l6 6 9-13.5"
-                                          />
-                                       </svg>
-                                       Review Submitted
+                                    <span className="md:hidden inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-800/40 cursor-not-allowed tracking-tight">
+                                       <IoMdCheckmarkCircleOutline className="w-3.5 h-3.5" />
+                                       Thanks for the Rating
                                     </span>
                                  )}
                            </div>
@@ -506,17 +509,38 @@ export default function OrdersAndBilling({ orders }) {
                      </div>
 
                      {/* 3. Price & Status (Desktop) */}
-                     <div className="flex-shrink-0 flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 md:border-l border-white/40 dark:border-gray-600/50 pt-3 md:pt-0 md:pl-5 mt-2 md:mt-0 min-w-[120px]">
-                        <div className="text-left md:text-right">
-                           <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-                              Payable Amount
-                           </p>
-                           <p className="text-xl font-bold text-blue-600 dark:text-blue-400 mt-0.5">
-                              {order.billing.amount}
-                           </p>
-                        </div>
+                     <div className="shrink-0 flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 md:border-l border-white/40 dark:border-gray-600/50 pt-3 md:pt-0 md:pl-5 mt-2 md:mt-0 min-w-30">
+                        {order.billing.total === order.billing.paid ? (
+                           <div className="flex flex-row md:flex-col items-center justify-center text-left md:text-right">
+                              <p className="text-md text-gray-500 dark:text-gray-400 font-medium pr-0.75">
+                                 Charges<span className="font-bold"> — </span>
+                              </p>
+                              <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
+                                 €{order.billing.total.toFixed(2)}
+                              </p>
+                           </div>
+                        ) : (
+                           <div className="flex flex-row items-center justify-center text-left md:text-right">
+                              <p className="text-md text-gray-500 dark:text-gray-400 font-medium pr-0.75">
+                                 Charges<span className="font-bold">:</span>
+                              </p>
+                              <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
+                                 €{order.billing.total.toFixed(2)}
+                              </p>
+                           </div>
+                        )}
+                        {order.status !== "Completed" && (
+                           <div className="flex flex-row items-center justify-center text-left md:text-right">
+                              <span className="text-md text-gray-500 dark:text-gray-400 font-medium pr-0.75">
+                                 Due<span className="font-bold">:</span>
+                              </span>
+                              <span className="text-lg font-bold text-red-600 dark:text-red-400">
+                                 €{order.billing.due.toFixed(2)}
+                              </span>
+                           </div>
+                        )}
                         <span
-                           className={`hidden md:inline-block mt-3 px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded border ${getStatusStyles(order.status)}`}
+                           className={`hidden md:inline-block mt-3 px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-xs border ${getStatusStyles(order.status)}`}
                         >
                            {order.status}
                         </span>

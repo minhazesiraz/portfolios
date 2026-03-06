@@ -1,4 +1,5 @@
 import { getPostsByUserId } from "@/app/queries/blogs-qrs";
+import { getOrdersByUser } from "@/app/queries/orders-qrs";
 import { getSpecificUser } from "@/app/queries/user-qrs";
 import { auth } from "@/auth";
 import LeftCards from "@/components/subscribers/left-cards";
@@ -12,68 +13,71 @@ export default async function Page() {
    //  console.log("Session data in profile page:", session);
    const posts = await getPostsByUserId(user._id);
    //  console.log("Fetched posts for user in profile page:", posts);
+   const orders = await getOrdersByUser(session.user.uid);
+   const JSONParserOrders = JSON.parse(JSON.stringify(orders));
+   console.log("Fetched orders for user in profile page:", JSONParserOrders);
 
-   const Orders = [
-      {
-         _id: "ORD-798234",
-         service: {
-            heading: "UI/UX Design for E-commerce",
-            shortDesc:
-               "Complete wireframing and prototyping for a modern e-commerce platform including mobile and desktop views.",
-            picture:
-               "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=300&q=80",
-            liveLink: "https://www.figma.com/file/dummy-link",
-            filesLink: "https://drive.google.com/drive/folders/dummy-link"
-         },
-         billing: { amount: "$450.00", date: "2025-11-20" },
-         status: "Completed",
-         hasReviewed: false // 🔴 এটি false থাকায় "Write Review" বাটন দেখাবে
-      },
-      {
-         _id: "ORD-349857",
-         service: {
-            heading: "Full-Stack Web Development",
-            shortDesc:
-               "Building a responsive, fast, and scalable web application using Next.js and Tailwind CSS.",
-            picture:
-               "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=300&q=80",
-            liveLink: "https://www.minhazesiraz.com/",
-            filesLink: "https://github.com/dummy/repo"
-         },
-         billing: { amount: "$850.00", date: "2025-08-15" },
-         status: "Completed",
-         hasReviewed: false // 🔴 এটি true থাকায় "Review Submitted" দেখাবে এবং ডিজেবল থাকবে
-      },
-      {
-         _id: "ORD-992102",
-         service: {
-            heading: "SEO Optimization & Auditing",
-            shortDesc:
-               "Comprehensive SEO audit, keyword research, and on-page optimization to improve search engine rankings.",
-            picture:
-               "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=300&q=80",
-            liveLink: "https://analytics.google.com/dummy"
-            // ইন প্রোগ্রেস তাই ফাইল লিংক দেওয়া নেই
-         },
-         billing: { amount: "$300.00", date: "2026-02-10" },
-         status: "In Progress",
-         hasReviewed: false
-      },
-      {
-         _id: "ORD-112233",
-         service: {
-            heading: "Brand Identity Design",
-            shortDesc:
-               "Creating a unique brand identity including logo design, color palette, and typography guidelines.",
-            picture:
-               "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=300&q=80"
-            // কোনো লিংক নেই
-         },
-         billing: { amount: "$250.00", date: "2026-02-25" },
-         status: "Pending",
-         hasReviewed: false
-      }
-   ];
+   //  const Orders = [
+   //     {
+   //        _id: "ORD-798234",
+   //        service: {
+   //           heading: "UI/UX Design for E-commerce",
+   //           shortDesc:
+   //              "Complete wireframing and prototyping for a modern e-commerce platform including mobile and desktop views.",
+   //           picture:
+   //              "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=300&q=80",
+   //           liveLink: "https://www.figma.com/file/dummy-link",
+   //           filesLink: "https://drive.google.com/drive/folders/dummy-link"
+   //        },
+   //        billing: { amount: "$450.00", date: "2025-11-20" },
+   //        status: "Completed",
+   //        hasReviewed: false // 🔴 এটি false থাকায় "Write Review" বাটন দেখাবে
+   //     },
+   //     {
+   //        _id: "ORD-349857",
+   //        service: {
+   //           heading: "Full-Stack Web Development",
+   //           shortDesc:
+   //              "Building a responsive, fast, and scalable web application using Next.js and Tailwind CSS.",
+   //           picture:
+   //              "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=300&q=80",
+   //           liveLink: "https://www.minhazesiraz.com/",
+   //           filesLink: "https://github.com/dummy/repo"
+   //        },
+   //        billing: { amount: "$850.00", date: "2025-08-15" },
+   //        status: "Completed",
+   //        hasReviewed: false // 🔴 এটি true থাকায় "Review Submitted" দেখাবে এবং ডিজেবল থাকবে
+   //     },
+   //     {
+   //        _id: "ORD-992102",
+   //        service: {
+   //           heading: "SEO Optimization & Auditing",
+   //           shortDesc:
+   //              "Comprehensive SEO audit, keyword research, and on-page optimization to improve search engine rankings.",
+   //           picture:
+   //              "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=300&q=80",
+   //           liveLink: "https://analytics.google.com/dummy"
+   //           // ইন প্রোগ্রেস তাই ফাইল লিংক দেওয়া নেই
+   //        },
+   //        billing: { amount: "$300.00", date: "2026-02-10" },
+   //        status: "In Progress",
+   //        hasReviewed: false
+   //     },
+   //     {
+   //        _id: "ORD-112233",
+   //        service: {
+   //           heading: "Brand Identity Design",
+   //           shortDesc:
+   //              "Creating a unique brand identity including logo design, color palette, and typography guidelines.",
+   //           picture:
+   //              "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=300&q=80"
+   //           // কোনো লিংক নেই
+   //        },
+   //        billing: { amount: "$250.00", date: "2026-02-25" },
+   //        status: "Pending",
+   //        hasReviewed: false
+   //     }
+   //  ];
 
    // 🔴 নতুন: ইউজারের আইডি দিয়ে তার সব অর্ডার ফেচ করুন
    //  const orders = await getOrdersByUserId(user._id);
@@ -109,7 +113,12 @@ export default async function Page() {
       >
          <div className="w-full max-w-6xl grid md:grid-cols-12 gap-6 lg:gap-8 my-auto">
             <LeftCards user={JSONParseUser} />
-            <RightTabs user={JSONParseUser} posts={posts} orders={Orders} />
+            <RightTabs
+               user={JSONParseUser}
+               posts={posts}
+               //  orders={ordersdim?.orders || []
+               orders={JSONParserOrders?.orders || []}
+            />
          </div>
       </div>
    );

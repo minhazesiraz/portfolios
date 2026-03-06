@@ -209,6 +209,7 @@ export async function getOrderById(orderId) {
             // id: m._id.toString(),
             id: m._id?.toString() || Math.random().toString(36).substring(7), // _id না থাকলে র‍্যান্ডম আইডি নিবে
             title: m.title,
+            desc: m.desc,
             status: m.status,
             date: m.date
          })),
@@ -228,5 +229,100 @@ export async function getOrderById(orderId) {
    } catch (error) {
       console.error("Error fetching single order:", error);
       return { success: false, error: "Failed to fetch order details." };
+   }
+}
+export async function getOrdersByUser(clientId) {
+   try {
+      await dbConnect();
+
+      // ১. ডাটাবেস থেকে সব অর্ডার ফেচ করা এবং ক্লায়েন্টের ডাটা Populate করা
+      const orders = await Order.find({ clientId: clientId })
+         .populate({
+            path: "clientId",
+            select: "name email avatar picture"
+         })
+         .sort({ createdAt: -1 })
+         .lean();
+
+      // ২. ফ্রন্টএন্ডের স্ট্রাকচার অনুযায়ী ডাটা ফরম্যাট করা
+      const formattedOrders = orders.map((order) => {
+         // 🔴 ফিক্স ১: টিকেট ক্যালকুলেশন আরও সেফ করা হয়েছে
+         const tickets = order.tickets || [];
+         const activeTicketsCount = tickets.filter(
+            (t) => t.status === "Open" || t.status === "In Progress"
+         ).length;
+
+         // 🔴 ফিক্স ২: প্রগ্রেস ক্যালকুলেশনের ক্র্যাশ ফিক্স করা হয়েছে
+         const milestones = order.milestones || [];
+         const totalMilestones = milestones.length;
+         const completedMilestones = milestones.filter(
+            (m) => m.status === "Completed"
+         ).length;
+
+         let calculatedProgress = 0;
+         if (totalMilestones > 0) {
+            // যদি মাইলস্টোন থাকে, তবে সেটির উপর ভিত্তি করে প্রগ্রেস বের করবে
+            calculatedProgress = Math.round(
+               (completedMilestones / totalMilestones) * 100
+            );
+         } else {
+            // মাইলস্টোন না থাকলে, ডাটাবেসের ডিফল্ট progress অথবা status চেক করবে
+            calculatedProgress =
+               order.progress !== undefined
+                  ? order.progress
+                  : order.status === "Completed"
+                    ? 100
+                    : 0;
+         }
+
+         return {
+            _id: order.orderRef || order._id.toString(), // orderRef না থাকলে ডিফল্ট আইডি দেখাবে
+            databaseId: order._id.toString(),
+            date: order.orderDate
+               ? new Date(order.orderDate).toISOString()
+               : null,
+            dueDate: order.estimatedDelivery
+               ? new Date(order.estimatedDelivery).toISOString()
+               : null,
+
+            // ক্লায়েন্টের ইনফরমেশন
+            customer: {
+               name: order.clientId?.name || "Unknown Client",
+               email: order.clientId?.email || "No Email",
+               avatar:
+                  order.clientId?.avatar ||
+                  order.clientId?.picture ||
+                  `https://ui-avatars.com/api/?name=${order.clientId?.name || "Client"}&background=random`
+            },
+
+            // service: order.service?.heading || "Custom Service",
+            service: {
+               heading: order.service?.heading || "Custom Service",
+               shortDesc: order.service?.shortDesc || "",
+               picture: order.service?.picture || "",
+               liveLink: order.service?.liveLink || "",
+               filesLink: order.service?.filesLink || ""
+            },
+            milestones: milestones,
+            priority: order.priority || "Normal",
+
+            // বিলিং ইনফরমেশন
+            billing: {
+               total: order.billing?.totalAmount || 0,
+               paid: order.billing?.paidAmount || 0,
+               due: order.billing?.dueAmount || 0
+            },
+
+            status: order.status || "Pending",
+            progress: calculatedProgress, // 🔴 এখন আর কোনো ক্র্যাশ হবে না
+            activeTickets: activeTicketsCount,
+            hasReviewed: order.hasReviewed || false
+         };
+      });
+
+      return { success: true, orders: formattedOrders };
+   } catch (error) {
+      console.error("Error fetching orders by user:", error);
+      return { success: false, error: "Failed to fetch orders.", orders: [] };
    }
 }

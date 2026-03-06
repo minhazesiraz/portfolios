@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import BillingTabs from "./billing";
 import FilesHub from "./files&assets";
-import Milestones from "./milestones";
-import Orders from "./orders";
+import Milestones from "./milestones-tabs";
+import Orders from "./orders-tabs";
 import PersonalsInfo from "./personals-info";
 import Posts from "./posts";
 import Reviews from "./Reviews";

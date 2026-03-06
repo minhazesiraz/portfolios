@@ -238,7 +238,8 @@ const orderSchema = new mongoose.Schema(
          heading: { type: String, required: true },
          shortDesc: { type: String, required: true },
          picture: { type: String },
-         liveLink: { type: String }
+         liveLink: { type: String },
+         filesLink: { type: String }
       },
 
       status: {

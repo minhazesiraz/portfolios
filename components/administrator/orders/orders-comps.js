@@ -552,7 +552,7 @@ export default function AllOrdersTracking({ orders: initialOrders }) {
                                  <div className="flex flex-row lg:flex-col justify-end w-full lg:w-auto border border-gray-300 dark:border-gray-700 rounded-md overflow-hidden divide-x lg:divide-x-0 lg:divide-y divide-gray-300 dark:divide-gray-700">
                                     {/* 1. Primary Button: Configure / Manage (Always Visible) */}
                                     <Link
-                                       href={`/workspaces/admin/orders/${order._id}`}
+                                       href={`/workspaces/orders/${order._id}`}
                                        className="flex-1 lg:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs sm:text-sm font-semibold bg-white dark:bg-[#1a1f2e] text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 transition-colors"
                                     >
                                        <svg

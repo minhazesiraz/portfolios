@@ -120,25 +120,26 @@ export async function updateOrderOverview(orderId, formData) {
 }
 
 // app/actions/orderActions.js
-
-// ১. নতুন মাইলস্টোন অ্যাড করার ফাংশন
+// ১. মাইলস্টোন অ্যাড করার ফাংশন
 export async function addMilestone(orderId, formData) {
    try {
       await dbConnect();
 
       const newMilestone = {
          title: formData.get("title"),
+         desc: formData.get("desc") || "", // 🔴 desc ফিল্ড যোগ করা হলো
          date: formData.get("date") || "TBD",
          status: formData.get("status") || "Pending"
       };
 
       await Order.findOneAndUpdate(
-         { orderRef: orderId },
-         { $push: { milestones: newMilestone } }, // অ্যারেতে নতুন ডাটা পুশ করা হচ্ছে
+         { orderRef: orderId }, // যদি আপনি id দিয়ে খুঁজেন তাহলে { _id: orderId } দিবেন
+         { $push: { milestones: newMilestone } },
          { new: true }
       );
 
-      revalidatePath(`/workspaces//orders/${orderId}`);
+      // ⚠️ revalidatePath-এ অতিরিক্ত স্ল্যাশ (//) ছিল, সেটি ঠিক করা হয়েছে
+      revalidatePath(`/workspaces/orders/${orderId}`);
       return { success: true, message: "Milestone added successfully!" };
    } catch (error) {
       console.error("Error adding milestone:", error);
@@ -151,11 +152,16 @@ export async function deleteMilestone(orderId, milestoneId) {
    try {
       await dbConnect();
 
-      await Order.findOneAndUpdate(
+      // ⚠️ orderId কী ধরনের তা খেয়াল রাখবেন (_id নাকি orderRef)
+      const updatedOrder = await Order.findOneAndUpdate(
          { orderRef: orderId },
-         { $pull: { milestones: { _id: milestoneId } } }, // অ্যারে থেকে নির্দিষ্ট আইডি রিমুভ করা
+         { $pull: { milestones: { _id: milestoneId } } },
          { new: true }
       );
+
+      if (!updatedOrder) {
+         return { success: false, error: "Order not found." };
+      }
 
       revalidatePath(`/workspaces/orders/${orderId}`);
       return { success: true, message: "Milestone deleted!" };
@@ -171,6 +177,7 @@ export async function updateMilestone(orderId, milestoneId, formData) {
       await dbConnect();
 
       const title = formData.get("title");
+      const desc = formData.get("desc") || ""; // 🔴 desc ফিল্ড যোগ করা হলো
       const date = formData.get("date");
       const status = formData.get("status");
 
@@ -180,6 +187,7 @@ export async function updateMilestone(orderId, milestoneId, formData) {
          {
             $set: {
                "milestones.$.title": title,
+               "milestones.$.desc": desc, // 🔴 desc ফিল্ড আপডেট করা হচ্ছে
                "milestones.$.date": date,
                "milestones.$.status": status
             }
@@ -188,7 +196,10 @@ export async function updateMilestone(orderId, milestoneId, formData) {
       );
 
       if (!updatedOrder) {
-         return { success: false, error: "Milestone not found." };
+         return {
+            success: false,
+            error: "Milestone not found or Update failed."
+         };
       }
 
       revalidatePath(`/workspaces/orders/${orderId}`);
@@ -198,6 +209,84 @@ export async function updateMilestone(orderId, milestoneId, formData) {
       return { success: false, error: "Failed to update milestone." };
    }
 }
+
+// ১. নতুন মাইলস্টোন অ্যাড করার ফাংশন
+// export async function addMilestone(orderId, formData) {
+//    try {
+//       await dbConnect();
+
+//       const newMilestone = {
+//          title: formData.get("title"),
+//          date: formData.get("date") || "TBD",
+//          status: formData.get("status") || "Pending"
+//       };
+
+//       await Order.findOneAndUpdate(
+//          { orderRef: orderId },
+//          { $push: { milestones: newMilestone } }, // অ্যারেতে নতুন ডাটা পুশ করা হচ্ছে
+//          { new: true }
+//       );
+
+//       revalidatePath(`/workspaces//orders/${orderId}`);
+//       return { success: true, message: "Milestone added successfully!" };
+//    } catch (error) {
+//       console.error("Error adding milestone:", error);
+//       return { success: false, error: "Failed to add milestone." };
+//    }
+// }
+
+// // ২. মাইলস্টোন ডিলিট করার ফাংশন
+// export async function deleteMilestone(orderId, milestoneId) {
+//    try {
+//       await dbConnect();
+
+//       await Order.findOneAndUpdate(
+//          { orderRef: orderId },
+//          { $pull: { milestones: { _id: milestoneId } } }, // অ্যারে থেকে নির্দিষ্ট আইডি রিমুভ করা
+//          { new: true }
+//       );
+
+//       revalidatePath(`/workspaces/orders/${orderId}`);
+//       return { success: true, message: "Milestone deleted!" };
+//    } catch (error) {
+//       console.error("Error deleting milestone:", error);
+//       return { success: false, error: "Failed to delete milestone." };
+//    }
+// }
+
+// // ৩. মাইলস্টোন এডিট/আপডেট করার ফাংশন
+// export async function updateMilestone(orderId, milestoneId, formData) {
+//    try {
+//       await dbConnect();
+
+//       const title = formData.get("title");
+//       const date = formData.get("date");
+//       const status = formData.get("status");
+
+//       // ডাটাবেসে নির্দিষ্ট মাইলস্টোনটি খুঁজে আপডেট করা
+//       const updatedOrder = await Order.findOneAndUpdate(
+//          { orderRef: orderId, "milestones._id": milestoneId },
+//          {
+//             $set: {
+//                "milestones.$.title": title,
+//                "milestones.$.date": date,
+//                "milestones.$.status": status
+//             }
+//          },
+//          { new: true }
+//       );
+
+//       if (!updatedOrder) {
+//          return { success: false, error: "Milestone not found." };
+//       }
+
+//       revalidatePath(`/workspaces/orders/${orderId}`);
+//       return { success: true, message: "Milestone updated successfully!" };
+//    } catch (error) {
+//       console.error("Error updating milestone:", error);
+//       return { success: false, error: "Failed to update milestone." };
+//    }
+// }
 
 // app/actions/orderActions.js
 
