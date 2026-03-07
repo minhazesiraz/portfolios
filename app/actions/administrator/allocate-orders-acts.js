@@ -465,21 +465,49 @@ export async function updatePaymentStatus(
       if (!transaction)
          return { success: false, error: "Transaction not found" };
 
+      // if (actionType === "Approve") {
+      //    transaction.status = "Approved";
+      //    order.billing.paidAmount += amount;
+      //    order.billing.dueAmount -= amount;
+      //    order.billing.lastPaymentDate = new Date();
+
+      //    // 🔴 Auto Status Check
+      //    if (order.billing.dueAmount <= 0) {
+      //       order.billing.dueAmount = 0;
+      //       order.billing.status = "Paid";
+      //    } else {
+      //       order.billing.status = "Partial";
+      //    }
+      // } else if (actionType === "Reject") {
+      //    transaction.status = "Rejected";
+      // }
+
       if (actionType === "Approve") {
          transaction.status = "Approved";
-         order.billing.paidAmount += amount;
-         order.billing.dueAmount -= amount;
+         // 🔴 সেফটি: transaction.amount ব্যবহার করা ভালো, যাতে ভুল অ্যামাউন্ট যোগ না হয়
+         order.billing.paidAmount += transaction.amount;
+         order.billing.dueAmount -= transaction.amount;
          order.billing.lastPaymentDate = new Date();
 
-         // 🔴 Auto Status Check
+         // 🔴 Auto Status Check (Approve)
          if (order.billing.dueAmount <= 0) {
-            order.billing.dueAmount = 0;
+            order.billing.dueAmount = 0; // মাইনাস ফিগার এড়াতে
             order.billing.status = "Paid";
          } else {
             order.billing.status = "Partial";
          }
       } else if (actionType === "Reject") {
          transaction.status = "Rejected";
+
+         // 🔴 Smart Status Revert (Reject)
+         // রিজেক্ট করার পর সিস্টেম চেক করবে তার আগের হিস্ট্রি কেমন ছিল
+         if (order.billing.paidAmount === 0) {
+            order.billing.status = "Unpaid"; // আগে কোনো পেমেন্ট না থাকলে
+         } else if (order.billing.paidAmount < order.billing.totalAmount) {
+            order.billing.status = "Partial"; // আগে কিছু টাকা দেওয়া থাকলে
+         } else {
+            order.billing.status = "Paid"; // (খুব রেয়ার কেস) যদি ফুল পেইড থাকে
+         }
       }
 
       await order.save();

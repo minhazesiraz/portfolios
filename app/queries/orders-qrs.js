@@ -239,7 +239,7 @@ export async function getOrdersByUser(clientId) {
       const orders = await Order.find({ clientId: clientId })
          .populate({
             path: "clientId",
-            select: "name email avatar picture"
+            select: "name email avatar picture billingInfo"
          })
          .sort({ createdAt: -1 })
          .lean();
@@ -292,7 +292,8 @@ export async function getOrdersByUser(clientId) {
                avatar:
                   order.clientId?.avatar ||
                   order.clientId?.picture ||
-                  `https://ui-avatars.com/api/?name=${order.clientId?.name || "Client"}&background=random`
+                  `https://ui-avatars.com/api/?name=${order.clientId?.name || "Client"}&background=random`,
+               billingInfo: order.clientId?.billingInfo
             },
 
             // service: order.service?.heading || "Custom Service",
@@ -307,10 +308,31 @@ export async function getOrdersByUser(clientId) {
             priority: order.priority || "Normal",
 
             // বিলিং ইনফরমেশন
+            // billing: {
+            //    total: order.billing?.totalAmount || 0,
+            //    paid: order.billing?.paidAmount || 0,
+            //    due: order.billing?.dueAmount || 0
+            // },
+            // বিলিং ইনফরমেশন
             billing: {
                total: order.billing?.totalAmount || 0,
                paid: order.billing?.paidAmount || 0,
-               due: order.billing?.dueAmount || 0
+               due: order.billing?.dueAmount || 0,
+               status: order.billing?.status || "Unpaid", // স্ট্যাটাসটিও পাঠিয়ে দিন
+
+               // 🔴 FIX: ডাটাবেস থেকে ট্রানজেকশনগুলো ঠিকমতো ফ্রন্টএন্ডে পাঠানোর লজিক
+               transactions: (order.billing?.transactions || []).map((t) => ({
+                  id: t._id?.toString() || Math.random().toString(), // সেফটি চেক
+                  transactionId: t.transactionId || "N/A",
+                  amount: t.amount || 0,
+                  method: t.method || "Unknown",
+                  status: t.status || "Pending",
+                  note: t.note || "",
+                  submittedBy: t.submittedBy || "Unknown",
+                  date: t.date
+                     ? new Date(t.date).toISOString()
+                     : new Date().toISOString()
+               }))
             },
 
             status: order.status || "Pending",

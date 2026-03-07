@@ -34,6 +34,13 @@ const userSchema = new mongoose.Schema(
          default: "https://i.ibb.co/4pDNDk1/avatar.png"
       },
 
+      // 🔴 NEW: ক্লায়েন্টের ইনভয়েস এবং বিলিং ইনফরমেশনের জন্য
+      billingInfo: {
+         companyName: { type: String, default: "" },
+         taxId: { type: String, default: "" },
+         address: { type: String, default: "" }
+      },
+
       // Verification fields
       isVerified: {
          type: Boolean,
