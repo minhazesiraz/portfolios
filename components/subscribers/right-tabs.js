@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import BillingTabs from "./billing";
-import FilesHub from "./files&assets";
+import FilesHub from "./files&assets-tabs";
 import Milestones from "./milestones-tabs";
 import Orders from "./orders-tabs";
 import PersonalsInfo from "./personals-info";

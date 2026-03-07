@@ -103,6 +103,24 @@ export async function saveFileToDatabase(orderId, fileData) {
    }
 }
 
+export async function deleteFileFromDatabase(orderId, driveId) {
+   try {
+      await dbConnect();
+
+      // ডাটাবেস থেকে ফাইল রিমুভ করা (আপনার মডেলের ফিল্ডের নাম 'files' না হলে সেটি পরিবর্তন করে নিবেন)
+      await Order.findOneAndUpdate(
+         { orderRef: orderId }, // আপনার স্কিমায় যদি orderRef ব্যবহার করেন তবে { orderRef: orderId } দিবেন
+         { $pull: { files: { driveId: driveId } } }, // driveId ম্যাচ করে অ্যারে থেকে ডিলিট
+         { new: true }
+      );
+
+      return { success: true };
+   } catch (error) {
+      console.error("DB Delete Error:", error);
+      return { success: false, error: "Failed to remove file from Database" };
+   }
+}
+
 // ২. ফাইল ফেচ করার ফাংশন
 export async function getOrderFiles(orderId) {
    try {
