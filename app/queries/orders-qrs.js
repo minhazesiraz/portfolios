@@ -304,6 +304,7 @@ export async function getOrdersByUser(clientId) {
                liveLink: order.service?.liveLink || "",
                filesLink: order.service?.filesLink || ""
             },
+            tickets: tickets,
             milestones: milestones,
             priority: order.priority || "Normal",
 
