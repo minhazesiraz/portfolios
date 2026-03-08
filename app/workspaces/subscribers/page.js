@@ -109,7 +109,7 @@ export default async function Page() {
    return (
       <div
          //  className="relative min-h-screen w-full flex items-center justify-center bg-linear-to-br from-indigo-300 via-purple-300 to-pink-300 dark:from-slate-900 dark:via-purple-950 dark:to-slate-900 p-4 sm:p-6 lg:p-8 font-sans transition-colors duration-200 overflow-y-auto"
-         className="relative w-full flex items-start justify-center p-4 sm:p-6 lg:p-8 pt-15 font-sans transition-colors duration-200 overflow-y-auto bg-transparent dark:bg-transparent"
+         className="relative w-full flex items-start justify-center p-4 sm:p-6 lg:p-8 pt-15 font-sans transition-colors duration-200 overflow-y-auto"
       >
          <div className="w-full max-w-6xl grid md:grid-cols-12 gap-6 lg:gap-8 my-auto">
             <LeftCards user={JSONParseUser} />

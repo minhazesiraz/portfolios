@@ -19,6 +19,11 @@ export default function Settings({ user }) {
       user?.emailNotifications ?? true
    );
 
+   //  please remove dark mode features from
+   //  global.CSS
+   //  route layout.js
+   //  and here
+
    // 🔴 NEW: দুটি আলাদা লোডিং স্টেট (যাতে একটির সাথে অন্যটি ক্ল্যাশ না করে)
    const [isEmailUpdating, setIsEmailUpdating] = useState(false);
    const [isDeleting, setIsDeleting] = useState(false);

@@ -529,7 +529,7 @@ export default function OrdersAndBilling({ orders }) {
                               </p>
                            </div>
                         )}
-                        {order.status !== "Completed" && (
+                        {order.billing.total !== order.billing.paid && (
                            <div className="flex flex-row items-center justify-center text-left md:text-right">
                               <span className="text-md text-gray-500 dark:text-gray-400 font-medium pr-0.75">
                                  Due<span className="font-bold">:</span>

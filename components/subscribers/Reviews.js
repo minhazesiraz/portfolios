@@ -49,6 +49,7 @@ export default function Reviews({ user, orders }) {
             pendingReviews[0].databaseId || pendingReviews[0]._id
          );
       }
+      // eslint-disable-next-line react-hooks/exhaustive-deps
    }, [orders]);
 
    const handleOrderChange = (e) => {
