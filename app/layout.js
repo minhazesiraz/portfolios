@@ -103,21 +103,23 @@ export default async function RootLayout({ children }) {
    const session = await auth();
 
    return (
-      <html lang="en">
+      // 🔴 FIX 1: suppressHydrationWarning যুক্ত করা হয়েছে যাতে Next.js ডার্ক মোড ক্লাস নিয়ে কোনো এরর না দেয়
+      <html lang="en" suppressHydrationWarning>
          <head>
             <link rel="icon" href="/favicon.ico" type="image/x-icon" />
             {/* dark mode toggle flash */}
+            {/* 🔴 FIX 2: গ্লোবাল থিম চেকার (পেজ রেন্ডার হওয়ার আগেই এটি কাজ করবে) */}
             <script
                dangerouslySetInnerHTML={{
                   __html: `
-        try {
-          if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark')
-          } else {
-            document.documentElement.classList.remove('dark')
-          }
-        } catch (_) {}
-      `
+              try {
+                if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                  document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                }
+              } catch (_) {}
+            `
                }}
             />
             {/* Or for .png: */}
