@@ -8,7 +8,6 @@ import Orders from "./orders-tabs";
 import PersonalsInfo from "./personals-info";
 import Posts from "./posts";
 import Reviews from "./Reviews";
-import SecuritySettings from "./security-settings";
 import Settings from "./settings";
 import Tickets from "./tickets";
 
@@ -141,26 +140,35 @@ export default function RightTabs({ user, posts, orders }) {
    };
 
    return (
-      <div className="md:col-span-8 lg:col-span-9 bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-white/50 dark:border-gray-700/50 rounded-md shadow-xl flex flex-col">
-         {/* --- ✅ FIX: Premium Horizontal Scroll Tabs with Arrows --- */}
-         <div className="relative border-b border-white/40 dark:border-gray-700/50">
-            {/* গ্লোবাল স্ক্রলবার হাইড করার স্টাইল */}
+      <div className="md:col-span-8 lg:col-span-9 bg-white/40 dark:bg-gray-900/40 backdrop-blur-md border border-white/50 dark:border-gray-700/50 rounded-md shadow-xl flex flex-col min-w-0 w-full overflow-hidden">
+         <div className="relative border-b border-white/40 dark:border-gray-700/50 w-full">
+            {/* 🔴 FIX 1: কাস্টম স্ক্রলবার স্টাইল (মোবাইলে দেখাবে, ডেস্কটপে লুকাবে এবং ডার্ক/লাইট মোড সাপোর্ট করবে) */}
             <style
                dangerouslySetInnerHTML={{
                   __html: `
-            .hide-scroll::-webkit-scrollbar { display: none; }
-            .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
-         `
+               /* মোবাইলের জন্য সুন্দর চিকন স্ক্রলবার (Light Mode) */
+               .custom-scroll::-webkit-scrollbar { height: 4px; }
+               .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+               .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+               
+               /* মোবাইলের জন্য স্ক্রলবার (Dark Mode) */
+               .dark .custom-scroll::-webkit-scrollbar-thumb { background: #475569; }
+               
+               /* ডেস্কটপে স্ক্রলবার হাইড করা (কারণ তখন অ্যারো বাটন থাকবে) */
+               @media (min-width: 768px) {
+                  .custom-scroll::-webkit-scrollbar { display: none; }
+                  .custom-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+               }
+            `
                }}
             />
 
-            {/* ⬅️ Left Arrow Button */}
+            {/* ⬅️ Left Arrow Button (🔴 FIX 2: hidden md:flex দিয়ে মোবাইলে লুকানো হয়েছে) */}
             {showLeftArrow && (
-               <div className="absolute left-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-r from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pl-2 border-s border-blue-600 dark:border-blue-400">
+               <div className="hidden md:flex absolute left-0 top-0 bottom-0 items-center justify-center bg-linear-to-r from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pl-2 border-s border-blue-600 dark:border-blue-400">
                   <button
                      onClick={() => scrollTabs("left")}
                      className="flex justify-center items-center w-8 h-8 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all focus:outline-none cursor-pointer"
-                     aria-label="Scroll left"
                   >
                      <svg
                         className="w-4 h-4"
@@ -180,93 +188,38 @@ export default function RightTabs({ user, posts, orders }) {
                </div>
             )}
 
-            {/* Tabs Container */}
-            {/* <div
+            {/* 🔴 FIX 3: hide-scroll এর বদলে custom-scroll ক্লাসটি অ্যাড করা হয়েছে */}
+            <div
                ref={tabsContainerRef}
                onScroll={handleScroll}
-               className="flex gap-2 sm:gap-3 px-4 sm:px-6 py-4 overflow-x-auto hide-scroll snap-x snap-mandatory scroll-smooth"
+               className="flex flex-nowrap items-center gap-2 sm:gap-3 px-3 sm:px-6 py-4 overflow-x-auto custom-scroll snap-x snap-mandatory scroll-smooth w-full"
             >
                {visibleTabs.map((jobs) => (
                   <button
                      key={jobs.identifier}
                      onClick={(e) => handleTabSelect(jobs.identifier, e)}
-                     suppressHydrationWarning // 🔴 FIX: এই লাইনটি যুক্ত করা হয়েছে
+                     suppressHydrationWarning
                      className={`
-                  snap-center flex items-center justify-center whitespace-nowrap px-5 py-2.5 rounded-md text-sm font-semibold transition-all duration-300 cursor-pointer shrink-0 
-                  ${
-                     activeTabs === jobs.identifier
-                        ? "bg-blue-50 dark:bg-blue-900/30 border border-blue-600 dark:border-blue-400 text-blue-700 dark:text-blue-300 shadow-sm"
-                        : "bg-white/50 dark:bg-black/20 border border-white/60 dark:border-gray-600/50 text-gray-600 dark:text-gray-300 hover:bg-white/90 dark:hover:bg-black/40 hover:border-blue-300 dark:hover:border-blue-500/60"
-                  }
-               `}
+                        shrink-0 snap-center whitespace-nowrap flex items-center justify-center rounded-md transition-all duration-300 cursor-pointer active:scale-95
+                        h-10 sm:h-11 px-4 sm:px-5 text-[12px] sm:text-sm font-bold
+                        ${
+                           activeTabs === jobs.identifier
+                              ? "bg-blue-50 dark:bg-blue-900/30 border border-blue-600 dark:border-blue-400 text-blue-700 dark:text-blue-300 shadow-sm"
+                              : "bg-white/50 dark:bg-black/20 border border-white/60 dark:border-gray-600/50 text-gray-600 dark:text-gray-300 hover:bg-white/90 dark:hover:bg-black/40 hover:border-blue-300 dark:hover:border-blue-500/60"
+                        }
+                     `}
                   >
                      {jobs.labels}
                   </button>
                ))}
-            </div> */}
-
-            {/* Tabs Container (📱 Mobile: Grid | 💻 Desktop: Horizontal Scroll) */}
-            {/* Tabs Container (📱 Mobile: 4-3-2 Grid | 💻 Desktop: Horizontal Scroll) */}
-            <div
-               ref={tabsContainerRef}
-               onScroll={handleScroll}
-               className={`
-      /* 📱 মোবাইলের জন্য: ১২-কলামের গ্রিড লেআউট */
-      grid grid-cols-12 gap-2 px-3 py-4 w-full
-      
-      /* 💻 ডেস্কটপের জন্য: আগের মতোই ফ্লেক্স এবং হরাইজন্টাল স্ক্রল */
-      md:flex md:flex-nowrap md:gap-3 md:px-6 md:overflow-x-auto hide-scroll md:snap-x md:snap-mandatory md:scroll-smooth md:touch-pan-x
-   `}
-            >
-               {visibleTabs.map((jobs, index) => {
-                  // 🔴 4-3-2 Layout Logic (Based on Index)
-                  let mobileGridClass = "";
-                  if (index < 4) {
-                     mobileGridClass = "col-span-3"; // ১ম ৪টি বাটন (৪ লাইনে বসবে)
-                  } else if (index >= 4 && index < 7) {
-                     mobileGridClass = "col-span-4"; // পরের ৩টি বাটন (৩ লাইনে বসবে)
-                  } else {
-                     mobileGridClass = "col-span-6"; // শেষের বাটনগুলো (২ লাইনে বসবে)
-                  }
-
-                  return (
-                     <button
-                        key={jobs.identifier}
-                        onClick={(e) => handleTabSelect(jobs.identifier, e)} // ডেস্কটপের স্ক্রল লজিক
-                        suppressHydrationWarning
-                        className={`
-               /* 📱 ডাইনামিক গ্রিড ক্লাসটি এখানে বসানো হলো */
-               ${mobileGridClass} 
-               
-               flex items-center justify-center text-center rounded-md transition-all duration-300 cursor-pointer
-               
-               /* 📱 মোবাইলের স্টাইল: ফিক্সড হাইট, ছোট টেক্সট, টেক্সট র‍্যাপিং */
-               h-11 sm:h-12 px-1 text-[10px] sm:text-[11px] font-bold leading-tight whitespace-normal active:scale-95
-               
-               /* 💻 ডেস্কটপের স্টাইল: অটো উইডথ, এক লাইনে টেক্সট */
-               md:w-auto md:col-span-full md:h-auto md:px-5 md:py-2.5 md:text-sm md:whitespace-nowrap md:shrink-0 md:snap-center
-               
-               ${
-                  activeTabs === jobs.identifier
-                     ? "bg-blue-50 dark:bg-blue-900/30 border-2 md:border border-blue-600 dark:border-blue-400 text-blue-700 dark:text-blue-300 shadow-sm"
-                     : "bg-white/50 dark:bg-black/20 border border-white/60 dark:border-gray-600/50 text-gray-600 dark:text-gray-300 hover:bg-white/90 dark:hover:bg-black/40 hover:border-blue-300 dark:hover:border-blue-500/60"
-               }
-            `}
-                     >
-                        {jobs.labels}
-                     </button>
-                  );
-               })}
             </div>
 
-            {/* ➡️ Right Arrow Button */}
+            {/* ➡️ Right Arrow Button (🔴 FIX 4: hidden md:flex দিয়ে মোবাইলে লুকানো হয়েছে) */}
             {showRightArrow && (
-               <div className="absolute right-0 top-0 bottom-0 flex items-center justify-center bg-linear-to-l from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pr-2 border-r border-blue-600 dark:border-blue-400">
+               <div className="hidden md:flex absolute right-0 top-0 bottom-0 items-center justify-center bg-linear-to-l from-white dark:from-gray-900 via-white/80 dark:via-gray-900/80 to-transparent w-16 z-10 pr-2 border-r border-blue-600 dark:border-blue-400">
                   <button
                      onClick={() => scrollTabs("right")}
-                     suppressHydrationWarning // 🔴 FIX: এই লাইনটি যুক্ত করা হয়েছে
                      className="flex justify-center items-center w-8 h-8 rounded-full bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 shadow-sm hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all focus:outline-none cursor-pointer"
-                     aria-label="Scroll right"
                   >
                      <svg
                         className="w-4 h-4"
@@ -288,9 +241,8 @@ export default function RightTabs({ user, posts, orders }) {
          </div>
 
          {/* Tab Content Area */}
-         <div className="p-4 sm:p-6 lg:p-8 grow">
+         <div className="p-4 sm:p-6 lg:p-8 grow w-full">
             {activeTabs === "personals" && <PersonalsInfo user={user} />}
-            {activeTabs === "security" && <SecuritySettings />}
             {activeTabs === "orders" && <Orders orders={orders} />}
             {activeTabs === "invoices-billing" && (
                <BillingTabs user={user} orders={orders} />
