@@ -15,7 +15,7 @@ export default async function Page() {
    //  console.log("Fetched posts for user in profile page:", posts);
    const orders = await getOrdersByUser(session.user.uid);
    const JSONParserOrders = JSON.parse(JSON.stringify(orders));
-   console.log("Fetched orders for user in profile page:", JSONParserOrders);
+   //  console.log("Fetched orders for user in profile page:", JSONParserOrders);
 
    //  const Orders = [
    //     {

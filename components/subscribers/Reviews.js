@@ -13,6 +13,16 @@ export default function Reviews({ user, orders }) {
    const [rating, setRating] = useState(5);
    const [hoverRating, setHoverRating] = useState(0);
 
+   // 🔴 NEW LOGIC: ক্লায়েন্টের আগের কোনো রিভিউ আছে কি না সেটা খোঁজা
+   // (যেহেতু অর্ডারগুলো নতুন থেকে পুরোনো হিসেবে সাজানো থাকে, তাই .find() দিলে সবচেয়ে লেটেস্ট রিভিউটিই পাবে)
+   const lastReviewedOrder = orders?.find((o) => o.hasReviewed && o.review);
+   const previousReview = lastReviewedOrder?.review;
+
+   // যদি আগের রিভিউ থাকে, তবে সেখান থেকে designation ও company নিবে, নাহলে User প্রোফাইল থেকে নিবে, নাহলে খালি থাকবে।
+   const defaultDesignation =
+      previousReview?.designation || user?.designation || "";
+   const defaultCompany = previousReview?.company || user?.company || "";
+
    // ছবি আপলোডের স্টেট
    const [isUploading, setIsUploading] = useState(false);
    const [avatarUrl, setAvatarUrl] = useState(
@@ -95,6 +105,9 @@ export default function Reviews({ user, orders }) {
 
       const formData = new FormData(e.target);
       const reviewData = {
+         //  orderId: targetOrder.databaseId || targetOrder._id,
+         orderRef: targetOrder._id || targetOrder.databaseId,
+         clientId: user.uid || user._id,
          name: user?.name || "Anonymous Client", // User স্কিমা থেকে নাম
          designation: formData.get("designation"),
          company: formData.get("company"),
@@ -150,7 +163,7 @@ export default function Reviews({ user, orders }) {
          </div>
 
          {pendingReviews.length > 1 && (
-            <div className="mb-6 p-5 bg-blue-50/80 dark:bg-blue-900/10 backdrop-blur-md rounded-xl border border-blue-200/60 dark:border-blue-800/40 shadow-sm">
+            <div className="mb-6 p-4 bg-blue-50/80 dark:bg-blue-900/10 backdrop-blur-md rounded-xl border border-blue-200/60 dark:border-blue-800/40 shadow-sm">
                <label className="block text-sm font-bold text-blue-900 dark:text-blue-300 mb-2">
                   Select a project to review:
                </label>
@@ -175,9 +188,9 @@ export default function Reviews({ user, orders }) {
          {targetOrder && (
             <form onSubmit={handleSubmit} className="space-y-6">
                {/* --- Order Info Header --- */}
-               <div className="flex items-center gap-4 p-5 bg-white/60 dark:bg-gray-800/40 backdrop-blur-md rounded-xl border border-gray-200/80 dark:border-gray-700/50 shadow-sm">
+               <div className="flex items-center gap-4 p-4 bg-white/60 dark:bg-gray-800/40 backdrop-blur-md rounded-xl border border-gray-200/80 dark:border-gray-700/50 shadow-sm">
                   {targetOrder.service.picture ? (
-                     <div className="flex-shrink-0 w-16 h-16 relative rounded-lg overflow-hidden shadow-sm border border-gray-200 dark:border-gray-600">
+                     <div className="shrink-0 w-16 h-16 relative rounded-lg overflow-hidden shadow-sm border border-gray-200 dark:border-gray-600">
                         <Image
                            src={targetOrder.service.picture}
                            alt={targetOrder.service.heading}
@@ -186,11 +199,11 @@ export default function Reviews({ user, orders }) {
                         />
                      </div>
                   ) : (
-                     <div className="flex-shrink-0 w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center text-2xl">
+                     <div className="shrink-0 w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center text-2xl">
                         📁
                      </div>
                   )}
-                  <div className="flex-grow">
+                  <div className="grow">
                      <h4 className="font-bold text-gray-900 dark:text-white line-clamp-1 text-lg">
                         {targetOrder.service.heading}
                      </h4>
@@ -204,7 +217,7 @@ export default function Reviews({ user, orders }) {
                </div>
 
                {/* --- Star Rating Section --- */}
-               <div className="p-8 bg-white/60 dark:bg-gray-800/40 backdrop-blur-md rounded-xl border border-gray-200/80 dark:border-gray-700/50 shadow-sm flex flex-col items-center justify-center text-center">
+               <div className="p-4 bg-white/60 dark:bg-gray-800/40 backdrop-blur-md rounded-xl border border-gray-200/80 dark:border-gray-700/50 shadow-sm flex flex-col items-center justify-center text-center">
                   <label className="block text-sm font-black text-gray-800 dark:text-gray-200 mb-5 uppercase tracking-widest">
                      Rate Your Experience
                   </label>
@@ -269,7 +282,7 @@ export default function Reviews({ user, orders }) {
                </div>
 
                {/* --- Professional Info & Avatar Upload --- */}
-               <div className="grid sm:grid-cols-2 gap-5 p-6 bg-white/60 dark:bg-gray-800/40 backdrop-blur-md rounded-xl border border-gray-200/80 dark:border-gray-700/50 shadow-sm">
+               <div className="grid sm:grid-cols-2 gap-5 p-4 bg-white/60 dark:bg-gray-800/40 backdrop-blur-md rounded-xl border border-gray-200/80 dark:border-gray-700/50 shadow-sm">
                   <div>
                      <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5">
                         Designation <span className="text-red-500">*</span>
@@ -279,7 +292,9 @@ export default function Reviews({ user, orders }) {
                         name="designation"
                         required
                         defaultValue={user?.designation || ""}
-                        placeholder="e.g. Marketing Director"
+                        placeholder={
+                           defaultDesignation || "e.g. Marketing Director"
+                        }
                         className="w-full px-4 py-2.5 bg-white/80 dark:bg-black/40 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all text-gray-900 dark:text-gray-100 placeholder-gray-400 shadow-inner font-medium"
                      />
                   </div>
@@ -292,7 +307,7 @@ export default function Reviews({ user, orders }) {
                         name="company"
                         required
                         defaultValue={user?.company || ""}
-                        placeholder="e.g. Tech Solutions Inc."
+                        placeholder={defaultCompany || "e.g. Google Inc."}
                         className="w-full px-4 py-2.5 bg-white/80 dark:bg-black/40 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all text-gray-900 dark:text-gray-100 placeholder-gray-400 shadow-inner font-medium"
                      />
                   </div>
@@ -305,7 +320,7 @@ export default function Reviews({ user, orders }) {
                         </span>
                      </label>
                      <div className="flex items-center gap-4 p-4 bg-gray-50/50 dark:bg-black/20 border border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
-                        <div className="relative w-16 h-16 flex-shrink-0 bg-white dark:bg-gray-800 rounded-full overflow-hidden border-2 border-white shadow-sm flex items-center justify-center">
+                        <div className="relative w-16 h-16 shrink-0 bg-white dark:bg-gray-800 rounded-full overflow-hidden border-2 border-white shadow-sm flex items-center justify-center">
                            {isUploading ? (
                               <svg
                                  className="animate-spin h-6 w-6 text-blue-500"
@@ -337,7 +352,7 @@ export default function Reviews({ user, orders }) {
                               <span className="text-3xl">👤</span>
                            )}
                         </div>
-                        <div className="flex-grow">
+                        <div className="grow">
                            <input
                               type="file"
                               accept="image/*"
@@ -350,7 +365,7 @@ export default function Reviews({ user, orders }) {
                </div>
 
                {/* --- Review Textarea --- */}
-               <div className="p-6 bg-white/60 dark:bg-gray-800/40 backdrop-blur-md rounded-xl border border-gray-200/80 dark:border-gray-700/50 shadow-sm">
+               <div className="p-4 bg-white/60 dark:bg-gray-800/40 backdrop-blur-md rounded-xl border border-gray-200/80 dark:border-gray-700/50 shadow-sm">
                   <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                      Your Review <span className="text-red-500">*</span>
                   </label>
@@ -572,7 +587,7 @@ export default function Reviews({ user, orders }) {
 //             <form onSubmit={handleSubmit} className="space-y-6">
 //                {/* --- Order Info Header --- */}
 //                <div className="flex items-center gap-4 p-4 bg-white/40 dark:bg-black/20 backdrop-blur-sm rounded-md border border-white/50 dark:border-gray-600/30 shadow-sm transition-all hover:bg-white/50 dark:hover:bg-black/30">
-//                   <div className="flex-shrink-0 w-16 h-16 relative rounded-md overflow-hidden shadow-sm border border-white/40 dark:border-gray-600/50">
+//                   <div className="shrink-0 w-16 h-16 relative rounded-md overflow-hidden shadow-sm border border-white/40 dark:border-gray-600/50">
 //                      <Image
 //                         src={targetOrder.service.picture}
 //                         alt={targetOrder.service.heading}
@@ -580,7 +595,7 @@ export default function Reviews({ user, orders }) {
 //                         className="object-cover"
 //                      />
 //                   </div>
-//                   <div className="flex-grow">
+//                   <div className="grow">
 //                      <h4 className="font-bold text-gray-900 dark:text-white line-clamp-1">
 //                         {targetOrder.service.heading}
 //                      </h4>
@@ -594,7 +609,7 @@ export default function Reviews({ user, orders }) {
 //                </div>
 
 //                {/* --- Star Rating Section --- */}
-//                <div className="p-6 bg-white/40 dark:bg-black/30 backdrop-blur-sm rounded-md border border-white/50 dark:border-gray-600/50 shadow-sm flex flex-col items-center justify-center text-center transition-all hover:bg-white/50 dark:hover:bg-black/40">
+//                <div className="p-4 bg-white/40 dark:bg-black/30 backdrop-blur-sm rounded-md border border-white/50 dark:border-gray-600/50 shadow-sm flex flex-col items-center justify-center text-center transition-all hover:bg-white/50 dark:hover:bg-black/40">
 //                   <label className="block text-sm font-bold text-gray-800 dark:text-gray-200 mb-4 uppercase tracking-wider">
 //                      Rate Your Experience
 //                   </label>
@@ -689,7 +704,7 @@ export default function Reviews({ user, orders }) {
 
 //                      <div className="flex items-center gap-4 p-3 bg-white/30 dark:bg-black/20 border border-white/40 dark:border-gray-600/50 rounded-md shadow-inner">
 //                         {/* Avatar Preview */}
-//                         <div className="relative w-16 h-20 flex-shrink-0 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden border border-gray-300 dark:border-gray-600 flex items-center justify-center">
+//                         <div className="relative w-16 h-20 shrink-0 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden border border-gray-300 dark:border-gray-600 flex items-center justify-center">
 //                            {isUploading ? (
 //                               <svg
 //                                  className="animate-spin h-5 w-5 text-gray-500"
@@ -723,7 +738,7 @@ export default function Reviews({ user, orders }) {
 //                         </div>
 
 //                         {/* Upload Input */}
-//                         <div className="flex-grow">
+//                         <div className="grow">
 //                            <input
 //                               type="file"
 //                               accept="image/*"

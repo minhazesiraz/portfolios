@@ -2,6 +2,12 @@ import mongoose from "mongoose";
 
 const testimonialSchema = new mongoose.Schema(
    {
+      orderRef: { type: String, required: true, unique: true },
+      clientId: {
+         type: mongoose.Schema.Types.ObjectId,
+         ref: "User",
+         required: true
+      }, // ⚠️ খেয়াল রাখবেন এটি ObjectId
       name: { type: String, required: true },
       designation: { type: String },
       company: { type: String },

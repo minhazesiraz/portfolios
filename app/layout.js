@@ -106,6 +106,20 @@ export default async function RootLayout({ children }) {
       <html lang="en">
          <head>
             <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+            {/* dark mode toggle flash */}
+            <script
+               dangerouslySetInnerHTML={{
+                  __html: `
+        try {
+          if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+          } else {
+            document.documentElement.classList.remove('dark')
+          }
+        } catch (_) {}
+      `
+               }}
+            />
             {/* Or for .png: */}
             {/* <link rel="icon" href="/favicon.png" type="image/png" /> */}
          </head>

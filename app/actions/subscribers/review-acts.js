@@ -12,6 +12,8 @@ export async function submitReviewAction(orderId, reviewData) {
 
       // ১. Testimonial কালেকশনে নতুন রিভিউ সেভ করা
       const newTestimonial = new Testimonial({
+         orderRef: reviewData.orderRef,
+         clientId: reviewData.clientId,
          name: reviewData.name,
          designation: reviewData.designation,
          company: reviewData.company,

@@ -40,6 +40,14 @@ const userSchema = new mongoose.Schema(
          taxId: { type: String, default: "" },
          address: { type: String, default: "" }
       },
+      deletionRequested: {
+         type: Boolean,
+         default: false
+      },
+      emailNotifications: {
+         type: Boolean,
+         default: true
+      },
 
       // Verification fields
       isVerified: {

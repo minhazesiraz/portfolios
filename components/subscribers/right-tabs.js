@@ -301,7 +301,7 @@ export default function RightTabs({ user, posts, orders }) {
             {activeTabs === "posts" && <Posts posts={posts} />}
             {activeTabs === "milestones" && <Milestones orders={orders} />}
             {activeTabs === "files" && <FilesHub user={user} orders={orders} />}
-            {activeTabs === "security-settings" && <Settings />}
+            {activeTabs === "security-settings" && <Settings user={user} />}
             {activeTabs === "tickets" && (
                <Tickets user={user} orders={orders} />
             )}
