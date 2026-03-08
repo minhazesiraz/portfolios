@@ -259,7 +259,7 @@ export default function Milestones({ orders }) {
 
                         return (
                            <div
-                              key={milestone.id}
+                              key={milestone.id || idx}
                               className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active"
                            >
                               {/* Icon/Dot */}

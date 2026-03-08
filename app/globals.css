@@ -38,6 +38,18 @@ body {
    /* font-family: "Inter", sans-serif; */
 }
 
+/* এটি শুধুমাত্র কন্টেন্ট এরিয়ার স্ক্রলবারকে সুন্দর করবে */
+.custom-scroll::-webkit-scrollbar {
+   width: 5px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+   background: #3b82f6; /* Blue color */
+   border-radius: 10px;
+}
+.dark .custom-scroll::-webkit-scrollbar-thumb {
+   background: #1e40af;
+}
+
 /* Light Mode
 | Element         | Color Class Equivalent | Actual Hex |
 | --------------- | ---------------------- | ---------- |

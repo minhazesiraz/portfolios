@@ -326,7 +326,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
          </header>
 
          {/* Desktop Sidebar (fixed on desktop, hidden on mobile) */}
-         <aside className="fixed top-0 left-0 bottom-0 hidden md:flex flex-col w-72 px-4 overflow-y-auto bg-white border-r rtl:border-r-0 rtl:border-l dark:bg-gray-900 dark:border-gray-700 pt-3 z-20">
+         <aside className="fixed top-0 left-0 bottom-0 hidden md:flex flex-col w-72 px-4 overflow-y-auto bg-white border-r rtl:border-r-0 rtl:border-l dark:bg-transparent dark:border-gray-700 pt-3 z-20">
             {" "}
             {/* Lower z-index than mobile header/menu */}
             {session ? (
@@ -508,7 +508,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
 
          {/* Mobile Menu (slide-in on mobile, hidden on desktop) */}
          <aside
-            className={`fixed top-0 left-0 h-full w-64 px-5 pt-14 overflow-y-auto bg-white dark:bg-gray-900 shadow transform transition-transform duration-300 ease-in-out md:hidden ${
+            className={`fixed top-0 left-0 h-full w-64 px-5 pt-14 overflow-y-auto bg-white dark:bg-transparent shadow transform transition-transform duration-300 ease-in-out md:hidden ${
                isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
             } z-40`}
          >
