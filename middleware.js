@@ -295,19 +295,57 @@ import {
 const { auth } = NextAuth(auth_config);
 
 // 🔹 Telegram Logger Function
-async function logToTelegram(error, requestId) {
+// async function logToTelegram(error, requestId) {
+//    try {
+//       const token = process.env.TELEGRAM_BOT_TOKEN;
+//       const chatId = process.env.TELEGRAM_CHAT_ID;
+//       const message =
+//          `🚨 Middleware Error:\n\n${error?.message || error}\n\n` +
+//          `Stack:\n${error?.stack || "no stack"}\n\n` +
+//          `Request ID: ${requestId}`;
+
+//       await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+//          method: "POST",
+//          headers: { "Content-Type": "application/json" },
+//          body: JSON.stringify({ chat_id: chatId, text: message })
+//       });
+//    } catch (err) {
+//       // console.error("Failed to send log to Telegram:", err);
+//    }
+// }
+// 🔹 Telegram Logger Function (Updated for better debugging)
+async function logToTelegram(error, requestId, req) {
    try {
       const token = process.env.TELEGRAM_BOT_TOKEN;
       const chatId = process.env.TELEGRAM_CHAT_ID;
+
+      // Request থেকে দরকারী ইনফরমেশন বের করা
+      const method = req?.method || "UNKNOWN";
+      const path = req?.nextUrl?.pathname || "UNKNOWN PATH";
+      const userEmail = req?.auth?.user?.email || "Unauthenticated User";
+
+      // স্ট্যাক ট্রেস অনেক বড় হয়, তাই প্রথম ৩-৪ লাইন কেটে নেওয়া
+      const shortStack = error?.stack
+         ? error.stack.split("\n").slice(0, 4).join("\n")
+         : "No stack available";
+
+      // Telegram-এর জন্য HTML ফরম্যাটে সুন্দর করে সাজানো মেসেজ
       const message =
-         `🚨 Middleware Error:\n\n${error?.message || error}\n\n` +
-         `Stack:\n${error?.stack || "no stack"}\n\n` +
-         `Request ID: ${requestId}`;
+         `🚨 <b>Middleware Error Detected</b>\n\n` +
+         `<b>📍 Path:</b> <code>${method} ${path}</code>\n` +
+         `<b>👤 User:</b> <code>${userEmail}</code>\n` +
+         `<b>🆔 Req ID:</b> <code>${requestId}</code>\n\n` +
+         `<b>❌ Error:</b>\n<code>${error?.message || error}</code>\n\n` +
+         `<b>🛠 Stack Trace:</b>\n<pre>${shortStack}</pre>`;
 
       await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
          method: "POST",
          headers: { "Content-Type": "application/json" },
-         body: JSON.stringify({ chat_id: chatId, text: message })
+         body: JSON.stringify({
+            chat_id: chatId,
+            text: message,
+            parse_mode: "HTML" // 🔴 এটি যুক্ত করা হয়েছে যাতে লেখাগুলো বোল্ড এবং কোড ব্লকে দেখায়
+         })
       });
    } catch (err) {
       // console.error("Failed to send log to Telegram:", err);
@@ -409,7 +447,10 @@ export default auth(async (req) => {
       return NextResponse.next();
    } catch (error) {
       // 🔹 send to Telegram with requestId
-      await logToTelegram(error, requestId);
+      // await logToTelegram(error, requestId);
+      // return NextResponse.redirect(new URL("/error", req.nextUrl));
+      // 🔴 FIX: এখানে req পাস করে দেওয়া হয়েছে
+      await logToTelegram(error, requestId, req);
       return NextResponse.redirect(new URL("/error", req.nextUrl));
    }
 });

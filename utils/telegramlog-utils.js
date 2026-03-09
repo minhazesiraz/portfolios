@@ -49,8 +49,8 @@ export async function sendErrorToTelegram(error, opts = {}) {
       opts.method
          ? `🛣️ ${opts.method} ${opts.url || ""}`
          : opts.url
-         ? `🔗 URL: ${opts.url}`
-         : null,
+           ? `🔗 URL: ${opts.url}`
+           : null,
       opts.requestId ? `🆔 Request-ID: ${opts.requestId}` : null,
       opts.userAgent ? `📱 UA: ${opts.userAgent}` : null
    ].filter(Boolean);
@@ -66,14 +66,33 @@ export async function sendErrorToTelegram(error, opts = {}) {
       extraStr +
       stackStr;
 
+   //  await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+   //     method: "POST",
+   //     headers: { "Content-Type": "application/json" },
+   //     body: JSON.stringify({
+   //        chat_id: CHAT_ID,
+   //        text: text.slice(0, 3900),
+   //        parse_mode: "Markdown",
+   //        disable_web_page_preview: true
+   //     })
+   //  }).catch(() => {});
+   // আপনার বর্তমান কোডে ঠিক এই জায়গাটিতে পরিবর্তন করুন:
    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
          chat_id: CHAT_ID,
-         text: text.slice(0, 3900),
-         parse_mode: "Markdown",
+         text: text.slice(0, 4000),
+         parse_mode: "HTML",
          disable_web_page_preview: true
       })
-   }).catch(() => {});
+   })
+      // 🔴 FIX: এখান থেকে আমরা দেখতে পাবো টেলিগ্রাম কেন মেসেজটি ব্লক করছে!
+      .then(async (res) => {
+         if (!res.ok) {
+            const errorText = await res.text();
+            console.error("❌ Telegram API Error:", errorText);
+         }
+      })
+      .catch((err) => console.error("❌ Fetch Error:", err));
 }
