@@ -280,9 +280,11 @@
 //    matcher: ["/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"]
 // };
 
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 import NextAuth from "next-auth";
 import { NextResponse } from "next/server";
-import { auth_config } from "./auth.config"; // 🔴 FIX: require এর বদলে import ব্যবহার করা হয়েছে
+import { auth_config } from "./auth.config";
 import {
    ADMIN_ROUTES,
    AWAITING_CONFIRMATION_ROUTES,
@@ -293,6 +295,31 @@ import {
 } from "./utils/routes";
 
 const { auth } = NextAuth(auth_config);
+
+// 🔹 Upstash Redis কানেকশন
+const redis = new Redis({
+   url: process.env.UPSTASH_REDIS_REST_URL,
+   token: process.env.UPSTASH_REDIS_REST_TOKEN
+});
+
+// 🔹 রাউট অনুযায়ী আলাদা Rate Limit রুলস
+const rateLimiters = {
+   // সাধারণ API গুলোর জন্য (১০ সেকেন্ডে ১০টি রিকোয়েস্ট)
+   default: new Ratelimit({
+      redis: redis,
+      limiter: Ratelimit.slidingWindow(10, "10 s")
+   }),
+   // আপলোডের জন্য কড়া লিমিট (১ মিনিটে সর্বোচ্চ ২টি আপলোড রিকোয়েস্ট)
+   upload: new Ratelimit({
+      redis: redis,
+      limiter: Ratelimit.slidingWindow(2, "60 s")
+   }),
+   // চ্যাটের জন্য (১ মিনিটে সর্বোচ্চ ৫টি রিকোয়েস্ট)
+   chat: new Ratelimit({
+      redis: redis,
+      limiter: Ratelimit.slidingWindow(5, "60 s")
+   })
+};
 
 // 🔹 Telegram Logger Function
 async function logToTelegram(error, requestId) {
@@ -315,7 +342,6 @@ async function logToTelegram(error, requestId) {
 }
 
 export default auth(async (req) => {
-   // 🔹 generate request ID (Edge Runtime-এ গ্লোবাল crypto সাপোর্ট করে)
    const requestId = crypto.randomUUID();
    req.headers.set("x-request-id", requestId);
 
@@ -323,6 +349,45 @@ export default auth(async (req) => {
       const { nextUrl, auth } = req;
       const pathname = nextUrl.pathname;
 
+      // ✅ Specific Rate Limiting লজিক
+      if (pathname.startsWith("/api")) {
+         const ip = req.ip || req.headers.get("x-forwarded-for") || "127.0.0.1";
+
+         // ডিফল্টভাবে সাধারণ লিমিটার সিলেক্ট করা হলো
+         let limiter = rateLimiters.default;
+
+         // রাউট অনুযায়ী লিমিটার পরিবর্তন
+         if (
+            pathname.startsWith("/api/upload") ||
+            pathname.startsWith("/api/cloudinary-upload")
+         ) {
+            limiter = rateLimiters.upload;
+         } else if (pathname.startsWith("/api/chat")) {
+            limiter = rateLimiters.chat;
+         }
+
+         const { success, limit, reset, remaining } = await limiter.limit(ip);
+
+         if (!success) {
+            return NextResponse.json(
+               {
+                  success: false,
+                  message:
+                     "অতিরিক্ত রিকোয়েস্ট পাঠানো হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।"
+               },
+               {
+                  status: 429,
+                  headers: {
+                     "X-RateLimit-Limit": limit.toString(),
+                     "X-RateLimit-Remaining": remaining.toString(),
+                     "X-RateLimit-Reset": reset.toString()
+                  }
+               }
+            );
+         }
+      }
+
+      // ✅ Authentication লজিক (আগের মতোই)
       const user = auth?.user;
       const role = user?.role;
       const isVerified = user?.isVerified;
@@ -351,7 +416,6 @@ export default auth(async (req) => {
          (street) => pathname.startsWith(street)
       );
 
-      // ✅ Redirect unverified users
       if (
          user &&
          isVerified !== true &&
@@ -366,13 +430,12 @@ export default auth(async (req) => {
          );
       }
 
-      // ✅ Prevent verified users from visiting confirmation / login / register
       if (
          user &&
          isVerified === true &&
          (isAwaitingConfirmationPage ||
-            nextUrl.pathname === "/login" ||
-            nextUrl.pathname === "/register")
+            pathname === "/login" ||
+            pathname === "/register")
       ) {
          return NextResponse.redirect(new URL("/", nextUrl));
       }
@@ -408,13 +471,11 @@ export default auth(async (req) => {
 
       return NextResponse.next();
    } catch (error) {
-      // 🔹 send to Telegram with requestId
       await logToTelegram(error, requestId);
       return NextResponse.redirect(new URL("/error", req.nextUrl));
    }
 });
 
 export const config = {
-   // 🔴 FIX: runtime: "experimental-edge" লাইনটি মুছে দেওয়া হয়েছে ওয়ার্নিং বন্ধ করার জন্য
    matcher: ["/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"]
 };
