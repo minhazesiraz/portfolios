@@ -107,40 +107,39 @@ export default async function Page() {
    }
 
    return (
-      <>
-         {/* 🔴 MAGIC FIX: এই ইনলাইন স্ক্রিপ্টটি রেন্ডার হওয়ার আগেই ডার্ক মোড এনফোর্স করবে, তাই জিরো ফ্ল্যাশ (Zero Flash)! */}
-         <script
-            dangerouslySetInnerHTML={{
-               __html: `
-                  try {
-                     if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                        document.documentElement.classList.add('dark');
-                     } else {
-                        document.documentElement.classList.remove('dark');
-                     }
-                  } catch (_) {}
-               `
-            }}
-         />
+      // {/* 🔴 items-start দিয়ে লেআউট টপে রাখা হয়েছে */}
+      //      <div className="min-h-screen w-full flex items-start justify-center bg-linear-to-br from-indigo-300 via-purple-300 to-pink-300 dark:from-slate-900 dark:via-purple-950 dark:to-slate-900 pt-4 md:pt-8 transition-colors duration-300">
+      //         <div className="relative w-full flex items-start justify-center p-4 sm:p-6 lg:p-8 font-sans">
 
-         {/* 🔴 items-start দিয়ে লেআউট টপে রাখা হয়েছে */}
-         <div className="min-h-screen w-full flex items-start justify-center bg-linear-to-br from-indigo-300 via-purple-300 to-pink-300 dark:from-slate-900 dark:via-purple-950 dark:to-slate-900 pt-4 md:pt-8 transition-colors duration-300">
-            <div className="relative w-full flex items-start justify-center p-4 sm:p-6 lg:p-8 font-sans">
-               <div className="w-full max-w-7xl grid md:grid-cols-12 gap-6 lg:gap-8">
-                  <div className="md:col-span-4 lg:col-span-3">
-                     <LeftCards user={JSONParseUser} />
-                  </div>
+      //            <div className="w-full max-w-7xl grid md:grid-cols-12 gap-6 lg:gap-8">
+      //               <div className="md:col-span-4 lg:col-span-3">
+      //                  <LeftCards user={JSONParseUser} />
+      //               </div>
 
-                  <div className="md:col-span-8 lg:col-span-9">
-                     <RightTabs
-                        user={JSONParseUser}
-                        posts={posts}
-                        orders={JSONParserOrders?.orders || []}
-                     />
-                  </div>
-               </div>
-            </div>
+      //               <div className="md:col-span-8 lg:col-span-9">
+      //                  <RightTabs
+      //                     user={JSONParseUser}
+      //                     posts={posts}
+      //                     orders={JSONParserOrders?.orders || []}
+      //                  />
+      //               </div>
+      //            </div>
+
+      //         </div>
+      //      </div>
+      <div
+         //  className="relative min-h-screen w-full flex items-center justify-center bg-linear-to-br from-indigo-300 via-purple-300 to-pink-300 dark:from-slate-900 dark:via-purple-950 dark:to-slate-900 p-4 sm:p-6 lg:p-8 font-sans transition-colors duration-200 overflow-y-auto"
+         className="relative w-full flex items-start justify-center p-4 sm:p-6 lg:p-8 pt-15 font-sans transition-colors duration-200 overflow-y-auto"
+      >
+         <div className="w-full max-w-7xl grid md:grid-cols-12 gap-6 lg:gap-8 my-auto">
+            <LeftCards user={JSONParseUser} />
+            <RightTabs
+               user={JSONParseUser}
+               posts={posts}
+               //  orders={ordersdim?.orders || []
+               orders={JSONParserOrders?.orders || []}
+            />
          </div>
-      </>
+      </div>
    );
 }

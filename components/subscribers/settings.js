@@ -307,7 +307,6 @@
 //       </div>
 //    );
 // }
-
 "use client";
 
 import {
@@ -320,8 +319,6 @@ import { useEffect, useState, useTransition } from "react";
 export default function Settings({ user }) {
    const [, startTransition] = useTransition();
 
-   // 🔴 স্টেটসমূহ
-   const [isDarkMode, setIsDarkMode] = useState(false);
    const [mounted, setMounted] = useState(false);
    const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
 
@@ -331,35 +328,10 @@ export default function Settings({ user }) {
    const [isEmailUpdating, setIsEmailUpdating] = useState(false);
    const [isDeleting, setIsDeleting] = useState(false);
 
-   // 🔴 ১. পেজ লোড হলে ব্রাউজার বা সিস্টেমের থিম চেক করা এবং লোডিং সরানো
    useEffect(() => {
-      setMounted(true); // এর জন্যই আগে লোডিংয়ে আটকে ছিল
-
-      // আপনার দেওয়া লজিক অনুযায়ী কারেন্ট থিম চেক করা
-      const isDark =
-         localStorage.theme === "dark" ||
-         (!("theme" in localStorage) &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-      setIsDarkMode(isDark);
+      setMounted(true);
    }, []);
 
-   // 🔴 ২. বাটনে ক্লিক করলে থিম পরিবর্তন করার ফাংশন (আপনার দেওয়া লজিক)
-   const toggleTheme = () => {
-      if (isDarkMode) {
-         // লাইট মোডে যাচ্ছে
-         document.documentElement.classList.remove("dark");
-         localStorage.theme = "light";
-         setIsDarkMode(false);
-      } else {
-         // ডার্ক মোডে যাচ্ছে
-         document.documentElement.classList.add("dark");
-         localStorage.theme = "dark";
-         setIsDarkMode(true);
-      }
-   };
-
-   // ৩. ইমেইল নোটিফিকেশন হ্যান্ডলার
    const handleEmailToggle = () => {
       const newValue = !emailNotifs;
       setEmailNotifs(newValue);
@@ -376,7 +348,6 @@ export default function Settings({ user }) {
       });
    };
 
-   // ৪. একাউন্ট ডিলিট রিকোয়েস্ট হ্যান্ডলার
    const handleDeleteAccount = () => {
       const isConfirmed = window.confirm(
          "Are you absolutely sure you want to delete your account? This action cannot be undone and all your data will be lost."
@@ -398,7 +369,6 @@ export default function Settings({ user }) {
       }
    };
 
-   // টগল সুইচের জন্য রিইউজেবল কম্পোনেন্ট
    const ToggleSwitch = ({ enabled, onChange, isLoading }) => (
       <button
          type="button"
@@ -456,39 +426,6 @@ export default function Settings({ user }) {
          </div>
 
          <div className="space-y-8">
-            {/* --- Appearance Section --- */}
-            <div>
-               <h4 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 px-1">
-                  Appearance
-               </h4>
-               <div className="flex items-center justify-between p-5 bg-white/40 dark:bg-black/30 backdrop-blur-sm rounded-xl border border-white/50 dark:border-gray-600/50 shadow-sm transition-all hover:bg-white/60 dark:hover:bg-black/40">
-                  <div>
-                     <h4 className="font-semibold text-gray-900 dark:text-white">
-                        🌙 Dark Mode
-                     </h4>
-                     <p className="text-sm text-gray-600 dark:text-gray-400">
-                        Toggle the visual appearance of the system.
-                     </p>
-                  </div>
-
-                  {/* 🔴 ডার্ক মোড টগল বাটন */}
-                  <button
-                     onClick={toggleTheme}
-                     className={`relative inline-flex h-6 w-11 rounded-full transition-colors ${
-                        isDarkMode
-                           ? "bg-blue-600"
-                           : "bg-gray-300 dark:bg-gray-600"
-                     }`}
-                  >
-                     <span
-                        className={`inline-block h-5 w-5 transform rounded-full bg-white transition duration-200 mt-0.5 ${
-                           isDarkMode ? "translate-x-5" : "translate-x-0.5"
-                        }`}
-                     />
-                  </button>
-               </div>
-            </div>
-
             {/* --- Notifications Section --- */}
             <div>
                <h4 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 px-1">
