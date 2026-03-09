@@ -4,6 +4,7 @@ import { getSpecificUser } from "@/app/queries/user-qrs";
 import { auth } from "@/auth";
 import LeftCards from "@/components/subscribers/left-cards";
 import RightTabs from "@/components/subscribers/right-tabs";
+import ThemeHydrator from "@/components/subscribers/ThemeHydrator";
 
 export default async function Page() {
    const session = await auth();
@@ -107,19 +108,31 @@ export default async function Page() {
    }
 
    return (
-      <div
-         //  className="relative min-h-screen w-full flex items-center justify-center bg-linear-to-br from-indigo-300 via-purple-300 to-pink-300 dark:from-slate-900 dark:via-purple-950 dark:to-slate-900 p-4 sm:p-6 lg:p-8 font-sans transition-colors duration-200 overflow-y-auto"
-         className="relative w-full flex items-start justify-center p-4 sm:p-6 lg:p-8 pt-15 font-sans transition-colors duration-200 overflow-y-auto"
-      >
-         <div className="w-full max-w-6xl grid md:grid-cols-12 gap-6 lg:gap-8 my-auto">
-            <LeftCards user={JSONParseUser} />
-            <RightTabs
-               user={JSONParseUser}
-               posts={posts}
-               //  orders={ordersdim?.orders || []
-               orders={JSONParserOrders?.orders || []}
-            />
-         </div>
-      </div>
+      <>
+         {/* // 🔴 FIX 1: ThemeHydrator দিয়ে র্যাপ করা হয়েছে ডার্ক মোড সিঙ্ক করার জন্য */}
+         <ThemeHydrator>
+            {/* 🔴 FIX 2: items-center এর বদলে items-start দেওয়া হয়েছে যাতে কন্টেন্ট টপে থাকে */}
+            <div
+            // className="min-h-screen w-full flex items-start justify-center bg-linear-to-br from-indigo-300 via-purple-300 to-pink-300 dark:from-slate-900 dark:via-purple-950 dark:to-slate-900 pt-4 md:pt-8"
+            >
+               <div className="relative w-full flex items-start justify-center p-4 sm:p-6 lg:p-8 font-sans transition-colors duration-200">
+                  {/* 🔴 FIX 3: my-auto সরিয়ে দেওয়া হয়েছে, কারণ এটি কন্টেন্টকে জোর করে মাঝখানে নিয়ে আসছিল */}
+                  <div className="w-full max-w-7xl grid md:grid-cols-12 gap-6 lg:gap-8">
+                     <div className="md:col-span-4 lg:col-span-3">
+                        <LeftCards user={JSONParseUser} />
+                     </div>
+
+                     <div className="md:col-span-8 lg:col-span-9">
+                        <RightTabs
+                           user={JSONParseUser}
+                           posts={posts}
+                           orders={JSONParserOrders?.orders || []}
+                        />
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </ThemeHydrator>
+      </>
    );
 }
