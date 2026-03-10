@@ -6,9 +6,18 @@ export const PUBLIC_ROUTES = [
    "/register",
    //  "/accounts/awaiting-confirmation",
    "/login",
-   "/hire-me",
+   "/about-me", // Who I Am
+   "/accounts/change-or-reset-password",
    "/accounts/forgot-password",
-   "/accounts/reset-password",
+   "/accounts/OTP",
+   "/blogs",
+   "/blogs/[slug]",
+   "/hire-me",
+   "/pricing",
+   "/services",
+   "/services/[slug]",
+   "/teams",
+   "/works",
    "/api/auth/providers",
    "/api/auth/signin",
    "/api/auth/callback/credentials",
@@ -29,8 +38,7 @@ export const ADMIN_ROUTES = [
    //  "/workspaces/users",
    //  "/workspaces/users/[_id]",
    //  "/workspaces/orders",
-   //  "/workspaces/transactions",
-   "/workspaces/files&assets"
+   //  "/workspaces/transactions"
 ];
 export const EDITOR_ROUTES = [
    //  "/workspaces",
@@ -38,11 +46,11 @@ export const EDITOR_ROUTES = [
    "/workspaces/blogs",
    "/workspaces/posts",
    "/workspaces/posts/[slug]",
-   "/workspaces/charts"
+   "/workspaces/usage-stats"
 ];
 export const SUBSCRIBER_ROUTES = [
-   "/workspaces/subscribers",
-   "/workspaces/milestones"
+   "/workspaces/subscribers"
+   //  "/workspaces/milestones"
 ];
 export const VERIFIED_ROUTES = [
    //  "/accounts/awaiting-confirmation",

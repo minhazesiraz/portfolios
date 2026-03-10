@@ -315,6 +315,7 @@ import {
 } from "@/app/actions/subscribers/settings-acts";
 import ChangePasswordModal from "@/modals/ChangePassword";
 import { useEffect, useState, useTransition } from "react";
+import ThemeToggle from "../ThemeToggle";
 
 export default function Settings({ user }) {
    const [, startTransition] = useTransition();
@@ -426,6 +427,24 @@ export default function Settings({ user }) {
          </div>
 
          <div className="space-y-8">
+            {/* --- dark mode Section --- */}
+            <div>
+               <h4 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 px-1">
+                  Notifications
+               </h4>
+               <div className="flex items-center justify-between p-5 bg-white/40 dark:bg-black/30 backdrop-blur-sm rounded-xl border border-white/50 dark:border-gray-600/50 shadow-sm transition-all hover:bg-white/60 dark:hover:bg-black/40">
+                  <div className="pr-4">
+                     <h4 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                        📧 Email Alerts
+                     </h4>
+                     <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                        Receive important updates regarding your project status
+                        and invoices.
+                     </p>
+                  </div>
+                  <ThemeToggle />
+               </div>
+            </div>
             {/* --- Notifications Section --- */}
             <div>
                <h4 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 px-1">

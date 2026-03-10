@@ -114,7 +114,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
       // ANALYTICS (non-admin)
       {
          name: "Usage Stats",
-         href: "/workspaces/charts",
+         href: "/workspaces/usage-stats",
          idol: <FaRegChartBar />,
          roles: ["admin", "editor"]
       },

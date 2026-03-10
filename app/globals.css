@@ -38,16 +38,51 @@ body {
    /* font-family: "Inter", sans-serif; */
 }
 
-/* এটি শুধুমাত্র কন্টেন্ট এরিয়ার স্ক্রলবারকে সুন্দর করবে */
-.custom-scroll::-webkit-scrollbar {
-   width: 5px;
+/* 🔴 ১. নেটিভ সিস্টেম স্ক্রলবার সাপোর্ট (খুবই জরুরি) */
+html {
+   color-scheme: light;
 }
-.custom-scroll::-webkit-scrollbar-thumb {
-   background: #3b82f6; /* Blue color */
-   border-radius: 10px;
+html.dark {
+   color-scheme: dark;
 }
-.dark .custom-scroll::-webkit-scrollbar-thumb {
-   background: #1e40af;
+
+/* 🔴 ২. ফায়ারফক্স (Firefox) এর জন্য স্ক্রলবার */
+* {
+   scrollbar-width: thin; /* স্ক্রলবার চিকন করার জন্য */
+   scrollbar-color: #cbd5e1 transparent; /* লাইট মোড: থাম্ব কালার (slate-300) এবং ট্রান্সপারেন্ট ব্যাকগ্রাউন্ড */
+}
+
+.dark * {
+   scrollbar-color: #475569 transparent; /* ডার্ক মোড: থাম্ব কালার (slate-600) */
+}
+
+/* 🔴 ৩. ক্রোম, সাফারি, এজ (Chrome, Safari, Edge) এর জন্য স্ক্রলবার */
+::-webkit-scrollbar {
+   width: 8px; /* লম্বালম্বি স্ক্রলবারের চওড়া */
+   height: 8px; /* আড়াআড়ি স্ক্রলবারের উচ্চতা */
+}
+
+::-webkit-scrollbar-track {
+   background: transparent; /* স্ক্রলবারের পেছনের রাস্তা */
+}
+
+/* লাইট মোডে স্ক্রলবারের থাম্ব (যেটা ধরে টানে) */
+::-webkit-scrollbar-thumb {
+   background-color: #cbd5e1; /* slate-300 */
+   border-radius: 10px; /* মাথাগুলো গোল করার জন্য */
+}
+
+::-webkit-scrollbar-thumb:hover {
+   background-color: #94a3b8; /* হোভার করলে কালার একটু গাঢ় হবে (slate-400) */
+}
+
+/* ডার্ক মোডে স্ক্রলবারের থাম্ব */
+.dark ::-webkit-scrollbar-thumb {
+   background-color: #475569; /* slate-600 */
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+   background-color: #64748b; /* হোভার করলে কালার একটু লাইট হবে (slate-500) */
 }
 
 /* Light Mode

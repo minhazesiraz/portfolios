@@ -129,7 +129,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
       },
       {
          name: "Usage Stats",
-         href: "/workspaces/charts",
+         href: "/workspaces/usage-stats",
          idol: <FaRegChartBar />,
          roles: ["admin"]
       },
@@ -163,20 +163,20 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
          idol: <GrServicePlay />,
          children: [
             {
-               name: "Web Development",
-               href: "/services/#web-development",
-               idol: <FaUser />,
-               desc: "Lorem ipsum dolor sit amet."
-            },
-            {
-               name: "SEO Optimization",
-               href: "/services/#seo",
-               idol: <FaUser />,
-               desc: "Lorem ipsum dolor sit amet."
-            },
-            {
                name: "UI/UX Design",
-               href: "/services/#ui-ux",
+               href: "/services/ui-ux-design",
+               idol: <FaUser />,
+               desc: "Lorem ipsum dolor sit amet."
+            },
+            {
+               name: "Full-Stack Web Design",
+               href: "/services/full-stack-web-design",
+               idol: <FaUser />,
+               desc: "Lorem ipsum dolor sit amet."
+            },
+            {
+               name: "End-to-End Data Analytics",
+               href: "/services/end-to-end-data-analytics",
                idol: <FaUser />,
                desc: "Lorem ipsum dolor sit amet."
             }
@@ -434,7 +434,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                   <h3 className="px-3 text-xs font-semibold text-gray-500 tracking-wider mb-2 flex items-center gap-1">
                      Workplaces <FaArrowTurnUp />
                   </h3>
-                  {mainNavigationLinks.map((link, i) => (
+                  {/* {mainNavigationLinks.map((link, i) => (
                      <div key={i}>
                         <Link
                            href={link.href}
@@ -463,6 +463,89 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                                           : "text-gray-600 dark:text-gray-200"
                                     }`}
                                  >
+                                    {child.name}
+                                 </Link>
+                              ))}
+                           </div>
+                        )}
+                     </div>
+                  ))} */}
+                  {mainNavigationLinks.map((link, i) => (
+                     <div key={i}>
+                        {/* 🔴 কন্ডিশনাল রেন্ডারিং: সাব-মেনু থাকলে বাটন, না থাকলে রেগুলার লিংক */}
+                        {link.children ? (
+                           // সাব-মেনু থাকলে এটি শুধু টগল বাটন হিসেবে কাজ করবে
+                           <button
+                              onClick={() =>
+                                 setIsServiceMenuOpen(!isServiceMenuOpen)
+                              }
+                              className={`w-full flex items-center justify-between px-4 py-2 transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 my-1 ${
+                                 pathname.startsWith(link.href)
+                                    ? "bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-blue-400"
+                                    : "text-gray-600 dark:text-gray-200"
+                              }`}
+                           >
+                              <div className="flex items-center">
+                                 <span className="w-5 h-5 flex items-center justify-center">
+                                    {link.idol}
+                                 </span>
+                                 <span className="mx-4 font-medium">
+                                    {link.name}
+                                 </span>
+                              </div>
+
+                              {/* একটি ছোট্ট অ্যারো আইকন, যা মেনু ওপেন হলে ঘুরে যাবে */}
+                              <svg
+                                 className={`w-4 h-4 transition-transform duration-300 ${
+                                    isServiceMenuOpen ? "rotate-180" : ""
+                                 }`}
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor"
+                              >
+                                 <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M19 9l-7 7-7-7"
+                                 />
+                              </svg>
+                           </button>
+                        ) : (
+                           // সাব-মেনু না থাকলে স্বাভাবিক লিংক হিসেবে কাজ করবে
+                           <Link
+                              href={link.href}
+                              className={`flex items-center px-4 py-2 transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 my-1 ${
+                                 pathname === link.href
+                                    ? "bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-blue-400"
+                                    : "text-gray-600 dark:text-gray-200"
+                              }`}
+                           >
+                              <span className="w-5 h-5 flex items-center justify-center">
+                                 {link.idol}
+                              </span>
+                              <span className="mx-4 font-medium">
+                                 {link.name}
+                              </span>
+                           </Link>
+                        )}
+
+                        {/* 🔴 সাব-মেনু (ড্রপডাউন) রেন্ডার করা হচ্ছে */}
+                        {link.children && isServiceMenuOpen && (
+                           <div className="ml-9 mt-1 space-y-1 border-l-2 border-gray-200 dark:border-gray-700 pl-4 mb-2 animate-in slide-in-from-top-2 duration-200">
+                              {link.children.map((child, idx) => (
+                                 <Link
+                                    key={idx}
+                                    href={child.href}
+                                    className={`flex items-center px-4 py-2 text-sm transition-colors duration-300 transform rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 tracking-tighter ${
+                                       // এখানে hash (যেমন: #web-development) ম্যাচ করানো একটু ট্রিকি, তাই ইনক্লুডস ব্যবহার করা ভালো
+                                       pathname === child.href
+                                          ? "bg-gray-100 dark:bg-gray-800 text-blue-500 dark:text-blue-400"
+                                          : "text-gray-500 dark:text-gray-400"
+                                    }`}
+                                 >
+                                    {/* চাইল্ডের আইকন চাইলে দেখাতে পারেন */}
+                                    {/* <span className="w-4 h-4 mr-3 opacity-70">{child.idol}</span> */}
                                     {child.name}
                                  </Link>
                               ))}
