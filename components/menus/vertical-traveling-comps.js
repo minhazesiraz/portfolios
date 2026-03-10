@@ -28,7 +28,13 @@ import { TbShoppingCartMinus, TbTransactionEuro } from "react-icons/tb";
 // Assuming SearchComps is still a client component and imported correctly
 // import SearchComps from "@/components/blogs/search-comps"; // Uncomment if SearchComps is a file you have
 
-export default function VerticalTravelingComps({ avatar, logout, session }) {
+export default function VerticalTravelingComps({
+   desktopProfile,
+   mobileProfile,
+   avatar,
+   logout,
+   session
+}) {
    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
    const [isHeaderVisible, setIsHeaderVisible] = useState(true);
    const [isServiceMenuOpen, setIsServiceMenuOpen] = useState(false);
@@ -329,10 +335,9 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
          <aside className="fixed top-0 left-0 bottom-0 hidden md:flex flex-col w-72 px-4 overflow-y-auto bg-white/10 border-r rtl:border-r-0 rtl:border-l dark:bg-gray-900/10 backdrop-blur-xl dark:border-gray-700 pt-3 z-20">
             {" "}
             {/* Lower z-index than mobile header/menu */}
-            {session ? (
+            {/* {session ? (
                <div className="flex flex-col items-center -mx-2">
                   {" "}
-                  {/* Added margin bottom */}
                   <Image
                      className="object-cover w-24 h-24 mx-2 rounded-full"
                      src={
@@ -368,7 +373,8 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                      Please log in
                   </p>
                </div>
-            )}
+            )} */}
+            {desktopProfile}
             <div className="flex flex-col justify-between flex-1">
                <nav>
                   {session && (
@@ -597,7 +603,7 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
          >
             <div className="flex flex-col h-full">
                <nav className="-mx-3 space-y-3 flex-1 overflow-y-auto px-1">
-                  {session && (
+                  {/* {session && (
                      <>
                         <div className="flex items-center gap-4 my-3 mx-3">
                            <Image
@@ -625,7 +631,8 @@ export default function VerticalTravelingComps({ avatar, logout, session }) {
                         </div>
                         <hr className="border-gray-200 dark:border-gray-600 mx-1.5" />
                      </>
-                  )}
+                  )} */}
+                  {mobileProfile}
 
                   {mainNavigationLinks.map((link, i) => (
                      <div key={i}>

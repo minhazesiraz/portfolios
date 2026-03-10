@@ -2,93 +2,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { FaTerminal } from "react-icons/fa";
+import { FaLongArrowAltLeft, FaLongArrowAltRight } from "react-icons/fa";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
-import { MdOutlineAddTask } from "react-icons/md";
+import { MdOutlineAddTask, MdOutlineDeliveryDining } from "react-icons/md";
 
 export default function OrdersAndBilling({ orders }) {
-   // সর্টিং ট্র্যাক করার জন্য নতুন স্টেট ("defaults", "asc" বা "desc")
-   const [sortOrder, setSortOrder] = useState("defaults");
+   const [currentPage, setCurrentPage] = useState(1);
+   const ordersPerPage = 3;
 
-   // --- ডামি ডেটা (ব্যাকএন্ড থেকে আসবে) ---
-   const financialSummary = {
-      totalBilled: 1300.0,
-      totalPaid: 850.0,
-      totalDue: 450.0
-   };
-
-   const transactions = [
-      {
-         id: "TXN-987654",
-         date: "2026-02-15",
-         method: "Bank Transfer",
-         amount: "$850.00",
-         status: "Verified"
-      },
-      {
-         id: "TXN-123456",
-         date: "2026-02-24",
-         method: "bKash",
-         amount: "$450.00",
-         status: "Pending"
-      },
-      {
-         id: "TXN-112233",
-         date: "2026-02-10",
-         method: "Nagad",
-         amount: "$250.00",
-         status: "Verified"
-      }
-   ];
-
-   //  const orders = [
-   //     {
-   //        _id: "ORD-798234",
-   //        service: {
-   //           heading: "UI/UX Design",
-   //           shortDesc:
-   //              "Designing intuitive, engaging interfaces that prioritize user needs and aesthetics.",
-   //           picture: "https://i.ibb.co.com/Dg9HzCx7/ui-ux-design.jpg"
-   //        },
-   //        billing: { amount: "$450.00", date: "2026-02-24" },
-   //        status: "In Progress"
-   //     },
-   //     {
-   //        _id: "ORD-349857",
-   //        service: {
-   //           heading: "Web Development",
-   //           shortDesc:
-   //              "Building responsive, fast, and scalable web applications from scratch.",
-   //           picture:
-   //              "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=200&q=80",
-   //           liveLink: "https://www.minhazesiraz.com/",
-   //           filesLink: "https://drive.google.com/...",
-   //           hasReviewed: false
-   //        },
-   //        billing: { amount: "$850.00", date: "2026-01-15" },
-   //        status: "Completed"
-   //     }
-   //  ];
-
-   // --- সর্টিং লজিক (Amount এর উপর ভিত্তি করে) ---
-   const sortedTransactions = [...transactions].sort((a, b) => {
-      if (sortOrder === "defaults") return 0; // কোনো সর্ট না থাকলে অরিজিনাল সিরিয়াল
-
-      // "$850.00" থেকে ডলার সাইন রিমুভ করে নাম্বারে কনভার্ট করা
-      const valA = parseFloat(a.amount.replace(/[^0-9.-]+/g, ""));
-      const valB = parseFloat(b.amount.replace(/[^0-9.-]+/g, ""));
-
-      return sortOrder === "asc" ? valA - valB : valB - valA;
-   });
-
-   // সর্টিং টগল ফাংশন
-   const handleSortToggle = () => {
-      setSortOrder((prev) =>
-         prev === "defaults" ? "asc" : prev === "asc" ? "desc" : "defaults"
-      );
-   };
-
-   // হেল্পার ফাংশন
    const formatDate = (dateStr) =>
       new Date(dateStr).toLocaleDateString(undefined, {
          year: "numeric",
@@ -101,6 +22,8 @@ export default function OrdersAndBilling({ orders }) {
          return "bg-green-100/80 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800/50";
       if (status === "In Progress")
          return "bg-blue-100/80 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-400 dark:border-blue-800/50";
+      if (status === "Cancelled")
+         return "bg-red-100/80 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-400 dark:border-red-800/50";
       return "bg-amber-100/80 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800/50";
    };
 
@@ -114,6 +37,39 @@ export default function OrdersAndBilling({ orders }) {
       );
    }
 
+   // 🔴 NEW: কাস্টম স্ট্যাটাস সর্টিং লজিক (Priority Map)
+   const statusPriority = {
+      Pending: 1,
+      "In Progress": 2,
+      Completed: 3,
+      Cancelled: 4
+   };
+
+   // অর্ডারগুলোকে প্রায়োরিটি অনুযায়ী সাজানো হচ্ছে
+   const sortedOrders = [...orders].sort((a, b) => {
+      // যদি কোনো অজানা স্ট্যাটাস থাকে, তবে তাকে শেষে (99) পাঠাবে
+      const priorityA = statusPriority[a.status] || 99;
+      const priorityB = statusPriority[b.status] || 99;
+      return priorityA - priorityB;
+   });
+
+   // 🔴 FIX: এখন sortedOrders থেকে ডেটা নিয়ে প্যাগিনেশন করা হচ্ছে
+   const indexOfLastOrder = currentPage * ordersPerPage;
+   const indexOfFirstOrder = indexOfLastOrder - ordersPerPage;
+   const currentOrders = sortedOrders.slice(
+      indexOfFirstOrder,
+      indexOfLastOrder
+   );
+   const totalPages = Math.ceil(sortedOrders.length / ordersPerPage);
+
+   const handleNextPage = () => {
+      if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+   };
+
+   const handlePrevPage = () => {
+      if (currentPage > 1) setCurrentPage(currentPage - 1);
+   };
+
    return (
       <div className="animate-in fade-in duration-300 space-y-8 max-w-5xl">
          <div>
@@ -121,7 +77,7 @@ export default function OrdersAndBilling({ orders }) {
                Your Orders
             </h3>
             <div className="space-y-4">
-               {orders.map((order) => (
+               {currentOrders.map((order) => (
                   <div
                      key={order._id}
                      className="bg-white/40 dark:bg-black/30 backdrop-blur-sm rounded-md border border-white/50 dark:border-gray-600/50 p-4 shadow-sm flex flex-col md:flex-row gap-5 transition-all hover:bg-white/50 dark:hover:bg-black/40"
@@ -145,14 +101,13 @@ export default function OrdersAndBilling({ orders }) {
                                     {order.service.heading}
                                  </h4>
                                  <span className="hidden md:inline-block">
-                                    {/* 🔴 NEW: Review Logic (One review per order) */}
                                     {order.status === "Completed" &&
                                        !order.hasReviewed && (
                                           <button
                                              onClick={() =>
                                                 (window.location.href = `?tabs=reviews&orderId=${order._id}`)
                                              }
-                                             className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800/50 rounded-xs hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors shadow-sm"
+                                             className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800/50 rounded-md hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors shadow-sm"
                                           >
                                              <svg
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -174,7 +129,7 @@ export default function OrdersAndBilling({ orders }) {
 
                                     {order.status === "Completed" &&
                                        order.hasReviewed && (
-                                          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/50 rounded-xs cursor-not-allowed opacity-80 tracking-tight">
+                                          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/50 rounded-md cursor-not-allowed opacity-80 tracking-tight">
                                              <IoMdCheckmarkCircleOutline className="w-3.5 h-3.5" />
                                              Thanks for the Rating
                                           </span>
@@ -195,7 +150,6 @@ export default function OrdersAndBilling({ orders }) {
                         <div className="flex flex-wrap items-center justify-between gap-4 mt-3">
                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-gray-500 dark:text-gray-400">
                               <p>
-                                 {/* Order ID:{" "} */}
                                  <span className="text-gray-800 dark:text-gray-200">
                                     {order._id}
                                  </span>
@@ -209,9 +163,7 @@ export default function OrdersAndBilling({ orders }) {
                               </p>
                            </div>
 
-                           {/* 🔴 Dynamic Action Buttons Group */}
-                           <div className="grid grid-cols-2 lg:flex lg:flex-row justify-end w-full lg:w-auto border border-gray-300 dark:border-gray-700 rounded-xs overflow-hidden lg:divide-x divide-gray-300 dark:divide-gray-700">
-                              {/* 1. Support Tickets Button (Neutral Action) */}
+                           <div className="grid grid-cols-2 lg:flex lg:flex-row justify-end w-full lg:w-auto border border-gray-300 dark:border-gray-700 rounded-md overflow-hidden lg:divide-x divide-gray-300 dark:divide-gray-700">
                               <a
                                  href={`?tabs=tickets&ref=${order._id}`}
                                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
@@ -220,7 +172,6 @@ export default function OrdersAndBilling({ orders }) {
                                  Oops?
                               </a>
 
-                              {/* 2. Live Link Button (Primary Action - Soft Blue) */}
                               {order.service.liveLink && (
                                  <a
                                     href={order.service.liveLink}
@@ -228,12 +179,12 @@ export default function OrdersAndBilling({ orders }) {
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20 hover:bg-blue-100/60 dark:hover:bg-blue-900/40 transition-colors"
                                  >
-                                    <FaTerminal className="w-3.5 h-3.5" />
-                                    Try It
+                                    <MdOutlineDeliveryDining className="w-3.5 h-3.5" />
+                                    {/* Try It */}
+                                    Showcase
                                  </a>
                               )}
 
-                              {/* 3. Download Files Button (Success Action - Soft Emerald) */}
                               {order.status === "Completed" &&
                                  order.service.filesLink && (
                                     <a
@@ -260,7 +211,6 @@ export default function OrdersAndBilling({ orders }) {
                                     </a>
                                  )}
 
-                              {/* 4. Write Review Logic (Attention Action - Soft Amber) */}
                               {order.status === "Completed" &&
                                  !order.hasReviewed && (
                                     <button
@@ -287,7 +237,6 @@ export default function OrdersAndBilling({ orders }) {
                                     </button>
                                  )}
 
-                              {/* 5. Review Submitted (Disabled/Muted Action) */}
                               {order.status === "Completed" &&
                                  order.hasReviewed && (
                                     <span className="md:hidden inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-800/40 cursor-not-allowed tracking-tight">
@@ -304,34 +253,43 @@ export default function OrdersAndBilling({ orders }) {
                         {order.billing.total === order.billing.paid ? (
                            <div className="flex flex-row md:flex-col items-center justify-center text-left md:text-right">
                               <p className="text-md text-gray-500 dark:text-gray-400 font-medium pr-0.75">
-                                 Charges<span className="font-bold"> — </span>
+                                 Charges —
                               </p>
                               <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                                 €{order.billing.total.toFixed(2)}
+                                 <span className="font-extrabold">৳</span>
+                                 {order.billing.total
+                                    .toFixed(0)
+                                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                               </p>
                            </div>
                         ) : (
                            <div className="flex flex-row items-center justify-center text-left md:text-right">
                               <p className="text-md text-gray-500 dark:text-gray-400 font-medium pr-0.75">
-                                 Charges<span className="font-bold">:</span>
+                                 Charges —{" "}
                               </p>
                               <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                                 €{order.billing.total.toFixed(2)}
+                                 <span className="font-extrabold">৳</span>
+                                 {order.billing.total
+                                    .toFixed(0)
+                                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                               </p>
                            </div>
                         )}
                         {order.billing.total !== order.billing.paid && (
                            <div className="flex flex-row items-center justify-center text-left md:text-right">
                               <span className="text-md text-gray-500 dark:text-gray-400 font-medium pr-0.75">
-                                 Due<span className="font-bold">:</span>
+                                 Due —{" "}
                               </span>
                               <span className="text-lg font-bold text-red-600 dark:text-red-400">
-                                 €{order.billing.due.toFixed(2)}
+                                 <span className="font-extrabold">৳</span>
+                                 {order.billing.due
+                                    .toFixed(0)
+                                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                               </span>
                            </div>
                         )}
                         <span
-                           className={`hidden md:inline-block mt-3 px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-xs border ${getStatusStyles(order.status)}`}
+                           className={`hidden md:inline-block mt-3 px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md border ${getStatusStyles(order.status)}`}
                         >
                            {order.status}
                         </span>
@@ -339,6 +297,38 @@ export default function OrdersAndBilling({ orders }) {
                   </div>
                ))}
             </div>
+
+            {/* Pagination Buttons */}
+            {totalPages > 1 && (
+               <div className="flex items-center justify-between pt-4 mt-6 border-t border-gray-200 dark:border-gray-700">
+                  <span className="text-sm text-gray-500 dark:text-gray-400">
+                     Page{" "}
+                     <span className="font-medium text-gray-900 dark:text-white">
+                        {currentPage}
+                     </span>{" "}
+                     of{" "}
+                     <span className="font-medium text-gray-900 dark:text-white">
+                        {totalPages}
+                     </span>
+                  </span>
+                  <div className="flex flex-row gap-2">
+                     <button
+                        onClick={handlePrevPage}
+                        disabled={currentPage === 1}
+                        className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 transition-colors cursor-pointer flex items-center justify-center gap-1"
+                     >
+                        <FaLongArrowAltLeft /> Previous
+                     </button>
+                     <button
+                        onClick={handleNextPage}
+                        disabled={currentPage === totalPages}
+                        className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 transition-colors cursor-pointer flex items-center justify-center gap-1"
+                     >
+                        Next <FaLongArrowAltRight />
+                     </button>
+                  </div>
+               </div>
+            )}
          </div>
       </div>
    );

@@ -2,6 +2,7 @@
 import { auth } from "@/auth";
 import AvatarComps from "@/components/menus/avatar-comps";
 import LogoutComps from "@/components/menus/logout-comps";
+import SidebarProfile from "@/components/menus/SidebarProfile";
 import VerticalTravelingComps from "@/components/menus/vertical-traveling-comps";
 
 export default async function PrincipalLayout({ children }) {
@@ -41,6 +42,8 @@ export default async function PrincipalLayout({ children }) {
                   logout={logout}
                   avatar={avatar}
                   session={session}
+                  desktopProfile={<SidebarProfile variant="desktop" />}
+                  mobileProfile={<SidebarProfile variant="mobile" />}
                />
                {children}
             </div>

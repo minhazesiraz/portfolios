@@ -1,6 +1,9 @@
 "use client";
 
-import { updateUserAvatar } from "@/app/actions/administrator/user-acts";
+import {
+   updateUserAvatar,
+   uploadImageToImgBB
+} from "@/app/actions/administrator/user-acts";
 // import { updateUserAvatar } from "@/actions/userActions"; // Adjust import path
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -33,16 +36,14 @@ export default function ChangeAvatars({
       }
    };
 
+   // 🔴 FIX: আপডেটেড ফাংশন
    const handleSaveAvatar = async () => {
-      // 1. Check for missing data and alert the user
       if (!fileToUpload) {
          alert("Please select an image first.");
          return;
       }
       if (!userId) {
-         alert(
-            "User ID is missing! Make sure the parent component is passing userId={user._id}"
-         );
+         alert("User ID is missing!");
          return;
       }
 
@@ -52,26 +53,12 @@ export default function ChangeAvatars({
          const formData = new FormData();
          formData.append("image", fileToUpload);
 
-         const IMGBB_API_KEY = "b4be52e3484e4c7ce2d5b349647b4c69";
+         // ১. Server Action এর মাধ্যমে ImgBB তে ছবি আপলোড (Ad-blocker ফিক্স)
+         const uploadRes = await uploadImageToImgBB(formData);
 
-         // 2. FIXED: Removed the extra quotes around the API key
-         const imgbbRes = await fetch(
-            `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
-            {
-               method: "POST",
-               body: formData
-            }
-         );
-
-         const imgbbData = await imgbbRes.json();
-
-         if (imgbbData.success) {
-            const newAvatarUrl = imgbbData.data.url;
-            // console.log("ImgBB upload successful! Image URL:", newAvatarUrl);
-
-            // 3. Update MongoDB with the new avatar URL
-
-            const dbUpdate = await updateUserAvatar(userId, newAvatarUrl);
+         if (uploadRes.success) {
+            // ২. আপলোড সফল হলে MongoDB তে URL সেভ করা
+            const dbUpdate = await updateUserAvatar(userId, uploadRes.url);
 
             if (dbUpdate.success) {
                setSelectedImage(null);
@@ -82,8 +69,7 @@ export default function ChangeAvatars({
                alert("Failed to update database.");
             }
          } else {
-            console.error("ImgBB Error:", imgbbData);
-            alert("Image upload to ImgBB failed. Check console for details.");
+            alert("Image upload to ImgBB failed.");
          }
       } catch (error) {
          console.error("Error saving avatar:", error);
@@ -92,6 +78,66 @@ export default function ChangeAvatars({
          setIsUploading(false);
       }
    };
+
+   //  const handleSaveAvatar = async () => {
+   //     // 1. Check for missing data and alert the user
+   //     if (!fileToUpload) {
+   //        alert("Please select an image first.");
+   //        return;
+   //     }
+   //     if (!userId) {
+   //        alert(
+   //           "User ID is missing! Make sure the parent component is passing userId={user._id}"
+   //        );
+   //        return;
+   //     }
+
+   //     setIsUploading(true);
+
+   //     try {
+   //        const formData = new FormData();
+   //        formData.append("image", fileToUpload);
+
+   //        const IMGBB_API_KEY = "b4be52e3484e4c7ce2d5b349647b4c69";
+
+   //        // 2. FIXED: Removed the extra quotes around the API key
+   //        const imgbbRes = await fetch(
+   //           `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
+   //           {
+   //              method: "POST",
+   //              body: formData
+   //           }
+   //        );
+
+   //        const imgbbData = await imgbbRes.json();
+
+   //        if (imgbbData.success) {
+   //           const newAvatarUrl = imgbbData.data.url;
+   //           // console.log("ImgBB upload successful! Image URL:", newAvatarUrl);
+
+   //           // 3. Update MongoDB with the new avatar URL
+
+   //           const dbUpdate = await updateUserAvatar(userId, newAvatarUrl);
+
+   //           if (dbUpdate.success) {
+   //              setSelectedImage(null);
+   //              setFileToUpload(null);
+   //              setIsOpen(false);
+   //              router.refresh();
+   //           } else {
+   //              alert("Failed to update database.");
+   //           }
+   //        } else {
+   //           console.error("ImgBB Error:", imgbbData);
+   //           alert("Image upload to ImgBB failed. Check console for details.");
+   //        }
+   //     } catch (error) {
+   //        console.error("Error saving avatar:", error);
+   //        alert("Something went wrong during the upload process.");
+   //     } finally {
+   //        setIsUploading(false);
+   //     }
+   //  };
 
    //  const handleSaveAvatar = async () => {
    //     if (!fileToUpload || !userId) return;
