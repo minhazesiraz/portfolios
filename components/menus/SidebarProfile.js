@@ -72,7 +72,8 @@ export default async function SidebarProfile({ variant = "desktop" }) {
                   alt="Avatar"
                   width={40}
                   height={40}
-                  className="rounded-full ring-2 ring-offset-2 ring-blue-300 dark:ring-blue-600 object-cover"
+                  // className="rounded-full ring-2 ring-offset-2 ring-blue-300 dark:ring-blue-600 object-cover"
+                  className="object-cover rounded-full"
                />
                <div>
                   <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate max-w-full">

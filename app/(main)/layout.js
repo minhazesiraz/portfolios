@@ -4,6 +4,7 @@ import LiveChat from "@/components/LiveChat";
 import AvatarComps from "@/components/menus/avatar-comps";
 import HorizontalTravelingComps from "@/components/menus/horizontal-traveling-comps";
 import LogoutComps from "@/components/menus/logout-comps";
+import SidebarProfile from "@/components/menus/SidebarProfile";
 
 export default async function PrincipalLayout({ children }) {
    const logout = await LogoutComps();
@@ -16,6 +17,7 @@ export default async function PrincipalLayout({ children }) {
             logout={logout}
             avatar={avatar}
             session={session}
+            mobileProfile={<SidebarProfile variant="mobile" />}
          />
          <main className="container mx-auto">{children}</main>
          <LiveChat />

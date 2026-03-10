@@ -5,16 +5,21 @@ import {
    submitPaymentProof
 } from "@/app/actions/subscribers/billing-acts"; // 🔴 সঠিক পাথ দিন
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 
 // 🔴 FIX: user প্রপস যুক্ত করা হয়েছে
 export default function BillingTabs({ orders, user }) {
    const router = useRouter();
    const [isPending, startTransition] = useTransition();
    const [isModalOpen, setIsModalOpen] = useState(false);
-   const [selectedOrderTransactions, setSelectedOrderTransactions] = useState(
-      []
-   );
+   const [selectedOrderTransactions, setSelectedOrderTransactions] =
+      useState(null);
+   const [mounted, setMounted] = useState(false);
+
+   useEffect(() => {
+      setMounted(true);
+   }, []);
 
    // --- ১. ডায়নামিক সামারি ক্যালকুলেশন ---
    const summary = {
@@ -754,46 +759,150 @@ export default function BillingTabs({ orders, user }) {
             </form>
          </div>
 
-         {isModalOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-               <div className="bg-white dark:bg-gray-900 w-full max-w-2xl rounded-xl shadow-2xl p-5">
-                  <div className="flex justify-between items-center mb-4 border-b pb-2">
-                     <h3 className="text-lg font-bold">💳 Payment History</h3>
-                     <button onClick={() => setIsModalOpen(false)}>✖</button>
-                  </div>
-
-                  <div className="max-h-[60vh] overflow-y-auto space-y-3">
-                     {selectedOrderTransactions.map((trx, idx) => (
-                        <div
-                           key={idx}
-                           className="flex justify-between border p-3 rounded-md"
+         {mounted &&
+            selectedOrderTransactions &&
+            createPortal(
+               <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+                  <div className="bg-white dark:bg-gray-900 w-full max-w-2xl rounded-xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-in zoom-in-95 duration-200">
+                     {/* --- Header --- */}
+                     <div className="flex justify-between items-center p-5 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/50">
+                        <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                           💳 Payment History
+                        </h3>
+                        <button
+                           //  onClick={() => setIsModalOpen(false)} // অথবা setSelectedOrderTransactions(null) যদি স্টেট সেটা হয়
+                           onClick={() => setSelectedOrderTransactions(null)}
+                           className="text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
                         >
-                           <div>
-                              <p className="font-bold">{trx.transactionId}</p>
-                              <p className="text-xs text-gray-500">
-                                 {new Date(trx.date).toLocaleString()} •{" "}
-                                 {trx.method}
+                           <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              strokeWidth={2.5}
+                              stroke="currentColor"
+                              className="w-5 h-5"
+                           >
+                              <path
+                                 strokeLinecap="round"
+                                 strokeLinejoin="round"
+                                 d="M6 18L18 6M6 6l12 12"
+                              />
+                           </svg>
+                        </button>
+                     </div>
+
+                     {/* --- Body (Transaction List) --- */}
+                     <div className="p-6 max-h-[65vh] overflow-y-auto space-y-4">
+                        {selectedOrderTransactions.length > 0 ? (
+                           selectedOrderTransactions.map((trx, idx) => {
+                              // স্ট্যাটাসের জন্য ডাইনামিক কালার লজিক
+                              let statusClass =
+                                 "bg-gray-100 text-gray-700 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700";
+                              if (
+                                 trx.status === "Verified" ||
+                                 trx.status === "Completed" ||
+                                 trx.status === "Approved"
+                              ) {
+                                 statusClass =
+                                    "bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800/50";
+                              } else if (
+                                 trx.status === "Pending" ||
+                                 trx.status === "In Progress"
+                              ) {
+                                 statusClass =
+                                    "bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800/50";
+                              } else if (
+                                 trx.status === "Rejected" ||
+                                 trx.status === "Failed" ||
+                                 trx.status === "Cancelled"
+                              ) {
+                                 statusClass =
+                                    "bg-red-100 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-400 dark:border-red-800/50";
+                              }
+
+                              return (
+                                 <div
+                                    key={idx}
+                                    className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/30 p-4 rounded-lg hover:shadow-sm transition-shadow"
+                                 >
+                                    {/* Left Side: ID & Info */}
+                                    <div>
+                                       <p className="font-mono text-sm font-bold text-blue-600 dark:text-blue-400">
+                                          {trx.transactionId}
+                                       </p>
+                                       <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">
+                                          {new Date(trx.date).toLocaleString(
+                                             "en-US",
+                                             {
+                                                year: "numeric",
+                                                month: "short",
+                                                day: "numeric",
+                                                hour: "2-digit",
+                                                minute: "2-digit"
+                                             }
+                                          )}{" "}
+                                          <span className="mx-1">•</span>
+                                          <span className="font-semibold text-gray-700 dark:text-gray-300">
+                                             {trx.method}
+                                          </span>
+                                       </p>
+
+                                       {/* যদি রিজেক্ট হয় এবং নোট থাকে */}
+                                       {trx.status === "Rejected" &&
+                                          trx.note && (
+                                             <div className="mt-2 p-2.5 bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/30 rounded text-xs text-red-600 dark:text-red-400">
+                                                <span className="font-bold">
+                                                   Reason:
+                                                </span>{" "}
+                                                {trx.note}
+                                             </div>
+                                          )}
+                                    </div>
+
+                                    {/* Right Side: Amount & Status */}
+                                    <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 border-gray-200 dark:border-gray-700 pt-3 sm:pt-0">
+                                       <p className="text-lg font-extrabold text-gray-900 dark:text-white">
+                                          €{trx.amount.toFixed(2)}
+                                       </p>
+                                       <span
+                                          className={`mt-1.5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded border ${statusClass}`}
+                                       >
+                                          {trx.status}
+                                       </span>
+                                    </div>
+                                 </div>
+                              );
+                           })
+                        ) : (
+                           // Empty State
+                           <div className="py-10 text-center">
+                              <span className="text-4xl block mb-3 opacity-50">
+                                 🧾
+                              </span>
+                              <h4 className="text-gray-700 dark:text-gray-300 font-medium">
+                                 No transactions found
+                              </h4>
+                              <p className="text-xs text-gray-500 mt-1">
+                                 Payments made for this order will appear here.
                               </p>
-                              {/* যদি রিজেক্ট হয় এবং নোট থাকে */}
-                              {trx.status === "Rejected" && trx.note && (
-                                 <p className="text-xs text-red-500 mt-1">
-                                    Reason: {trx.note}
-                                 </p>
-                              )}
                            </div>
-                           <div className="text-right">
-                              <p className="font-bold">
-                                 ${trx.amount.toFixed(2)}
-                              </p>
-                              {/* আপনার getStatusStyles ফাংশন দিয়ে কালার করতে পারেন */}
-                              <span className="text-xs">{trx.status}</span>
-                           </div>
-                        </div>
-                     ))}
+                        )}
+                     </div>
+
+                     {/* --- Footer --- */}
+                     <div className="p-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/50 flex justify-end">
+                        <button
+                           //  onClick={() => setIsModalOpen(false)} // অথবা setSelectedOrderTransactions(null)
+                           onClick={() => setSelectedOrderTransactions(null)}
+                           className="px-6 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-md text-sm font-semibold transition-colors cursor-pointer"
+                        >
+                           Close History
+                        </button>
+                     </div>
                   </div>
-               </div>
-            </div>
-         )}
+               </div>,
+               document.body
+            )}
       </div>
    );
 }

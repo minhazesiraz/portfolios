@@ -26,7 +26,12 @@ import { SiAutocannon, SiManageiq, SiWorkplace } from "react-icons/si";
 import { TbShoppingCartMinus } from "react-icons/tb";
 // import SearchComps from "../blogs/search-comps";
 
-export default function HorizontalTravelingComps({ avatar, logout, session }) {
+export default function HorizontalTravelingComps({
+   mobileProfile,
+   avatar,
+   logout,
+   session
+}) {
    const [isOpen, setIsOpen] = useState(false);
    const [visible, setVisible] = useState(true);
    const [serviceOpen, setServiceOpen] = useState(false);
@@ -458,7 +463,7 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                {/* overflow-y-auto */}
                <nav className="-mx-3 space-y-3 overflow-hidden flex-1 px-1">
                   <div className="space-y-3">
-                     {session && (
+                     {/* {session && (
                         <>
                            <div className="flex items-center gap-4 my-3 mx-3">
                               <Image
@@ -488,7 +493,8 @@ export default function HorizontalTravelingComps({ avatar, logout, session }) {
                            </div>
                            <hr className="border-gray-200 dark:border-gray-600 mx-1.5" />
                         </>
-                     )}
+                     )} */}
+                     {mobileProfile}
                      {horizontalLinks.map(({ name, href, idol }, i) => {
                         if (name === "Schedule a Meeting") {
                            return (

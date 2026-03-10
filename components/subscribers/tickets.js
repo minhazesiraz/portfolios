@@ -3,16 +3,25 @@
 import { createSupportTicket } from "@/app/actions/subscribers/ticket-acts";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 
 export default function Tickets({ user, orders }) {
    const router = useRouter();
    const [isPending, startTransition] = useTransition();
    const [selectedOrderId, setSelectedOrderId] = useState("");
-
    const [selectedTicket, setSelectedTicket] = useState(null);
+   const [mounted, setMounted] = useState(false);
+
+   // 🔴 NEW: Search এবং Sort এর জন্য নতুন স্টেট
+   const [searchQuery, setSearchQuery] = useState("");
+   const [sortOrder, setSortOrder] = useState("desc"); // 'desc' = Newest First, 'asc' = Oldest First
+
+   useEffect(() => {
+      setMounted(true);
+   }, []);
 
    // --- ১. ডাটাবেস থেকে সব অর্ডারের টিকেটগুলো বের করে আনা ---
-   const allTickets =
+   const rawTickets =
       orders?.reduce((acc, order) => {
          if (order.tickets && order.tickets.length > 0) {
             const orderTickets = order.tickets.map((t) => ({
@@ -26,10 +35,26 @@ export default function Tickets({ user, orders }) {
          return acc;
       }, []) || [];
 
-   // নতুন টিকেটগুলো উপরে দেখানোর জন্য সর্টিং
-   allTickets.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+   // 🔴 NEW: ২. সার্চ এবং সর্ট লজিক (প্যাগিনেশনের আগে করতে হবে)
+   const filteredAndSortedTickets = rawTickets
+      .filter((tkt) => {
+         // সার্চ কোয়েরি ম্যাচ করানো (Ticket ID, Subject, Order Ref বা Status দিয়ে)
+         const query = searchQuery.toLowerCase();
+         return (
+            tkt.subject?.toLowerCase().includes(query) ||
+            tkt.ticketId?.toLowerCase().includes(query) ||
+            tkt.orderRef?.toLowerCase().includes(query) ||
+            tkt.status?.toLowerCase().includes(query)
+         );
+      })
+      .sort((a, b) => {
+         // ডেট অনুযায়ী সর্টিং
+         const dateA = new Date(a.createdAt).getTime();
+         const dateB = new Date(b.createdAt).getTime();
+         return sortOrder === "desc" ? dateB - dateA : dateA - dateB;
+      });
 
-   // ২. পেজ লোড হলে URL থেকে orderId ধরা
+   // পেজ লোড হলে URL থেকে orderId ধরা
    useEffect(() => {
       const params = new URLSearchParams(window.location.search);
       const urlOrderId = params.get("orderId");
@@ -38,7 +63,7 @@ export default function Tickets({ user, orders }) {
       }
    }, []);
 
-   // ৩. রিয়েল টিকেট সাবমিট হ্যান্ডলার
+   // রিয়েল টিকেট সাবমিট হ্যান্ডলার
    const handleSubmitTicket = (e) => {
       e.preventDefault();
       const formData = new FormData(e.target);
@@ -67,6 +92,33 @@ export default function Tickets({ user, orders }) {
             alert("❌ " + res.error);
          }
       });
+   };
+
+   // 🔴 FIX: প্যাগিনেশন এখন filteredAndSortedTickets এর উপর ভিত্তি করে কাজ করবে
+   const [currentPage, setCurrentPage] = useState(1);
+   const ticketsPerPage = 5;
+
+   // সার্চ করলে যেন প্যাগিনেশন প্রথম পেজে চলে আসে
+   useEffect(() => {
+      setCurrentPage(1);
+   }, [searchQuery, sortOrder]);
+
+   const indexOfLastTicket = currentPage * ticketsPerPage;
+   const indexOfFirstTicket = indexOfLastTicket - ticketsPerPage;
+   const currentTickets = filteredAndSortedTickets.slice(
+      indexOfFirstTicket,
+      indexOfLastTicket
+   );
+   const totalPages = Math.ceil(
+      filteredAndSortedTickets.length / ticketsPerPage
+   );
+
+   const handleNextPage = () => {
+      if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+   };
+
+   const handlePrevPage = () => {
+      if (currentPage > 1) setCurrentPage(currentPage - 1);
    };
 
    // স্ট্যাটাস অনুযায়ী ব্যাজের রঙ
@@ -208,12 +260,54 @@ export default function Tickets({ user, orders }) {
 
             {/* --- Right Column: Ticket History Table --- */}
             <div className="lg:col-span-7">
-               <div className="w-full rounded-md border border-white/50 dark:border-gray-600/50 shadow-sm bg-white/40 dark:bg-black/30 backdrop-blur-sm overflow-hidden">
-                  {/* 🔴 NEW: Scrollable Container (max-h-[600px] + custom-scrollbar) */}
-                  <div className="max-h-[600px] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-300 dark:[&::-webkit-scrollbar-thumb]:bg-gray-600 [&::-webkit-scrollbar-thumb]:rounded-full">
+               <div className="w-full rounded-md border border-white/50 dark:border-gray-600/50 shadow-sm bg-white/40 dark:bg-black/30 backdrop-blur-sm overflow-hidden flex flex-col justify-between h-full">
+                  <div className="w-full flex flex-col h-full">
+                     {/* 🔴 NEW: Search & Sort Header */}
+                     <div className="p-4 border-b border-white/40 dark:border-gray-700/50 flex flex-col sm:flex-row justify-between items-center gap-3 bg-white/30 dark:bg-black/20">
+                        {/* Search Box */}
+                        <div className="relative w-full sm:w-auto flex-1 max-w-sm">
+                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                              <svg
+                                 className="w-4 h-4 text-gray-500 dark:text-gray-400"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 viewBox="0 0 24 24"
+                              >
+                                 <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                                 ></path>
+                              </svg>
+                           </div>
+                           <input
+                              type="text"
+                              placeholder="Search tickets..."
+                              value={searchQuery}
+                              onChange={(e) => setSearchQuery(e.target.value)}
+                              className="w-full pl-10 pr-4 py-2 bg-white/60 dark:bg-gray-800/60 border border-gray-300 dark:border-gray-600 rounded-md text-sm outline-none focus:ring-2 focus:ring-blue-500 dark:text-white placeholder-gray-500 transition-all"
+                           />
+                        </div>
+
+                        {/* Sort Dropdown */}
+                        <div className="w-full sm:w-auto flex items-center gap-2">
+                           <label className="text-xs font-semibold text-gray-600 dark:text-gray-400 whitespace-nowrap">
+                              Sort By:
+                           </label>
+                           <select
+                              value={sortOrder}
+                              onChange={(e) => setSortOrder(e.target.value)}
+                              className="px-3 py-2 bg-white/60 dark:bg-gray-800/60 border border-gray-300 dark:border-gray-600 rounded-md text-sm outline-none focus:ring-2 focus:ring-blue-500 dark:text-white cursor-pointer"
+                           >
+                              <option value="desc">Newest First</option>
+                              <option value="asc">Oldest First</option>
+                           </select>
+                        </div>
+                     </div>
+
                      <table className="w-full text-sm text-left border-collapse relative">
-                        {/* 🔴 NEW: Sticky Header */}
-                        <thead className="hidden sm:table-header-group bg-gray-50/95 dark:bg-gray-800/95 backdrop-blur-sm text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10 shadow-sm">
+                        <thead className="hidden sm:table-header-group bg-gray-50/95 dark:bg-gray-800/95 backdrop-blur-sm text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
                            <tr>
                               <th className="px-5 py-4 font-semibold">
                                  Ticket Details
@@ -227,9 +321,8 @@ export default function Tickets({ user, orders }) {
                            </tr>
                         </thead>
                         <tbody className="block sm:table-row-group">
-                           {allTickets.length > 0 ? (
-                              allTickets.map((tkt) => {
-                                 // 🔴 NEW: Highlight logic for High/Urgent
+                           {currentTickets.length > 0 ? (
+                              currentTickets.map((tkt) => {
                                  const isUrgent =
                                     tkt.priority === "High" ||
                                     tkt.priority === "Urgent";
@@ -335,116 +428,151 @@ export default function Tickets({ user, orders }) {
                                     <span className="text-3xl block mb-2 opacity-50">
                                        📭
                                     </span>
-                                    You don&apos;t have any support tickets yet.
+                                    {searchQuery
+                                       ? "No tickets matched your search."
+                                       : "You don't have any support tickets yet."}
                                  </td>
                               </tr>
                            )}
                         </tbody>
                      </table>
                   </div>
+
+                  {/* Pagination Buttons */}
+                  {totalPages > 1 && (
+                     <div className="flex items-center justify-between px-5 py-4 border-t border-white/40 dark:border-gray-700/50 bg-white/20 dark:bg-black/10 mt-auto">
+                        <button
+                           onClick={handlePrevPage}
+                           disabled={currentPage === 1}
+                           className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+                        >
+                           Previous
+                        </button>
+                        <span className="text-sm text-gray-500 dark:text-gray-400">
+                           Page{" "}
+                           <span className="font-medium text-gray-900 dark:text-white">
+                              {currentPage}
+                           </span>{" "}
+                           of{" "}
+                           <span className="font-medium text-gray-900 dark:text-white">
+                              {totalPages}
+                           </span>
+                        </span>
+                        <button
+                           onClick={handleNextPage}
+                           disabled={currentPage === totalPages}
+                           className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+                        >
+                           Next
+                        </button>
+                     </div>
+                  )}
                </div>
             </div>
          </div>
 
          {/* Ticket Details Modal */}
-         {selectedTicket && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-               <div className="bg-white dark:bg-gray-900 w-full max-w-lg rounded-xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-in zoom-in-95 duration-200">
-                  <div className="flex justify-between items-center p-5 border-b border-gray-100 dark:border-gray-800">
-                     <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                        🎫 Ticket Information
-                     </h3>
-                     <button
-                        onClick={() => setSelectedTicket(null)}
-                        className="text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
-                     >
-                        <svg
-                           xmlns="http://www.w3.org/2000/svg"
-                           fill="none"
-                           viewBox="0 0 24 24"
-                           strokeWidth={2}
-                           stroke="currentColor"
-                           className="w-6 h-6"
+         {mounted &&
+            selectedTicket &&
+            createPortal(
+               <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+                  <div className="bg-white dark:bg-gray-900 w-full max-w-lg rounded-xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-in zoom-in-95 duration-200">
+                     <div className="flex justify-between items-center p-5 border-b border-gray-100 dark:border-gray-800">
+                        <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                           🎫 Ticket Information
+                        </h3>
+                        <button
+                           onClick={() => setSelectedTicket(null)}
+                           className="text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
                         >
-                           <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M6 18L18 6M6 6l12 12"
-                           />
-                        </svg>
-                     </button>
-                  </div>
-
-                  <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
-                     <div>
-                        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-                           Subject
-                        </p>
-                        <p className="text-lg font-bold text-gray-900 dark:text-white">
-                           {selectedTicket.subject}
-                        </p>
-                     </div>
-
-                     <div className="grid grid-cols-2 gap-4 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg border border-gray-100 dark:border-gray-700">
-                        <div>
-                           <p className="text-xs text-gray-500 mb-1">
-                              Ticket ID
-                           </p>
-                           <p className="font-mono text-sm font-bold text-blue-600 dark:text-blue-400">
-                              {selectedTicket.ticketId}
-                           </p>
-                        </div>
-                        <div>
-                           <p className="text-xs text-gray-500 mb-1">
-                              Order Ref
-                           </p>
-                           <p className="font-mono text-sm font-semibold">
-                              {selectedTicket.orderRef}
-                           </p>
-                        </div>
-                        <div>
-                           <p className="text-xs text-gray-500 mb-1">
-                              Current Status
-                           </p>
-                           <span
-                              className={`inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded border ${getStatusStyles(selectedTicket.status)}`}
+                           <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              strokeWidth={2}
+                              stroke="currentColor"
+                              className="w-6 h-6"
                            >
-                              {selectedTicket.status}
-                           </span>
-                        </div>
+                              <path
+                                 strokeLinecap="round"
+                                 strokeLinejoin="round"
+                                 d="M6 18L18 6M6 6l12 12"
+                              />
+                           </svg>
+                        </button>
+                     </div>
+
+                     <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
                         <div>
-                           <p className="text-xs text-gray-500 mb-1">
-                              Priority
+                           <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+                              Subject
                            </p>
-                           <p className="text-sm font-medium flex items-center">
-                              {getPriorityIcon(selectedTicket.priority)}{" "}
-                              {selectedTicket.priority}
+                           <p className="text-lg font-bold text-gray-900 dark:text-white">
+                              {selectedTicket.subject}
                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-lg border border-gray-100 dark:border-gray-700">
+                           <div>
+                              <p className="text-xs text-gray-500 mb-1">
+                                 Ticket ID
+                              </p>
+                              <p className="font-mono text-sm font-bold text-blue-600 dark:text-blue-400">
+                                 {selectedTicket.ticketId}
+                              </p>
+                           </div>
+                           <div>
+                              <p className="text-xs text-gray-500 mb-1">
+                                 Order Ref
+                              </p>
+                              <p className="font-mono text-sm font-semibold">
+                                 {selectedTicket.orderRef}
+                              </p>
+                           </div>
+                           <div>
+                              <p className="text-xs text-gray-500 mb-1">
+                                 Current Status
+                              </p>
+                              <span
+                                 className={`inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded border ${getStatusStyles(selectedTicket.status)}`}
+                              >
+                                 {selectedTicket.status}
+                              </span>
+                           </div>
+                           <div>
+                              <p className="text-xs text-gray-500 mb-1">
+                                 Priority
+                              </p>
+                              <p className="text-sm font-medium flex items-center">
+                                 {getPriorityIcon(selectedTicket.priority)}{" "}
+                                 {selectedTicket.priority}
+                              </p>
+                           </div>
+                        </div>
+
+                        <div>
+                           <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                              Description
+                           </p>
+                           <div className="p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-100 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
+                              {selectedTicket.description ||
+                                 "No description provided."}
+                           </div>
                         </div>
                      </div>
 
-                     <div>
-                        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
-                           Description
-                        </p>
-                        <div className="p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-100 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
-                           {selectedTicket.description ||
-                              "No description provided."}
-                        </div>
+                     <div className="p-4 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-100 dark:border-gray-800 flex justify-end">
+                        <button
+                           onClick={() => setSelectedTicket(null)}
+                           className="px-6 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-md text-sm font-semibold transition-colors cursor-pointer"
+                        >
+                           Close Window
+                        </button>
                      </div>
                   </div>
-
-                  <div className="p-4 bg-gray-50 dark:bg-gray-800/50 border-t border-gray-100 dark:border-gray-800 flex justify-end">
-                     <button
-                        onClick={() => setSelectedTicket(null)}
-                        className="px-6 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-md text-sm font-semibold transition-colors cursor-pointer"
-                     >
-                        Close Window
-                     </button>
-                  </div>
-               </div>
-            </div>
-         )}
+               </div>,
+               document.body
+            )}
       </div>
    );
 }
