@@ -37,6 +37,7 @@
 // app/components/avatar/AvatarServer.tsx
 
 import { handleLogout } from "@/app/actions/granting/logout-acts";
+import { getSpecificUser } from "@/app/queries/user-qrs";
 import { auth } from "@/auth";
 import AvatarMenusComps from "@/components/menus/avatar-menus-comps";
 // import AvatarDropdown from "./AvatarDropdown";
@@ -67,12 +68,32 @@ export default async function AvatarComps() {
       );
    }
 
+   const dbUser = await getSpecificUser(session.user.uid);
+
    const user = {
-      name: session.user.name,
-      email: session.user.email,
-      picture: session.user.picture || session.user.image,
-      role: session.user.role || "editor"
+      // name: session.user.name,
+      // email: session.user.email,
+      // picture: session.user.picture || session.user.image,
+      // role: session.user.role || "editor"
+      name: dbUser?.name || session.user.name,
+      email: dbUser?.email || session.user.email,
+      picture:
+         dbUser?.picture ||
+         dbUser?.avatar ||
+         session.user.picture ||
+         `https://placehold.co/96x96/cccccc/ffffff?text=${name?.charAt(0).toUpperCase() || "U"}`,
+      role: dbUser?.role || session.user.role || "editor"
    };
+
+   // ডেটাবেজে নতুন ডেটা থাকলে সেটা নেবে, নাহলে সেশনের পুরানো ডেটা ফলব্যাক হিসেবে ব্যবহার করবে
+   // const name = dbUser?.name || session.user.name;
+   // const email = dbUser?.email || session.user.email;
+   // const picture =
+   //    dbUser?.picture ||
+   //    dbUser?.avatar ||
+   //    session.user.picture ||
+   //    `https://placehold.co/96x96/cccccc/ffffff?text=${name?.charAt(0).toUpperCase() || "U"}`;
+   //   const role = dbUser?.role || session.user.role || "editor";
 
    // Server-side rendered logout form
    const logout = (

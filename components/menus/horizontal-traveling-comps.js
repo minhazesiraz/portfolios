@@ -461,7 +461,7 @@ export default function HorizontalTravelingComps({
          >
             <div className="flex flex-col h-full">
                {/* overflow-y-auto */}
-               <nav className="-mx-3 space-y-3 overflow-hidden flex-1 px-1">
+               <nav className="-mx-3 space-y-3 overflow-y-auto flex-1 px-1">
                   <div className="space-y-3">
                      {/* {session && (
                         <>

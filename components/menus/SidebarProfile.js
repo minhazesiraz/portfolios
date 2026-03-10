@@ -65,6 +65,27 @@ export default async function SidebarProfile({ variant = "desktop" }) {
    // 🔴 ৪. মোবাইল ভিউ (আপনার দেওয়া হুবহু কোড)
    if (variant === "mobile") {
       return (
+         //  <>
+         //     <div className="flex items-center gap-4 my-3 mx-3">
+         //        <Image
+         //           src={picture}
+         //           alt="Avatar"
+         //           width={40}
+         //           height={40}
+         //           // className="rounded-full ring-2 ring-offset-2 ring-blue-300 dark:ring-blue-600 object-cover"
+         //           className="rounded-full object-cover w-24 h-24 mx-2 border border-gray-200 dark:border-gray-700"
+         //        />
+         //        <div>
+         //           <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate max-w-full">
+         //              {name}
+         //           </p>
+         //           <p className="text-xs text-gray-600 dark:text-gray-400 truncate max-w-full">
+         //              {email}
+         //           </p>
+         //        </div>
+         //     </div>
+         //     <hr className="border-gray-200 dark:border-gray-600 mx-1.5" />
+         //  </>
          <>
             <div className="flex items-center gap-4 my-3 mx-3">
                <Image
@@ -72,8 +93,9 @@ export default async function SidebarProfile({ variant = "desktop" }) {
                   alt="Avatar"
                   width={40}
                   height={40}
+                  // Fixed: Use the commented-out class as a base for small, perfectly rounded avatar with rings
                   // className="rounded-full ring-2 ring-offset-2 ring-blue-300 dark:ring-blue-600 object-cover"
-                  className="object-cover rounded-full"
+                  className="w-10 h-10 rounded-full object-cover object-center border-2 border-gray-200 dark:border-gray-600"
                />
                <div>
                   <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate max-w-full">

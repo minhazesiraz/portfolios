@@ -163,7 +163,8 @@ export default function AvatarMenusComps({ user, logout }) {
                alt="Avatar"
                width={28}
                height={28}
-               className="rounded-full ring-2 ring-blue-300 dark:ring-blue-600 object-cover"
+               //  className="rounded-full ring-2 ring-blue-300 dark:ring-blue-600 object-cover"
+               className="w-7 h-7 rounded-full object-cover object-center border-2 border-blue-400 dark:border-blue-600"
             />
          </button>
 
@@ -173,6 +174,8 @@ export default function AvatarMenusComps({ user, logout }) {
                   <p className="font-semibold truncate">{user.name}</p>
                   <p className="text-xs truncate">{user.email}</p>
                </div>
+
+               <hr className="border-gray-200 dark:border-gray-700 mb-1" />
 
                <ul className="py-1">
                   {dashboardLinks

@@ -18,6 +18,7 @@ export default async function PrincipalLayout({ children }) {
             avatar={avatar}
             session={session}
             mobileProfile={<SidebarProfile variant="mobile" />}
+            avatarProfile={<SidebarProfile variant="avatar" />}
          />
          <main className="container mx-auto">{children}</main>
          <LiveChat />
