@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { SessionProvider } from "next-auth/react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -107,18 +108,6 @@ export default async function RootLayout({ children }) {
       <html lang="en" suppressHydrationWarning>
          <head>
             <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-            {/* 🔴 Tailwind এর অফিশিয়াল ডার্ক মোড স্ক্রিপ্ট (FOUC রোধ করতে) */}
-            <script
-               dangerouslySetInnerHTML={{
-                  __html: `
-                     if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                        document.documentElement.classList.add('dark');
-                     } else {
-                        document.documentElement.classList.remove('dark');
-                     }
-                  `
-               }}
-            />
             {/* Or for .png: */}
             {/* <link rel="icon" href="/favicon.png" type="image/png" /> */}
          </head>
@@ -148,7 +137,9 @@ export default async function RootLayout({ children }) {
 
             {/* Your Page Content */}
             <main>
-               <SessionProvider session={session}>{children}</SessionProvider>
+               <SessionProvider session={session}>
+                  <ThemeProvider>{children}</ThemeProvider>
+               </SessionProvider>
             </main>
 
             {/* Bottom Gradient Blob */}
