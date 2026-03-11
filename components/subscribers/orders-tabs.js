@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { FaLongArrowAltLeft, FaLongArrowAltRight } from "react-icons/fa";
+import { FiDownloadCloud } from "react-icons/fi";
+import { GrLinkNext, GrLinkPrevious } from "react-icons/gr";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
-import { MdOutlineAddTask, MdOutlineDeliveryDining } from "react-icons/md";
+import { MdOutlineAddTask, MdPanoramaFishEye } from "react-icons/md";
 
-export default function OrdersAndBilling({ orders }) {
+export default function OrdersTabs({ orders }) {
    const [currentPage, setCurrentPage] = useState(1);
-   const ordersPerPage = 3;
+   const ordersPerPage = 5;
 
    const formatDate = (dateStr) =>
       new Date(dateStr).toLocaleDateString(undefined, {
@@ -18,7 +19,7 @@ export default function OrdersAndBilling({ orders }) {
       });
 
    const getStatusStyles = (status) => {
-      if (status === "Completed" || status === "Verified")
+      if (status === "Completed")
          return "bg-green-100/80 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800/50";
       if (status === "In Progress")
          return "bg-blue-100/80 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-400 dark:border-blue-800/50";
@@ -105,9 +106,9 @@ export default function OrdersAndBilling({ orders }) {
                                        !order.hasReviewed && (
                                           <button
                                              onClick={() =>
-                                                (window.location.href = `?tabs=reviews&orderId=${order._id}`)
+                                                (window.location.href = `?tabs=reviews&key=${order._id}`)
                                              }
-                                             className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800/50 rounded-md hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors shadow-sm"
+                                             className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800/50 rounded-xs hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors shadow-sm cursor-pointer"
                                           >
                                              <svg
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -123,13 +124,14 @@ export default function OrdersAndBilling({ orders }) {
                                                    d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385c.148.621-.531 1.115-1.071.8l-4.786-2.775a.562.562 0 00-.542 0l-4.786 2.775c-.54.315-1.219-.179-1.071-.8l1.285-5.385a.563.563 0 00-.182-.557l-4.204-3.602c-.38-.325-.178-.948.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
                                                 />
                                              </svg>
-                                             Rate Experience
+                                             {/* Rate Experience */} How Did We
+                                             Do?
                                           </button>
                                        )}
 
                                     {order.status === "Completed" &&
                                        order.hasReviewed && (
-                                          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/50 rounded-md cursor-not-allowed opacity-80 tracking-tight">
+                                          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100/50 dark:bg-gray-800/30 border border-gray-200/50 dark:border-gray-700/50 rounded-xs cursor-not-allowed opacity-80 tracking-tight">
                                              <IoMdCheckmarkCircleOutline className="w-3.5 h-3.5" />
                                              Thanks for the Rating
                                           </span>
@@ -137,7 +139,7 @@ export default function OrdersAndBilling({ orders }) {
                                  </span>
                               </div>
                               <span
-                                 className={`md:hidden px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded border ${getStatusStyles(order.status)}`}
+                                 className={`md:hidden px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-xs border ${getStatusStyles(order.status)}`}
                               >
                                  {order.status}
                               </span>
@@ -163,13 +165,13 @@ export default function OrdersAndBilling({ orders }) {
                               </p>
                            </div>
 
-                           <div className="grid grid-cols-2 lg:flex lg:flex-row justify-end w-full lg:w-auto border border-gray-300 dark:border-gray-700 rounded-md overflow-hidden lg:divide-x divide-gray-300 dark:divide-gray-700">
+                           <div className="grid grid-cols-2 lg:flex lg:flex-row justify-end w-full lg:w-auto border border-gray-300 dark:border-gray-700 rounded-xs overflow-hidden lg:divide-x divide-gray-300 dark:divide-gray-700">
                               <a
                                  href={`?tabs=tickets&ref=${order._id}`}
                                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                               >
                                  <MdOutlineAddTask className="w-3.5 h-3.5" />
-                                 Oops?
+                                 {/* Oops? */} Uh Oh?
                               </a>
 
                               {order.service.liveLink && (
@@ -179,9 +181,9 @@ export default function OrdersAndBilling({ orders }) {
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20 hover:bg-blue-100/60 dark:hover:bg-blue-900/40 transition-colors"
                                  >
-                                    <MdOutlineDeliveryDining className="w-3.5 h-3.5" />
-                                    {/* Try It */}
-                                    Showcase
+                                    <MdPanoramaFishEye className="w-3.5 h-3.5" />
+                                    {/* Try It Live */}
+                                    {/* Try Interactive GitHub */} Wireframes
                                  </a>
                               )}
 
@@ -191,9 +193,9 @@ export default function OrdersAndBilling({ orders }) {
                                        href={order.service.filesLink}
                                        target="_blank"
                                        rel="noopener noreferrer"
-                                       className="inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-900/20 hover:bg-emerald-100/60 dark:hover:bg-emerald-900/40 transition-colors"
+                                       className="inline-flex items-center justify-center gap-1.5 px-1.5 lg:px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-900/20 hover:bg-emerald-100/60 dark:hover:bg-emerald-900/40 transition-colors tracking-tighter"
                                     >
-                                       <svg
+                                       {/* <svg
                                           xmlns="http://www.w3.org/2000/svg"
                                           fill="none"
                                           viewBox="0 0 24 24"
@@ -206,8 +208,10 @@ export default function OrdersAndBilling({ orders }) {
                                              strokeLinejoin="round"
                                              d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
                                           />
-                                       </svg>
+                                       </svg> */}
+                                       <FiDownloadCloud className="w-3.5 h-3.5" />
                                        Deliverables Bundle
+                                       {/* Downloads */}
                                     </a>
                                  )}
 
@@ -215,9 +219,9 @@ export default function OrdersAndBilling({ orders }) {
                                  !order.hasReviewed && (
                                     <button
                                        onClick={() =>
-                                          (window.location.href = `?tabs=reviews&orderId=${order._id}`)
+                                          (window.location.href = `?tabs=reviews&key=${order._id}`)
                                        }
-                                       className="md:hidden inline-flex items-center justify-center gap-1.5 px-3 py-1 text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-50/50 dark:bg-amber-900/20 hover:bg-amber-100/60 dark:hover:bg-amber-900/40 transition-colors cursor-pointer"
+                                       className="md:hidden inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-xs text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-50/50 dark:bg-amber-900/20 hover:bg-amber-100/60 dark:hover:bg-amber-900/40 transition-colors cursor-pointer tracking-tighter"
                                     >
                                        <svg
                                           xmlns="http://www.w3.org/2000/svg"
@@ -233,13 +237,13 @@ export default function OrdersAndBilling({ orders }) {
                                              d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385c.148.621-.531 1.115-1.071.8l-4.786-2.775a.562.562 0 00-.542 0l-4.786 2.775c-.54.315-1.219-.179-1.071-.8l1.285-5.385a.563.563 0 00-.182-.557l-4.204-3.602c-.38-.325-.178-.948.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
                                           />
                                        </svg>
-                                       Rate Experience
+                                       {/* Rate Experience */} How Did We Do?
                                     </button>
                                  )}
 
                               {order.status === "Completed" &&
                                  order.hasReviewed && (
-                                    <span className="md:hidden inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-800/40 cursor-not-allowed tracking-tight">
+                                    <span className="md:hidden inline-flex items-center justify-center gap-0.5 px-1 lg:px-3 py-2.5 rounded-xs text-xs font-medium text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-800/40 cursor-not-allowed tracking-tighter">
                                        <IoMdCheckmarkCircleOutline className="w-3.5 h-3.5" />
                                        Thanks for the Rating
                                     </span>
@@ -263,11 +267,11 @@ export default function OrdersAndBilling({ orders }) {
                               </p>
                            </div>
                         ) : (
-                           <div className="flex flex-row items-center justify-center text-left md:text-right">
+                           <div className="flex flex-row items-center justify-center text-left md:text-right tracking-tighter">
                               <p className="text-md text-gray-500 dark:text-gray-400 font-medium pr-0.75">
                                  Charges —{" "}
                               </p>
-                              <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
+                              <p className="text-md lg:text-lg font-bold text-blue-600 dark:text-blue-400">
                                  <span className="font-extrabold">৳</span>
                                  {order.billing.total
                                     .toFixed(0)
@@ -276,11 +280,12 @@ export default function OrdersAndBilling({ orders }) {
                            </div>
                         )}
                         {order.billing.total !== order.billing.paid && (
-                           <div className="flex flex-row items-center justify-center text-left md:text-right">
+                           <div className="flex flex-row items-center justify-center text-left md:text-right tracking-tighter">
                               <span className="text-md text-gray-500 dark:text-gray-400 font-medium pr-0.75">
-                                 Due —{" "}
+                                 {/* Due */}
+                                 Outstanding —{" "}
                               </span>
-                              <span className="text-lg font-bold text-red-600 dark:text-red-400">
+                              <span className="text-md lg:text-lg font-bold text-red-600 dark:text-red-400">
                                  <span className="font-extrabold">৳</span>
                                  {order.billing.due
                                     .toFixed(0)
@@ -289,7 +294,7 @@ export default function OrdersAndBilling({ orders }) {
                            </div>
                         )}
                         <span
-                           className={`hidden md:inline-block mt-3 px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md border ${getStatusStyles(order.status)}`}
+                           className={`hidden md:inline-block mt-3 px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-xs border ${getStatusStyles(order.status)}`}
                         >
                            {order.status}
                         </span>
@@ -301,7 +306,7 @@ export default function OrdersAndBilling({ orders }) {
             {/* Pagination Buttons */}
             {totalPages > 1 && (
                <div className="flex items-center justify-between pt-4 mt-6 border-t border-gray-200 dark:border-gray-700">
-                  <span className="text-sm text-gray-500 dark:text-gray-400">
+                  {/* <span className="text-sm text-gray-500 dark:text-gray-400">
                      Page{" "}
                      <span className="font-medium text-gray-900 dark:text-white">
                         {currentPage}
@@ -310,21 +315,38 @@ export default function OrdersAndBilling({ orders }) {
                      <span className="font-medium text-gray-900 dark:text-white">
                         {totalPages}
                      </span>
+                  </span> */}
+                  <span className="text-sm text-gray-500 dark:text-gray-400">
+                     Showing{" "}
+                     <span className="font-medium text-gray-900 dark:text-white">
+                        {sortedOrders.length === 0 ? 0 : indexOfFirstOrder + 1}
+                     </span>{" "}
+                     to{" "}
+                     <span className="font-medium text-gray-900 dark:text-white">
+                        {Math.min(indexOfLastOrder, sortedOrders.length)}
+                     </span>{" "}
+                     of{" "}
+                     <span className="font-medium text-gray-900 dark:text-white">
+                        {sortedOrders.length}
+                     </span>{" "}
+                     results
                   </span>
                   <div className="flex flex-row gap-2">
                      <button
                         onClick={handlePrevPage}
                         disabled={currentPage === 1}
-                        className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 transition-colors cursor-pointer flex items-center justify-center gap-1"
+                        className="px-2.5 py-2.5 text-sm font-extrabold text-gray-700 bg-white border border-gray-300 rounded-full hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 transition-colors cursor-pointer"
                      >
-                        <FaLongArrowAltLeft /> Previous
+                        <GrLinkPrevious />
+                        {/* Previous */}
                      </button>
                      <button
                         onClick={handleNextPage}
                         disabled={currentPage === totalPages}
-                        className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 transition-colors cursor-pointer flex items-center justify-center gap-1"
+                        className="px-2.5 py-2.5 text-sm font-extrabold text-gray-700 bg-white border border-gray-300 rounded-full hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 transition-colors cursor-pointer"
                      >
-                        Next <FaLongArrowAltRight />
+                        {/* Next  */}
+                        <GrLinkNext />
                      </button>
                   </div>
                </div>

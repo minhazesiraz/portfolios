@@ -26,7 +26,9 @@ export const PUBLIC_ROUTES = [
    "/api/auth/session",
    "/api/auth/csrf",
    "/api/auth/signout",
-   "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap"
+   "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap",
+   "https://minhazesiraz.com/sitemap.xml",
+   "/sitemap.xml"
 ];
 export const ADMIN_ROUTES = [
    //  "/workspaces",

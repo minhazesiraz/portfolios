@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import BillingTabs from "./billing-tabs";
 import FilesHub from "./files&assets-tabs";
-import Milestones from "./milestones-tabs";
-import Orders from "./orders-tabs";
+import MilestonesTabs from "./milestones-tabs";
+import OrdersTabs from "./orders-tabs";
 import PersonalsInfo from "./personals-info";
 import Posts from "./posts";
 import Reviews from "./Reviews";
@@ -242,8 +242,9 @@ export default function RightTabs({ user, posts, orders }) {
 
          {/* Tab Content Area */}
          <div className="p-4 sm:p-6 lg:p-8 grow w-full">
+            {activeTabs === "orders" && <OrdersTabs orders={orders} />}
+            {activeTabs === "milestones" && <MilestonesTabs orders={orders} />}
             {activeTabs === "personals" && <PersonalsInfo user={user} />}
-            {activeTabs === "orders" && <Orders orders={orders} />}
             {activeTabs === "invoices-billing" && (
                <BillingTabs user={user} orders={orders} />
             )}
@@ -251,7 +252,6 @@ export default function RightTabs({ user, posts, orders }) {
                <Reviews user={user} orders={orders} />
             )}
             {activeTabs === "posts" && <Posts posts={posts} />}
-            {activeTabs === "milestones" && <Milestones orders={orders} />}
             {activeTabs === "files" && <FilesHub user={user} orders={orders} />}
             {activeTabs === "security-settings" && <Settings user={user} />}
             {activeTabs === "tickets" && (

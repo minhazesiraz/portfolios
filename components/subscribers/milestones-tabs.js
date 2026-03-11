@@ -3,99 +3,99 @@
 import formatsDate from "@/utils/formats-date";
 import { useEffect, useState } from "react";
 
-export default function Milestones({ orders }) {
+export default function MilestonesTabs({ orders }) {
    // --- ডামি ডেটা (যদি orders প্রপস না থাকে তবে এটি ব্যবহার করবে) ---
-   const dummyOrders = [
-      {
-         _id: "ORD-798234",
-         service: { heading: "Full-Stack Web Development" },
-         status: "In Progress",
-         estimatedDelivery: "Mar 15, 2026",
-         milestones: [
-            {
-               id: 1,
-               title: "Requirement Gathering",
-               desc: "Project scope and features defined.",
-               status: "Completed",
-               date: "Feb 10"
-            },
-            {
-               id: 2,
-               title: "UI/UX Design",
-               desc: "Figma wireframing and prototyping.",
-               status: "Completed",
-               date: "Feb 18"
-            },
-            {
-               id: 3,
-               title: "Frontend Development",
-               desc: "Converting designs to Next.js components.",
-               status: "Active",
-               date: "Present"
-            },
-            {
-               id: 4,
-               title: "Backend & Database",
-               desc: "Setting up API and database schema.",
-               status: "Pending",
-               date: "Upcoming"
-            },
-            {
-               id: 5,
-               title: "Testing & Deployment",
-               desc: "Final bug fixing and going live.",
-               status: "Pending",
-               date: "Upcoming"
-            }
-         ]
-      },
-      {
-         _id: "ORD-992102",
-         service: { heading: "SEO Optimization & Auditing" },
-         status: "Pending", // সদ্য অর্ডার করা হয়েছে, কাজ শুরু হয়নি
-         estimatedDelivery: "Mar 05, 2026",
-         milestones: [
-            {
-               id: 1,
-               title: "Initial Website Audit",
-               desc: "Checking site health and errors.",
-               status: "Active",
-               date: "Present"
-            },
-            {
-               id: 2,
-               title: "Keyword Research",
-               desc: "Finding high-volume keywords.",
-               status: "Pending",
-               date: "Upcoming"
-            },
-            {
-               id: 3,
-               title: "On-Page SEO",
-               desc: "Optimizing meta tags and content.",
-               status: "Pending",
-               date: "Upcoming"
-            },
-            {
-               id: 4,
-               title: "Final Report",
-               desc: "Detailed performance report delivery.",
-               status: "Pending",
-               date: "Upcoming"
-            }
-         ]
-      },
-      {
-         _id: "ORD-112233",
-         service: { heading: "Brand Identity Design" },
-         status: "Completed", // কমপ্লিট প্রজেক্টগুলো ড্রপডাউনে দেখাব না
-         estimatedDelivery: "Feb 20, 2026",
-         milestones: []
-      }
-   ];
+   //  const dummyOrders = [
+   //     {
+   //        _id: "ORD-798234",
+   //        service: { heading: "Full-Stack Web Development" },
+   //        status: "In Progress",
+   //        estimatedDelivery: "Mar 15, 2026",
+   //        milestones: [
+   //           {
+   //              id: 1,
+   //              title: "Requirement Gathering",
+   //              desc: "Project scope and features defined.",
+   //              status: "Completed",
+   //              date: "Feb 10"
+   //           },
+   //           {
+   //              id: 2,
+   //              title: "UI/UX Design",
+   //              desc: "Figma wireframing and prototyping.",
+   //              status: "Completed",
+   //              date: "Feb 18"
+   //           },
+   //           {
+   //              id: 3,
+   //              title: "Frontend Development",
+   //              desc: "Converting designs to Next.js components.",
+   //              status: "Active",
+   //              date: "Present"
+   //           },
+   //           {
+   //              id: 4,
+   //              title: "Backend & Database",
+   //              desc: "Setting up API and database schema.",
+   //              status: "Pending",
+   //              date: "Upcoming"
+   //           },
+   //           {
+   //              id: 5,
+   //              title: "Testing & Deployment",
+   //              desc: "Final bug fixing and going live.",
+   //              status: "Pending",
+   //              date: "Upcoming"
+   //           }
+   //        ]
+   //     },
+   //     {
+   //        _id: "ORD-992102",
+   //        service: { heading: "SEO Optimization & Auditing" },
+   //        status: "Pending", // সদ্য অর্ডার করা হয়েছে, কাজ শুরু হয়নি
+   //        estimatedDelivery: "Mar 05, 2026",
+   //        milestones: [
+   //           {
+   //              id: 1,
+   //              title: "Initial Website Audit",
+   //              desc: "Checking site health and errors.",
+   //              status: "Active",
+   //              date: "Present"
+   //           },
+   //           {
+   //              id: 2,
+   //              title: "Keyword Research",
+   //              desc: "Finding high-volume keywords.",
+   //              status: "Pending",
+   //              date: "Upcoming"
+   //           },
+   //           {
+   //              id: 3,
+   //              title: "On-Page SEO",
+   //              desc: "Optimizing meta tags and content.",
+   //              status: "Pending",
+   //              date: "Upcoming"
+   //           },
+   //           {
+   //              id: 4,
+   //              title: "Final Report",
+   //              desc: "Detailed performance report delivery.",
+   //              status: "Pending",
+   //              date: "Upcoming"
+   //           }
+   //        ]
+   //     },
+   //     {
+   //        _id: "ORD-112233",
+   //        service: { heading: "Brand Identity Design" },
+   //        status: "Completed", // কমপ্লিট প্রজেক্টগুলো ড্রপডাউনে দেখাব না
+   //        estimatedDelivery: "Feb 20, 2026",
+   //        milestones: []
+   //     }
+   //  ];
 
    // রিয়েল ডেটা বা ডামি ডেটা ব্যবহার
-   const activeOrdersList = orders || dummyOrders;
+   const activeOrdersList = orders;
    //  const activeOrdersList = dummyOrders;
 
    // 🔴 শুধুমাত্র "In Progress" এবং "Pending" অর্ডারগুলো ফিল্টার করা
@@ -154,11 +154,11 @@ export default function Milestones({ orders }) {
          <div className="flex flex-col items-center justify-center py-16 text-center animate-in fade-in duration-300">
             <span className="text-5xl mb-4 opacity-80">🚀</span>
             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-               No Active Projects
+               Nothing in progress at the moment.
             </h3>
             <p className="text-gray-500 dark:text-gray-400 max-w-sm">
-               You don&apos;t have any ongoing projects at the moment. Need a
-               new service? Explore our catalog!
+               Nothing in progress? Time to change that! Explore offerings for
+               new services.
             </p>
          </div>
       );
@@ -170,11 +170,11 @@ export default function Milestones({ orders }) {
          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
-                  Project Roadmap
+                  {/* Project Roadmap */} Progress in Real-Time
                </h3>
                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Track the real-time progress and upcoming milestones of your
-                  ongoing projects.
+                  The real-time progress and upcoming milestones of your ongoing
+                  projects.
                </p>
             </div>
 
@@ -210,7 +210,7 @@ export default function Milestones({ orders }) {
                            {activeProject.service.heading}
                         </h4>
                         <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1">
-                           Order ID: {activeProject._id}
+                           {activeProject._id}
                         </p>
                      </div>
                      <div className="md:text-right bg-white/50 dark:bg-black/40 p-4 rounded-md border border-white/50 dark:border-gray-600/50">
@@ -230,7 +230,7 @@ export default function Milestones({ orders }) {
                   <div>
                      <div className="flex justify-between items-end mb-2">
                         <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                           Overall Progress
+                           Progress
                         </span>
                         <span className="text-lg font-bold text-blue-600 dark:text-blue-400">
                            {calculateProgress(activeProject.milestones)}%
@@ -250,7 +250,7 @@ export default function Milestones({ orders }) {
                {/* --- Vertical Timeline (Milestones) --- */}
                <div className="relative pl-4 sm:pl-8 mt-10">
                   <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-8">
-                     Project Milestones
+                     {/* Project Milestones */}Progress Points
                   </h4>
 
                   <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-slate-300 dark:before:via-slate-700 before:to-transparent">

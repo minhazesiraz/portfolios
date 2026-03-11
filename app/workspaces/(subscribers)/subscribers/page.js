@@ -5,6 +5,31 @@ import { auth } from "@/auth";
 import LeftCards from "@/components/subscribers/left-cards";
 import RightTabs from "@/components/subscribers/right-tabs";
 
+export async function generateMetadata() {
+   const session = await auth();
+
+   const userName = session?.user?.name
+      ? `${session.user.name}'s Workspace`
+      : "Client Workspace";
+
+   return {
+      title: `${userName} | Minhaz E Siraz`,
+      description:
+         "Manage your orders, support tickets, billing, and profile settings securely in your personalized workspace.",
+      // 🔴 অত্যন্ত জরুরি: প্রাইভেট ড্যাশবোর্ড গুগল সার্চে যেন না আসে, তাই noindex করা হলো
+      robots: {
+         index: false,
+         follow: false,
+         nocache: true
+      },
+      openGraph: {
+         title: `${userName} | Minhaz E Siraz`,
+         description: "Access your personalized client dashboard.",
+         type: "website"
+      }
+   };
+}
+
 export default async function Page() {
    const session = await auth();
    const user = await getSpecificUser(session.user.uid);
