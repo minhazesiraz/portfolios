@@ -189,8 +189,38 @@ export default function HorizontalTravelingComps({
       }
    ];
 
+   // useEffect(() => {
+   //    const handleScroll = () => {
+   //       const isMobile = window.innerWidth < 1024;
+
+   //       if (!isMobile) {
+   //          setVisible(true); // Always show header on desktop
+   //          return;
+   //       }
+
+   //       const diff = Math.abs(window.scrollY - lastScrollY.current);
+   //       if (diff < 10) return; // Prevent rapid toggling
+
+   //       if (window.scrollY > lastScrollY.current) {
+   //          setVisible(false); // scrolling down
+   //          setIsOpen(false); // close mobile menu
+   //       } else {
+   //          setVisible(true); // scrolling up
+   //          setIsOpen(false); // also close menu
+   //       }
+
+   //       lastScrollY.current = window.scrollY;
+   //    };
+
+   //    window.addEventListener("scroll", handleScroll);
+   //    return () => window.removeEventListener("scroll", handleScroll);
+   // }, []);
+
    useEffect(() => {
       const handleScroll = () => {
+         // 1. If the mobile sidebar is open, ignore scroll events completely.
+         if (isOpen) return;
+
          const isMobile = window.innerWidth < 1024;
 
          if (!isMobile) {
@@ -202,11 +232,11 @@ export default function HorizontalTravelingComps({
          if (diff < 10) return; // Prevent rapid toggling
 
          if (window.scrollY > lastScrollY.current) {
-            setVisible(false); // scrolling down
-            setIsOpen(false); // close mobile menu
+            setVisible(false); // Hide topbar when scrolling down
+            // Removed: setIsOpen(false) 
          } else {
-            setVisible(true); // scrolling up
-            setIsOpen(false); // also close menu
+            setVisible(true); // Show topbar when scrolling up
+            // Removed: setIsOpen(false)
          }
 
          lastScrollY.current = window.scrollY;
@@ -214,7 +244,22 @@ export default function HorizontalTravelingComps({
 
       window.addEventListener("scroll", handleScroll);
       return () => window.removeEventListener("scroll", handleScroll);
-   }, []);
+      
+   }, [isOpen]); // 2. Added isOpen to the dependency array
+
+   // Prevent background scrolling when the mobile menu is open
+   useEffect(() => {
+      if (isOpen) {
+         document.body.style.overflow = "hidden";
+      } else {
+         document.body.style.overflow = "unset";
+      }
+
+      // Cleanup function just in case the component unmounts while open
+      return () => {
+         document.body.style.overflow = "unset";
+      };
+   }, [isOpen]);
 
    //  if (status === "loading") {
    //     return (
